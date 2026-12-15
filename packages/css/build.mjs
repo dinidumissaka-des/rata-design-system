@@ -10,6 +10,10 @@ const require = createRequire(import.meta.url);
 
 // Order matters: primitives (state-layer) before components that compose them.
 const ORDER = [
+  // First: per-script leading corrections, scoped to :lang(). They are
+  // :where()-wrapped so they carry no specificity, and every component
+  // below overrides them by simply existing.
+  "script.css",
   "state-layer.css",
   "spinner.css",
   // Beside spinner, the other loading placeholder; it composes nothing.

@@ -1906,9 +1906,9 @@ Contract: [docs/components/visually-hidden.md](../docs/components/visually-hidde
 - `--rata-focus-ring-offset`: `3px`
 - `--rata-focus-ring-style`: `solid`
 - `--rata-focus-ring-width`: `2px`
-- `--rata-font-family-heading`: `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`
+- `--rata-font-family-heading`: `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', 'Nirmala UI', sans-serif`
 - `--rata-font-family-mono`: `'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
-- `--rata-font-family-sans`: `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`
+- `--rata-font-family-sans`: `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', 'Nirmala UI', sans-serif`
 - `--rata-font-letter-spacing-normal`: `0px`
 - `--rata-font-letter-spacing-tight`: `-0.6px`
 - `--rata-font-letter-spacing-tighter`: `-0.72px`
