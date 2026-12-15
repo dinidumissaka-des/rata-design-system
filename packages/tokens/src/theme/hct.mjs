@@ -1,3 +1,21 @@
+// SPDX-License-Identifier: MIT AND Apache-2.0
+//
+// Portions of this file derive from material-color-utilities:
+//   Copyright (c) Google LLC
+//   Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
+// Reached here via Meta's Astryx (MIT), which ported it first.
+//
+// MODIFICATIONS from the upstream implementation (Apache-2.0 section 4(b)):
+//   - Rewritten as dependency-free ES module JavaScript; upstream is TypeScript
+//     across multiple modules.
+//   - Reduced to the subset this system uses: hex <-> HCT and tonal palettes.
+//     Upstream's quantizer, scorer, scheme and dynamic-colour code is absent.
+//   - Chroma is approximated via CIELab C*ab rather than upstream's CAM16
+//     chroma. Tone remains CIE L*, which is what carries this system's
+//     contrast guarantees.
+//   - Renamed to this repository's token addressing and semantic role names.
+//   See packages/tokens/THEME-ENGINE.md for the full statement of deviations.
+
 /**
  * @file hct.mjs
  * @input Hex colour string (#RRGGBB)

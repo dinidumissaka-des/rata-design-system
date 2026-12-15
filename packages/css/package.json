@@ -9,12 +9,15 @@
     "./custom-media.css": "./dist/custom-media.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node build.mjs"
   },
   "dependencies": {
     "@rata/tokens": "*"
-  }
+  },
+  "license": "MIT"
 }

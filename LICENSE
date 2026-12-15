@@ -1,3 +1,18 @@
+Ratā is released under the MIT License, reproduced in full below, with one
+exception.
+
+EXCEPTION — third-party derived files. The files listed in NOTICE under
+"material-color-utilities" descend from code licensed under the Apache
+License, Version 2.0, and remain subject to its terms in addition to the
+grant below. The full Apache-2.0 text is in LICENSE-APACHE-2.0, and each
+such file carries an SPDX header naming both licences. NOTICE records the
+required attribution and the changes made; it must travel with any copy or
+substantial portion of this software.
+
+Everything else in this repository is MIT only.
+
+-------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Dinidu Missaka

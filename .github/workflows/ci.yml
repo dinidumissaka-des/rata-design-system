@@ -33,6 +33,7 @@ jobs:
       - run: npm run aria:check
       - run: npm run state-layer:check
       - run: npm run deps:check
+      - run: npm run licenses:check
       - run: npm run alias:check
       - run: npm run examples:check
       - run: npm run pairings:check
