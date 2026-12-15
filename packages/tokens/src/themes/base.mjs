@@ -46,8 +46,15 @@ export const baseTheme = defineTheme({
     scale: { base: 14, ratio: 1.2 },
     body: {
       family: "Google Sans",
+      // Sinhala and Tamil faces sit ahead of the generic keyword so a
+      // codepoint the Latin faces do not carry resolves to a real face
+      // rather than to whatever the OS picks — which on some Linux
+      // installs is tofu. Google Sans covers both scripts itself; these
+      // are what the page falls back to when it is not loaded.
       fallbacks:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, "
+        + "'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', 'Nirmala UI', "
+        + "sans-serif",
     },
     code: {
       family: "Google Sans Code",

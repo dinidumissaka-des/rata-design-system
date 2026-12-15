@@ -24,12 +24,31 @@ export interface AvatarProps
  * name is what gets announced either way, so the initials never have to carry
  * the identification on their own.
  */
+function firstGrapheme(word: string): string {
+  // `word[0]` is a UTF-16 code unit, which is the first *character* only in
+  // scripts where one character is one code unit. In Sinhala and Tamil a
+  // letter is a cluster: "පෙරේරා" starts with the consonant ප plus the vowel
+  // sign ෙ, and taking the code unit alone yields "ප" — a different letter.
+  // Intl.Segmenter walks grapheme clusters, which is the unit a reader sees.
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+    for (const { segment } of segmenter.segment(word)) return segment;
+    return "";
+  }
+  // Baseline-wide since 2024; the fallback keeps astral characters whole at
+  // least, which is strictly better than indexing.
+  return [...word][0] ?? "";
+}
+
 function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return "";
-  const first = words[0]![0] ?? "";
-  const last = words.length > 1 ? words[words.length - 1]![0] ?? "" : "";
-  return (first + last).toUpperCase();
+  const first = firstGrapheme(words[0]!);
+  const last = words.length > 1 ? firstGrapheme(words[words.length - 1]!) : "";
+  // toLocaleUpperCase, not toUpperCase: unicase scripts are unaffected either
+  // way, but locale-sensitive casing is the correct operation on text whose
+  // language we do not know here.
+  return (first + last).toLocaleUpperCase();
 }
 
 /**

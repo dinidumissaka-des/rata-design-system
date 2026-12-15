@@ -1,0 +1,60 @@
+/**
+ * Per-script typographic correction.
+ *
+ * The type scale is one global `{base, ratio}` (packages/tokens/src/themes/
+ * base.mjs), which is correct for a system that is sized once — and wrong for
+ * one rendering three scripts. Sinhala and Tamil letters are clusters: a base
+ * consonant carries vowel signs above and below it, so a line box tuned to
+ * Latin x-height crowds them, and descenders from one line meet the marks on
+ * the next.
+ *
+ * Nothing here changes a font size. Changing size would change every measure,
+ * every control height and every token derived from the scale, and the problem
+ * is not that the letters are too small — it is that the lines are too close.
+ * So this adjusts leading only, scoped to `:lang()`, which means:
+ *
+ *   - it applies to the subtree whose language is declared, not to the page,
+ *     so a Sinhala paragraph inside an English page gets it and the page does
+ *     not;
+ *   - it costs nothing on a page that never sets `lang`;
+ *   - a theme author can still raise leading for English independently,
+ *     because these are separate declarations rather than a changed seed.
+ *
+ * `lang` has to be declared for any of this to apply. That is the point: a
+ * trilingual government page is required to declare it anyway, because screen
+ * readers switch voice on it. This makes the typography depend on the same
+ * attribute the accessibility does, so one cannot be right while the other is
+ * wrong.
+ *
+ * The multipliers are a deliberate starting position, NOT a measured result.
+ * 1.15 is the common recommendation for Indic scripts over a Latin-tuned
+ * leading; it has not yet been reviewed by native Sinhala or Tamil readers,
+ * and that review should move these numbers before launch.
+ */
+
+:where(:lang(si)),
+:where(:lang(ta)) {
+  /* Applied where a line box is inherited rather than set by a control. */
+  line-height: calc(var(--rata-type-body-line-height, 1.4286) * 1.15);
+}
+
+/*
+ * Controls size their own line box from `type.control.line-height.*`, so the
+ * inherited rule above does not reach them. A control's box is fixed by
+ * `size.control.*`, so its leading cannot grow without clipping — instead the
+ * cluster is given room by letting the glyphs use the full box.
+ */
+:where(:lang(si), :lang(ta)) :where(.rata-button, .rata-chip, .rata-badge) {
+  /* `normal` defers to the font's own ascent/descent metrics, which for a
+     Sinhala or Tamil face already account for the marks. */
+  line-height: normal;
+}
+
+/*
+ * Two-line clamps assume Latin cap-height. A Sinhala cluster is taller, so a
+ * clamp computed from a Latin line box cuts the second line's marks off. Where
+ * a component clamps, give it the room the script needs.
+ */
+:where(:lang(si), :lang(ta)) :where(.rata-card__description, .rata-list-item__description) {
+  line-height: calc(var(--rata-type-body-line-height, 1.4286) * 1.15);
+}

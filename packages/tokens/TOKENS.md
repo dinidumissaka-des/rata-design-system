@@ -695,9 +695,9 @@ Typography primitives. Sizes are generated from the theme's {base, ratio} seed; 
 
 | Step | CSS variable | Value | Use for |
 |---|---|---|---|
-| `family.sans` | `var(--rata-font-family-sans)` | `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif` | The UI typeface, supplied by the theme's typography.body seed. The primitives layer underneath holds only a brand-neutral system stack, for a theme that names no family — a brand font is never restated there. |
+| `family.sans` | `var(--rata-font-family-sans)` | `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', 'Nirmala UI', sans-serif` | The UI typeface, supplied by the theme's typography.body seed. The primitives layer underneath holds only a brand-neutral system stack, for a theme that names no family — a brand font is never restated there. |
 | `family.mono` | `var(--rata-font-family-mono)` | `'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | The monospace typeface, supplied by the theme's typography.code seed. As with family.sans, the primitive underneath is a brand-neutral fallback stack. |
-| `family.heading` | `var(--rata-font-family-heading)` | `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif` | Heading typeface, from the theme's typography.heading seed. Falls back to the body family when a theme names no separate one. |
+| `family.heading` | `var(--rata-font-family-heading)` | `'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Iskoola Pota', 'Nirmala UI', sans-serif` | Heading typeface, from the theme's typography.heading seed. Falls back to the body family when a theme names no separate one. |
 | `weight.regular` | `var(--rata-font-weight-regular)` | `400` | Default text weight. |
 | `weight.medium` | `var(--rata-font-weight-medium)` | `500` | One step up — the label role. |
 | `weight.semibold` | `var(--rata-font-weight-semibold)` | `600` | Emphasis weight — headings and control text. |
