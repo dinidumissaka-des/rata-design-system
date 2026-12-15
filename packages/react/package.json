@@ -12,7 +12,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -36,5 +38,6 @@
     "react-dom": "^19.3.0",
     "typescript": "^5.6.0",
     "vitest": "^5.0.0"
-  }
+  },
+  "license": "MIT"
 }

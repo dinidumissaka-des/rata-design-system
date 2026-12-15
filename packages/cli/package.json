@@ -8,9 +8,12 @@
   },
   "files": [
     "bin",
-    "lib"
+    "lib",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node -e \"process.exit(0)\""
-  }
+  },
+  "license": "MIT"
 }

@@ -18,10 +18,13 @@
   },
   "files": [
     "dist",
-    "TOKENS.md"
+    "TOKENS.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node build.mjs",
     "docs:check": "node build.mjs --check"
-  }
+  },
+  "license": "MIT"
 }
