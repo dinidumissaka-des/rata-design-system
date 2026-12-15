@@ -42,7 +42,6 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A transient list of actions anchored to a trigger.",
@@ -52,7 +51,7 @@
         "box-shadow": "theme.elevation.overlay",
         "border": "border.default solid theme.border.default",
         "padding": "space.1",
-        "min-inline-size": "size.control.lg multiplied — the list should not be narrower than a control",
+        "min-inline-size": "size.control.lg multiplied \u2014 the list should not be narrower than a control",
         "font-size": "type.control.size.sm",
         "enter transition": "motion.overlay.duration with motion.easing.enter",
         "gap from the trigger": "space.gap.xs"
@@ -68,11 +67,11 @@
   },
   "behavior": {
     "primitive": "getMenuProps",
-    "summary": "A trigger and a list in the top layer. The list carries the `popover` attribute, so it escapes every overflow and stacking context without a portal and gets light-dismiss from the platform; CSS anchor positioning places it against the trigger and flips it near a viewport edge. No measurement code and no dependency — which matters more here than usual, because this registry is a copy-paste channel and a dependency becomes an install step for every consumer.",
+    "summary": "A trigger and a list in the top layer. The list carries the `popover` attribute, so it escapes every overflow and stacking context without a portal and gets light-dismiss from the platform; CSS anchor positioning places it against the trigger and flips it near a viewport edge. No measurement code and no dependency \u2014 which matters more here than usual, because this registry is a copy-paste channel and a dependency becomes an install step for every consumer.",
     "decisions": [
       {
         "decision": "Focus always returns to the trigger on Escape and after a selection",
-        "why": "It is what makes the menu usable by keyboard at all: close it and the reader has to be somewhere, and the only place that makes sense is where they were. The primitive reports the close and the wrapper does the focusing, since moving focus is a DOM act. Light-dismiss is the exception — the reader clicked something else, and taking focus back would undo their own action."
+        "why": "It is what makes the menu usable by keyboard at all: close it and the reader has to be somewhere, and the only place that makes sense is where they were. The primitive reports the close and the wrapper does the focusing, since moving focus is a DOM act. Light-dismiss is the exception \u2014 the reader clicked something else, and taking focus back would undo their own action."
       },
       {
         "decision": "Selection closes the menu before `onSelect` runs",
@@ -88,7 +87,7 @@
       },
       {
         "decision": "Typeahead cycles on a single character rather than buffering a prefix",
-        "why": "A buffer has to be cleared after a pause, which needs a timer, which needs state — and the primitive is a pure function with neither. Repeating a key walks the matching rows, which is what typeahead is actually used for. Typing `de` to reach Delete past Duplicate is the part that is missing, and it is documented rather than faked. It also ignores a keypress with Ctrl, Meta or Alt held: `event.key` for Ctrl+D is just \"d\", so without that check a browser shortcut was indistinguishable from someone typing, and typeahead both hijacked the key and preventDefault'd it."
+        "why": "A buffer has to be cleared after a pause, which needs a timer, which needs state \u2014 and the primitive is a pure function with neither. Repeating a key walks the matching rows, which is what typeahead is actually used for. Typing `de` to reach Delete past Duplicate is the part that is missing, and it is documented rather than faked. It also ignores a keypress with Ctrl, Meta or Alt held: `event.key` for Ctrl+D is just \"d\", so without that check a browser shortcut was indistinguishable from someone typing, and typeahead both hijacked the key and preventDefault'd it."
       },
       {
         "decision": "The list's open state is driven imperatively, not by popovertarget",
@@ -96,7 +95,7 @@
       },
       {
         "decision": "The anchor name is generated per instance, not written in the stylesheet",
-        "why": "`anchor-name` is a global ident, and the spec resolves a duplicated one to the LAST acceptable anchor in tree order. A single name in the CSS therefore made every menu on a page position itself against whichever trigger came last, which is invisible until a second menu exists. CSS cannot mint a unique ident, so the component passes one in as a custom property — on both the trigger and the list, because a sibling inherits nothing. It is sanitised: React 18's `useId` produces `:r0:` and a colon is not valid in an ident."
+        "why": "`anchor-name` is a global ident, and the spec resolves a duplicated one to the LAST acceptable anchor in tree order. A single name in the CSS therefore made every menu on a page position itself against whichever trigger came last, which is invisible until a second menu exists. CSS cannot mint a unique ident, so the component passes one in as a custom property \u2014 on both the trigger and the list, because a sibling inherits nothing. It is sanitised: React 18's `useId` produces `:r0:` and a colon is not valid in an ident."
       }
     ]
   },
@@ -121,7 +120,7 @@
         "Anything focusable that is not a `MenuItem`. The arrow keys walk the rows the menu knows about, and a stray button would be a tab stop the pattern does not account for.",
         "A form. A menu is a list of actions; something to fill in belongs in a dialog."
       ],
-      "a11y": "Each row registers itself, so navigation follows DOM order rather than mount order — which is what the reader sees."
+      "a11y": "Each row registers itself, so navigation follows DOM order rather than mount order \u2014 which is what the reader sees."
     },
     "open": {
       "summary": "Whether the menu is showing. Makes the component controlled.",
@@ -130,12 +129,12 @@
       ],
       "dont": [
         "Passing it alongside `defaultOpen`. One of them owns the state.",
-        "Opening more than one at a time. The list is a `popover=\"auto\"`, and the platform allows exactly one of those open at once — showing a second closes the first, and the menu reports that through `onOpenChange` rather than silently disagreeing with your state."
+        "Opening more than one at a time. The list is a `popover=\"auto\"`, and the platform allows exactly one of those open at once \u2014 showing a second closes the first, and the menu reports that through `onOpenChange` rather than silently disagreeing with your state."
       ],
       "conflicts": [
         "defaultOpen"
       ],
-      "a11y": "Controlled means the menu will not open unless you change this — the trigger still reports the request through `onOpenChange`, and `aria-expanded` follows whatever you set."
+      "a11y": "Controlled means the menu will not open unless you change this \u2014 the trigger still reports the request through `onOpenChange`, and `aria-expanded` follows whatever you set."
     },
     "defaultOpen": {
       "summary": "Starting state for an uncontrolled menu.",
@@ -154,7 +153,7 @@
       "summary": "Called when the menu should open or close.",
       "use": [
         "Controlled mode, to set `open`.",
-        "Uncontrolled mode, to react — closing a toolbar, or logging."
+        "Uncontrolled mode, to react \u2014 closing a toolbar, or logging."
       ],
       "dont": [
         "Doing work that belongs in a row's `onSelect`. This fires for every close, including Escape and clicking away."
@@ -168,10 +167,10 @@
       "dont": [
         "A trigger with visible text. The text already names the menu, and a second name would win over the one the reader can see."
       ],
-      "a11y": "Becomes the menu's `aria-label` and suppresses the `aria-labelledby` pointing at the trigger — never both, because two names on one node is a 4.1.2 problem rather than a fallback."
+      "a11y": "Becomes the menu's `aria-label` and suppresses the `aria-labelledby` pointing at the trigger \u2014 never both, because two names on one node is a 4.1.2 problem rather than a fallback."
     },
     "className": {
-      "summary": "Extra classes on the list, for placement — not for restyling it.",
+      "summary": "Extra classes on the list, for placement \u2014 not for restyling it.",
       "use": [
         "Constraining the width when the actions are unusually long."
       ],
@@ -195,9 +194,9 @@
     },
     {
       "case": "Don't: a menu standing in for a choice that should be a form control",
-      "when": "Never — this is the shape to recognise and avoid.",
+      "when": "Never \u2014 this is the shape to recognise and avoid.",
       "example": "{/* Don't: this is a select wearing a menu's clothes. */}\n<Menu trigger={<Button>Sort: {sort}</Button>}>\n  <MenuItem selected={sort === \"name\"} onSelect={() => setSort(\"name\")}>Name</MenuItem>\n  <MenuItem selected={sort === \"date\"} onSelect={() => setSort(\"date\")}>Date</MenuItem>\n</Menu>",
-      "notes": "Don't. A menu is a list of actions; a choice with a current answer is a `RadioGroup`, or a select once this system has one. `selected` exists for the narrow case where a menu genuinely reflects state — a view switcher — not as licence to build a picker out of actions."
+      "notes": "Don't. A menu is a list of actions; a choice with a current answer is a `RadioGroup`, or a select once this system has one. `selected` exists for the narrow case where a menu genuinely reflects state \u2014 a view switcher \u2014 not as licence to build a picker out of actions."
     }
   ]
 }

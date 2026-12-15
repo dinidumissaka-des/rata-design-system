@@ -11,7 +11,6 @@ Composable hover/press overlay that gives every interactive component identical 
 |---|---|
 | Registry name | `state-layer` |
 | Family | foundations |
-| Tier | free |
 | Status (css / react / figma) | latest / na / future |
 | Depends on | — |
 

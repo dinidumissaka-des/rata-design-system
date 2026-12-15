@@ -46,18 +46,17 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "The row or column of steps and the connectors between them.",
       "tokens": {
         "gap between marker and label": "space.gap.sm",
-        "gap between label and description": "space.0 — line-height leading already separates them, the reasoning the checkbox recipe gives",
+        "gap between label and description": "space.0 \u2014 line-height leading already separates them, the reasoning the checkbox recipe gives",
         "connector thickness": "border.2",
         "connector colour": "theme.border.strong",
         "connector colour, after a completed step": "theme.accent-role.bg",
         "connector inset from each marker": "space.gap.xs",
-        "horizontal: connector minimum length": "space.gap.lg — gate 3 addition, not in the batch-approved recipe: without a floor the connector is zero-length at the row's natural width, which is the width the overflow measurement uses",
+        "horizontal: connector minimum length": "space.gap.lg \u2014 gate 3 addition, not in the batch-approved recipe: without a floor the connector is zero-length at the row's natural width, which is the width the overflow measurement uses",
         "vertical: gap between steps": "space.stack.md",
         "label font-size": "type.control.size.sm",
         "label colour": "theme.fg.secondary",
@@ -66,7 +65,7 @@
       }
     },
     "marker": {
-      "summary": "The circle holding the step's number or glyph. Sized from the icon scale, because it holds a glyph — the checkbox precedent.",
+      "summary": "The circle holding the step's number or glyph. Sized from the icon scale, because it holds a glyph \u2014 the checkbox precedent.",
       "tokens": {
         "inline-size / block-size": "size.icon.lg",
         "border-radius": "radius.pill",
@@ -75,19 +74,19 @@
         "glyph size": "size.icon.xs",
         "upcoming": "border.default solid theme.border.strong on theme.bg.surface, number in theme.fg.secondary",
         "current": "border.2 solid theme.accent-role.bg on theme.bg.surface, number in theme.accent-role.fg",
-        "complete": "theme.accent-role.bg fill with a check glyph in theme.fg.on-accent — the only foreground permitted on that fill",
-        "invalid": "theme.danger-role.bg fill with an alert glyph in theme.danger-role.on — the role's own label token, never on-accent, which inverts in dark while the status fill does not"
+        "complete": "theme.accent-role.bg fill with a check glyph in theme.fg.on-accent \u2014 the only foreground permitted on that fill",
+        "invalid": "theme.danger-role.bg fill with an alert glyph in theme.danger-role.on \u2014 the role's own label token, never on-accent, which inverts in dark while the status fill does not"
       }
     },
     "current": {
-      "summary": "The step the reader is on. Marked by the ring on its marker, the label's tone and weight, and aria-current — never by colour alone.",
+      "summary": "The step the reader is on. Marked by the ring on its marker, the label's tone and weight, and aria-current \u2014 never by colour alone.",
       "tokens": {
         "label colour": "theme.fg.primary",
         "label font-weight": "type.control.weight"
       }
     },
     "navigable": {
-      "summary": "A reached step that can be returned to. The whole row — marker and label — is one button.",
+      "summary": "A reached step that can be returned to. The whole row \u2014 marker and label \u2014 is one button.",
       "tokens": {
         "label colour": "theme.fg.primary",
         "padding": "space.1",
@@ -103,11 +102,11 @@
     "decisions": [
       {
         "decision": "Named `steps`, not `stepper`",
-        "why": "\"Stepper\" means two unrelated controls: Material and most web libraries use it for this progress indicator, and iOS, Android and most native toolkits use it for the plus-and-minus control that changes a number. Registering either under that name would hand half the people who type it the wrong component with total confidence. So neither owns it: this is `steps`, the increment control is `number-field`, and both list `stepper` as an alias — which the resolver reports as ambiguous and refuses to guess, the same treatment `drawer` gets for Sheet and MobileNav."
+        "why": "\"Stepper\" means two unrelated controls: Material and most web libraries use it for this progress indicator, and iOS, Android and most native toolkits use it for the plus-and-minus control that changes a number. Registering either under that name would hand half the people who type it the wrong component with total confidence. So neither owns it: this is `steps`, the increment control is `number-field`, and both list `stepper` as an alias \u2014 which the resolver reports as ambiguous and refuses to guess, the same treatment `drawer` gets for Sheet and MobileNav."
       },
       {
         "decision": "An ordered list with `aria-current=\"step\"`, not tabs",
-        "why": "No APG pattern covers a step indicator. The tempting one is Tabs, and it is wrong: tabs are siblings that can be visited in any order and each owns a panel that is ready now, while steps are a sequence where the later ones are not available yet. So it is an `<ol>` — which announces \"list, 4 items\" and gives the count for free — with `aria-current=\"step\"` on the current item, the value WAI-ARIA defines for this case. When steps are navigable the list is wrapped in a labelled `<nav>`."
+        "why": "No APG pattern covers a step indicator. The tempting one is Tabs, and it is wrong: tabs are siblings that can be visited in any order and each owns a panel that is ready now, while steps are a sequence where the later ones are not available yet. So it is an `<ol>` \u2014 which announces \"list, 4 items\" and gives the count for free \u2014 with `aria-current=\"step\"` on the current item, the value WAI-ARIA defines for this case. When steps are navigable the list is wrapped in a labelled `<nav>`."
       },
       {
         "decision": "It shows progress; it does not own the flow",
@@ -115,11 +114,11 @@
       },
       {
         "decision": "Only reached steps can be navigated to",
-        "why": "Going back to change an answer is a normal need; jumping forward past a step skips whatever that step checks. So with `onStepSelect` set, steps before `current` and any `invalid` step become buttons, and the current and upcoming steps stay plain text — not disabled buttons, since there is nothing they could ever do from here and each would be a dead stop in the tab order."
+        "why": "Going back to change an answer is a normal need; jumping forward past a step skips whatever that step checks. So with `onStepSelect` set, steps before `current` and any `invalid` step become buttons, and the current and upcoming steps stay plain text \u2014 not disabled buttons, since there is nothing they could ever do from here and each would be a dead stop in the tab order."
       },
       {
         "decision": "State is in the accessible name, not only in the marker",
-        "why": "Complete, current, upcoming and invalid are shown by the marker's fill, glyph and the label's weight — and each step's name also says it in words through visually hidden text: \"Step 1 of 4, Shipping, completed\". `aria-current` alone covers only one of the four states."
+        "why": "Complete, current, upcoming and invalid are shown by the marker's fill, glyph and the label's weight \u2014 and each step's name also says it in words through visually hidden text: \"Step 1 of 4, Shipping, completed\". `aria-current` alone covers only one of the four states."
       },
       {
         "decision": "Horizontal collapses to \"Step 2 of 4\" when it does not fit",
@@ -131,7 +130,7 @@
       },
       {
         "decision": "Web and native",
-        "why": "Web: a `<nav aria-label>` (only when navigable) around an `<ol aria-label>` of `<li>`, with `aria-current=\"step\"` on the current item and a system Button-styled `<button>` inside each navigable one; markers and connectors are `aria-hidden`. Pointer, touch and keyboard all reach the same buttons. React Native: a `View` with `accessibilityRole=\"list\"`, each step a `View` — or a `Pressable` with `accessibilityRole=\"button\"` when navigable — whose `accessibilityLabel` is the same derived name, and `accessibilityState={{ selected: true }}` on the current step, since native has no `aria-current`. The web measures the row against its container; the native package chooses the compact form from the window width instead. No prop is platform-specific. Rata-drawn (decision N5): neither platform has an OS step indicator, so it is drawn from the same recipe as the web. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a `<nav aria-label>` (only when navigable) around an `<ol aria-label>` of `<li>`, with `aria-current=\"step\"` on the current item and a system Button-styled `<button>` inside each navigable one; markers and connectors are `aria-hidden`. Pointer, touch and keyboard all reach the same buttons. React Native: a `View` with `accessibilityRole=\"list\"`, each step a `View` \u2014 or a `Pressable` with `accessibilityRole=\"button\"` when navigable \u2014 whose `accessibilityLabel` is the same derived name, and `accessibilityState={{ selected: true }}` on the current step, since native has no `aria-current`. The web measures the row against its container; the native package chooses the compact form from the window width instead. No prop is platform-specific. Rata-drawn (decision N5): neither platform has an OS step indicator, so it is drawn from the same recipe as the web."
       }
     ]
   },
@@ -149,14 +148,14 @@
     "steps": {
       "summary": "The steps in order, as `{ id, label, description?, invalid? }`.",
       "use": [
-        "Short noun labels — \"Shipping\", \"Payment\", \"Review\" — and `description` for the one-line detail under each.",
+        "Short noun labels \u2014 \"Shipping\", \"Payment\", \"Review\" \u2014 and `description` for the one-line detail under each.",
         "`invalid` on an earlier step whose answer is now wrong, so the reader can see where to go back to."
       ],
       "dont": [
         "More than about seven. Past that the horizontal layout cannot fit labels and the sequence is better split into sections.",
         "Changing the set mid-flow without saying so. A step that appears after the reader has started makes the count they were told untrue."
       ],
-      "a11y": "Each is an `<li>` whose accessible name includes its position and state — \"Step 2 of 4, Payment, current\" — through visually hidden text, so state is never carried by the marker's colour or glyph alone."
+      "a11y": "Each is an `<li>` whose accessible name includes its position and state \u2014 \"Step 2 of 4, Payment, current\" \u2014 through visually hidden text, so state is never carried by the marker's colour or glyph alone."
     },
     "current": {
       "summary": "The `id` of the step the reader is on. Steps before it are complete; steps after it are upcoming.",
@@ -171,7 +170,7 @@
     "onStepSelect": {
       "summary": "Makes completed steps navigable, and fires with the chosen step's id.",
       "use": [
-        "A flow where going back to change an earlier answer is allowed — the usual case."
+        "A flow where going back to change an earlier answer is allowed \u2014 the usual case."
       ],
       "dont": [
         "Expecting upcoming steps to become navigable. Only steps already reached can be returned to; jumping ahead would skip the validation each step does."
@@ -189,7 +188,7 @@
       "a11y": "Visual only. The list order, and so the reading order, is the same either way."
     },
     "className": {
-      "summary": "Class for the root — placement, not a restyle.",
+      "summary": "Class for the root \u2014 placement, not a restyle.",
       "use": [
         "The margin the page wants above its first section."
       ]
@@ -206,7 +205,7 @@
       "case": "Going back to fix something",
       "when": "An earlier answer became invalid after a later one changed it.",
       "example": "<Steps\n  label=\"Application progress\"\n  current=\"review\"\n  steps={[\n    { id: \"details\", label: \"Your details\", invalid: true },\n    { id: \"documents\", label: \"Documents\" },\n    { id: \"review\", label: \"Review\" },\n  ]}\n  onStepSelect={goTo}\n/>",
-      "notes": "The invalid step is marked in the danger role and named as needing attention. Put the reason on the Review screen too, in a Notice — the marker says where, not what."
+      "notes": "The invalid step is marked in the danger role and named as needing attention. Put the reason on the Review screen too, in a Notice \u2014 the marker says where, not what."
     },
     {
       "case": "A long form with a table of contents",

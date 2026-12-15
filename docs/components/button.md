@@ -13,7 +13,6 @@ import { Button } from "@rata/react";
 |---|---|
 | Registry name | `button` |
 | Family | buttons |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `spinner` |
 

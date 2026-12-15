@@ -13,7 +13,6 @@ import { Disclosure } from "@rata/react";
 |---|---|
 | Registry name | `disclosure` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

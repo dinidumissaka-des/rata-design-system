@@ -38,22 +38,21 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "One type role and one foreground step. No box: text has no padding, no background and no margin of its own.",
       "tokens": {
-        "font-size": "the chosen role's size — type.body.size, type.large.size, type.supporting.size or type.label.size",
+        "font-size": "the chosen role's size \u2014 type.body.size, type.large.size, type.supporting.size or type.label.size",
         "font-weight": "that same role's weight",
         "line-height": "that same role's line-height",
-        "margin": "space.0 — the page owns the space between blocks, for the reason Heading's contract gives"
+        "margin": "space.0 \u2014 the page owns the space between blocks, for the reason Heading's contract gives"
       }
     },
     "label": {
       "summary": "The label role carries two things the others do not, and they come from the scale rather than from here.",
       "tokens": {
         "text-transform": "type.label.text-transform",
-        "letter-spacing": "type.label.letter-spacing — uppercase text needs the extra tracking to stay readable, which is why that step exists"
+        "letter-spacing": "type.label.letter-spacing \u2014 uppercase text needs the extra tracking to stay readable, which is why that step exists"
       }
     },
     "tone": {
@@ -62,7 +61,7 @@
         "primary": "theme.fg.primary",
         "secondary": "theme.fg.secondary",
         "muted": "theme.fg.muted",
-        "all three": "contrast-verified against theme.bg.canvas, theme.bg.surface and theme.bg.subtle — see the contrast page"
+        "all three": "contrast-verified against theme.bg.canvas, theme.bg.surface and theme.bg.subtle \u2014 see the contrast page"
       }
     }
   },
@@ -71,23 +70,23 @@
     "decisions": [
       {
         "decision": "Headings are a different component",
-        "why": "A heading enters the document outline and is a navigation target; body text is neither. That is a difference in semantics rather than in looks, which is this system's test for splitting a component — the same test that separated Tabs from SegmentedControl. A single `as=\"h2\"` prop here could not require a level only when the element happens to be a heading, and a heading without a level is the bug both components exist to prevent."
+        "why": "A heading enters the document outline and is a navigation target; body text is neither. That is a difference in semantics rather than in looks, which is this system's test for splitting a component \u2014 the same test that separated Tabs from SegmentedControl. A single `as=\"h2\"` prop here could not require a level only when the element happens to be a heading, and a heading without a level is the bug both components exist to prevent."
       },
       {
         "decision": "`as` offers `p` and `span` and nothing else",
-        "why": "Those are the two things running text is: a block of prose, or a run inside one. `div` is the one that would turn this into a layout wrapper — and a `<div>` holding text is how a component like this stops being about type and starts being about boxes. A text block that must contain block content is not one paragraph and should not pretend to be."
+        "why": "Those are the two things running text is: a block of prose, or a run inside one. `div` is the one that would turn this into a layout wrapper \u2014 and a `<div>` holding text is how a component like this stops being about type and starts being about boxes. A text block that must contain block content is not one paragraph and should not pretend to be."
       },
       {
         "decision": "`tone` is part of it, even though the type roles carry no colour",
-        "why": "The type scale is size, weight and line-height only, so a caller styling text still has to pick a foreground — and picking wrongly is this system's most common token error, which `internal/vibe-tests` exists to measure. Three named steps that map onto the three documented and contrast-verified `theme.fg.*` values make the correct choice the shortest one. It is deliberately not open-ended: a role colour or a status colour on running text is a different decision, and Notice owns it."
+        "why": "The type scale is size, weight and line-height only, so a caller styling text still has to pick a foreground \u2014 and picking wrongly is this system's most common token error, which `internal/vibe-tests` exists to measure. Three named steps that map onto the three documented and contrast-verified `theme.fg.*` values make the correct choice the shortest one. It is deliberately not open-ended: a role colour or a status colour on running text is a different decision, and Notice owns it."
       },
       {
         "decision": "`code` is not a role here",
-        "why": "`type.code` exists, but inline code is a `<code>` ELEMENT — a semantic claim about the content, not a size. Offering it as a role would mean either rendering the wrong element or accepting `as=\"code\" role=\"code\"`, which says the same thing twice. Inline code belongs to a base layer styling `code` directly, which `@rata/css` does not ship yet and which is a separate gap from this component."
+        "why": "`type.code` exists, but inline code is a `<code>` ELEMENT \u2014 a semantic claim about the content, not a size. Offering it as a role would mean either rendering the wrong element or accepting `as=\"code\" role=\"code\"`, which says the same thing twice. Inline code belongs to a base layer styling `code` directly, which `@rata/css` does not ship yet and which is a separate gap from this component."
       },
       {
         "decision": "No line clamping in this version",
-        "why": "`-webkit-line-clamp` is the only way to truncate at a line count and it needs three coupled declarations plus a fixed display mode, which changes how the element lays out — and truncated text needs its full value reachable some other way or the content is simply gone. It deserves its own pass rather than riding along with the scale."
+        "why": "`-webkit-line-clamp` is the only way to truncate at a line count and it needs three coupled declarations plus a fixed display mode, which changes how the element lays out \u2014 and truncated text needs its full value reachable some other way or the content is simply gone. It deserves its own pass rather than riding along with the scale."
       }
     ]
   },
@@ -110,17 +109,17 @@
       "dont": [
         "`span` for a paragraph. It is not a block, so the page's spacing rules will not apply to it."
       ],
-      "a11y": "Neither element carries a role, so this changes nothing that is announced — it changes what the text is, structurally, for spacing and for selection."
+      "a11y": "Neither element carries a role, so this changes nothing that is announced \u2014 it changes what the text is, structurally, for spacing and for selection."
     },
     "role": {
       "summary": "Which step of the scale this text is set at.",
       "use": [
         "`supporting` for help text under a field, a timestamp, secondary metadata in a row.",
-        "`large` for a standfirst — one paragraph introducing a page, set above body size.",
+        "`large` for a standfirst \u2014 one paragraph introducing a page, set above body size.",
         "`label` for an uppercase eyebrow over a section or a group of fields."
       ],
       "dont": [
-        "`supporting` to mean disabled. It is smaller, not dimmer, and it is still meant to be read — `tone` is the prop that changes emphasis."
+        "`supporting` to mean disabled. It is smaller, not dimmer, and it is still meant to be read \u2014 `tone` is the prop that changes emphasis."
       ],
       "a11y": "`label` renders uppercase through `text-transform`, so the text stays lowercase in the accessibility tree and a screen reader does not spell it out letter by letter. Typing it in capitals would."
     },
@@ -128,16 +127,16 @@
       "summary": "Which of the three documented foreground steps it takes.",
       "use": [
         "`secondary` for text that supports the primary content and is still read in full.",
-        "`muted` for the least prominent text on a surface — a placeholder-like hint, a disabled row's caption."
+        "`muted` for the least prominent text on a surface \u2014 a placeholder-like hint, a disabled row's caption."
       ],
       "dont": [
         "A status or accent colour. Those belong to a role, and running text carrying one reads as a link or an error; Notice is the component for a coloured message.",
         "`muted` for anything load-bearing. It is the lowest of the three and the first to fail on an unusual background."
       ],
-      "a11y": "All three are contrast-verified against canvas, surface and subtle. None of them is below the text floor — this prop cannot make text fail contrast on a documented background, which is why it is a closed set of three rather than a colour."
+      "a11y": "All three are contrast-verified against canvas, surface and subtle. None of them is below the text floor \u2014 this prop cannot make text fail contrast on a documented background, which is why it is a closed set of three rather than a colour."
     },
     "className": {
-      "summary": "Extra classes, for placement — not for restyling it.",
+      "summary": "Extra classes, for placement \u2014 not for restyling it.",
       "use": [
         "The margin or measure the page wants, neither of which this component owns."
       ],
@@ -151,13 +150,13 @@
       "case": "A standfirst under a page title",
       "when": "One paragraph introducing a page, set above body size so it reads as the way in rather than as the first paragraph of the content.",
       "example": "<Text role=\"large\" tone=\"secondary\">Every value in this system comes from a token, and every token says what it is for.</Text>",
-      "notes": "`secondary` rather than `primary`: it supports the title above it and is still read in full. One of these per page — a second stops being an introduction."
+      "notes": "`secondary` rather than `primary`: it supports the title above it and is still read in full. One of these per page \u2014 a second stops being an introduction."
     },
     {
       "case": "Help text under a field",
       "when": "A line of guidance that belongs to the control above it.",
       "example": "<Text role=\"supporting\" tone=\"muted\">Used for billing receipts only.</Text>",
-      "notes": "`supporting` is smaller, not dimmer — `tone` is what changes emphasis, and the two are separate so help text can be small and still fully legible. If the field is a TextField, its own `description` prop already does this and wires up the `aria-describedby`; reach for this only outside one."
+      "notes": "`supporting` is smaller, not dimmer \u2014 `tone` is what changes emphasis, and the two are separate so help text can be small and still fully legible. If the field is a TextField, its own `description` prop already does this and wires up the `aria-describedby`; reach for this only outside one."
     },
     {
       "case": "An eyebrow over a group",
@@ -169,13 +168,13 @@
       "case": "A run inside a sentence",
       "when": "Part of a line needs a different step or tone from the rest of it.",
       "example": "<Text>Last synced <Text as=\"span\" tone=\"muted\">four minutes ago</Text>.</Text>",
-      "notes": "`span` because it is not a block — a nested `p` would close the outer one early and the page's spacing rules would apply to something that is half a sentence."
+      "notes": "`span` because it is not a block \u2014 a nested `p` would close the outer one early and the page's spacing rules would apply to something that is half a sentence."
     },
     {
       "case": "Reaching for the wrong component",
       "when": "The message is a warning the reader has to act on.",
       "example": "<Text tone=\"secondary\">Your trial ends in three days.</Text>",
-      "notes": "Don't lean on this and then colour it — `tone` is deliberately closed to three neutral steps, because a status colour on running text reads as a link or an error. A message that needs a colour needs Notice, which has the role tokens, the icon and somewhere to put the action."
+      "notes": "Don't lean on this and then colour it \u2014 `tone` is deliberately closed to three neutral steps, because a status colour on running text reads as a link or an error. A message that needs a colour needs Notice, which has the role tokens, the icon and somewhere to put the action."
     }
   ]
 }

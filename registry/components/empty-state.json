@@ -38,7 +38,6 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "Centred text in the space the content would have filled, with no box: an empty state replaces content, so it sits on the content's surface rather than on a card of its own.",
@@ -65,15 +64,15 @@
     "decisions": [
       {
         "decision": "Empty is not an error",
-        "why": "\"No invoices yet\" and \"Couldn't load invoices\" look alike and mean opposite things — one is a correct answer, the other is a failure the reader may need to retry or report. A failure is a Notice with the danger variant, in the same place. Keeping them apart stops a failed request from quietly telling the reader they have no data."
+        "why": "\"No invoices yet\" and \"Couldn't load invoices\" look alike and mean opposite things \u2014 one is a correct answer, the other is a failure the reader may need to retry or report. A failure is a Notice with the danger variant, in the same place. Keeping them apart stops a failed request from quietly telling the reader they have no data."
       },
       {
         "decision": "Two kinds of empty, and the copy differs, not the component",
-        "why": "First use — nothing has been created yet — wants an invitation and the action that creates the first item. No results — a search or filter matched nothing — wants the query restated and a way to clear it. Both are the same layout with different words; a `kind` prop would be a switch that changes nothing visible. The usage cases below are where the difference is written down."
+        "why": "First use \u2014 nothing has been created yet \u2014 wants an invitation and the action that creates the first item. No results \u2014 a search or filter matched nothing \u2014 wants the query restated and a way to clear it. Both are the same layout with different words; a `kind` prop would be a switch that changes nothing visible. The usage cases below are where the difference is written down."
       },
       {
         "decision": "The title is a styled paragraph, not a heading",
-        "why": "The empty state sits inside a section that already has a heading — the list's own — and cannot know its level, which is the problem Notice solves the same way. A heading here would add an outline entry for content that does not exist. The section's own heading, still visible above it, is what names the area."
+        "why": "The empty state sits inside a section that already has a heading \u2014 the list's own \u2014 and cannot know its level, which is the problem Notice solves the same way. A heading here would add an outline entry for content that does not exist. The section's own heading, still visible above it, is what names the area."
       },
       {
         "decision": "`live` is a prop, silent by default",
@@ -81,7 +80,7 @@
       },
       {
         "decision": "One action, at most",
-        "why": "An empty state exists to get the reader out of it. One action — Create the first one, Clear filters — is the way out; two is a choice the reader did not come here to make. Secondary help belongs in the description as a link."
+        "why": "An empty state exists to get the reader out of it. One action \u2014 Create the first one, Clear filters \u2014 is the way out; two is a choice the reader did not come here to make. Secondary help belongs in the description as a link."
       },
       {
         "decision": "An icon, never an illustration",
@@ -89,11 +88,11 @@
       },
       {
         "decision": "Line length: size.measure.compact",
-        "why": "The description is bounded at size.measure.compact, 45ch — short enough to read as one thought, centred under its heading, and in ch so it follows the text. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
+        "why": "The description is bounded at size.measure.compact, 45ch \u2014 short enough to read as one thought, centred under its heading, and in ch so it follows the text. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "Web and native",
-        "why": "Web: a `div`; with `live`, it carries `role=\"status\"` (polite) or `role=\"alert\"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole=\"header\"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a `div`; with `live`, it carries `role=\"status\"` (polite) or `role=\"alert\"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole=\"header\"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web."
       }
     ]
   },
@@ -102,7 +101,7 @@
       "summary": "What is empty, said plainly.",
       "use": [
         "First use: \"No invoices yet\".",
-        "No results: \"No tokens match ‘brand-teal’\" — restate the query, so the reader can see what they typed."
+        "No results: \"No tokens match \u2018brand-teal\u2019\" \u2014 restate the query, so the reader can see what they typed."
       ],
       "dont": [
         "\"Nothing here\" or \"Oops\". Say what is missing.",
@@ -132,7 +131,7 @@
     "icon": {
       "summary": "A glyph marking the area as intentionally empty. Omit for none.",
       "use": [
-        "An icon for the kind of thing that is missing — a file for documents, a search glyph for no results."
+        "An icon for the kind of thing that is missing \u2014 a file for documents, a search glyph for no results."
       ],
       "dont": [
         "An illustration or image. This slot is an icon at the icon scale's largest step."
@@ -170,7 +169,7 @@
     {
       "case": "No results after a search",
       "when": "A filter or search the reader just changed matched nothing.",
-      "example": "<EmptyState\n  live=\"polite\"\n  icon={SearchX}\n  title={`No tokens match ‘${query}’`}\n  action={<Button variant=\"secondary\" onClick={clearSearch}>Clear search</Button>}\n/>",
+      "example": "<EmptyState\n  live=\"polite\"\n  icon={SearchX}\n  title={`No tokens match \u2018${query}\u2019`}\n  action={<Button variant=\"secondary\" onClick={clearSearch}>Clear search</Button>}\n/>",
       "notes": "`live=\"polite\"` because the reader's focus is in the search field and the list changed somewhere else. The title restates the query, so a typo is visible."
     },
     {

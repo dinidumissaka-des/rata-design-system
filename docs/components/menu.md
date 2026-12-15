@@ -13,7 +13,6 @@ import { Menu } from "@rata/react";
 |---|---|
 | Registry name | `menu` |
 | Family | overlays |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `menu-item`, `icon` |
 

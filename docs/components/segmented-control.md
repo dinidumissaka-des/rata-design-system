@@ -13,7 +13,6 @@ import { SegmentedControl } from "@rata/react";
 |---|---|
 | Registry name | `segmented-control` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

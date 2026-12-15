@@ -13,7 +13,6 @@ import { Search } from "@rata/react";
 |---|---|
 | Registry name | `search` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon`, `spinner`, `visually-hidden` |
 

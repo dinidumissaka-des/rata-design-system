@@ -39,14 +39,13 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getSearchProps",
-    "summary": "A native `input[type=\"search\"]`, which the platform maps to `role=\"searchbox\"`. Its own construction rather than a `text-field` variant: a search has no validation states, is conventionally unlabelled on screen, carries a clear control, and answers Escape — none of which a text field does, and a `type` prop on TextField would have brought all four along as dead weight.",
+    "summary": "A native `input[type=\"search\"]`, which the platform maps to `role=\"searchbox\"`. Its own construction rather than a `text-field` variant: a search has no validation states, is conventionally unlabelled on screen, carries a clear control, and answers Escape \u2014 none of which a text field does, and a `type` prop on TextField would have brought all four along as dead weight.",
     "decisions": [
       {
         "decision": "Not a variant of TextField",
-        "why": "They share a look and nothing else. A text field is a value being collected — it validates, it carries helper text, it is labelled on screen. A search is a question being asked: it has no invalid state, its label is normally hidden, and its Escape and clear behaviours exist nowhere else. Sharing the CSS is the right amount of sharing."
+        "why": "They share a look and nothing else. A text field is a value being collected \u2014 it validates, it carries helper text, it is labelled on screen. A search is a question being asked: it has no invalid state, its label is normally hidden, and its Escape and clear behaviours exist nowhere else. Sharing the CSS is the right amount of sharing."
       },
       {
         "decision": "Escape clears the field only when there is something to clear",
@@ -62,7 +61,7 @@
       },
       {
         "decision": "Suggestions are deliberately out of scope",
-        "why": "A search field that proposes completions is a combobox — `aria-expanded`, a popup listbox, `aria-activedescendant` and its own focus model. That is a different ARIA pattern, not a prop on this one, and building it in here would make the plain case carry machinery it never uses. It belongs as its own registry entry when something needs it."
+        "why": "A search field that proposes completions is a combobox \u2014 `aria-expanded`, a popup listbox, `aria-activedescendant` and its own focus model. That is a different ARIA pattern, not a prop on this one, and building it in here would make the plain case carry machinery it never uses. It belongs as its own registry entry when something needs it."
       }
     ]
   },
@@ -73,10 +72,10 @@
         "Always. \"Search\" is fine when there is one; name what is being searched when there are several: \"Search invoices\"."
       ],
       "dont": [
-        "Relying on the placeholder instead. A placeholder is not a name — it disappears the moment someone types, and some screen readers never read it at all.",
+        "Relying on the placeholder instead. A placeholder is not a name \u2014 it disappears the moment someone types, and some screen readers never read it at all.",
         "The word \"search\" twice, once here and once in the placeholder. It is one control."
       ],
-      "a11y": "Bound with `for`/`id` like any label. Hidden by default — see `labelHidden` — but always present, because `role=\"searchbox\"` with no name is a 4.1.2 failure."
+      "a11y": "Bound with `for`/`id` like any label. Hidden by default \u2014 see `labelHidden` \u2014 but always present, because `role=\"searchbox\"` with no name is a 4.1.2 failure."
     },
     "labelHidden": {
       "summary": "Whether the label is off screen. Defaults to true, unlike every other field here.",
@@ -92,7 +91,7 @@
     "value": {
       "summary": "The query. Makes the component controlled.",
       "use": [
-        "Reading the query from your own state — a URL parameter, or a filter shared with the rest of the page."
+        "Reading the query from your own state \u2014 a URL parameter, or a filter shared with the rest of the page."
       ],
       "dont": [
         "Passing it alongside `defaultValue`. One of them owns the value."
@@ -116,7 +115,7 @@
         "Filtering as you type, over data already on the client."
       ],
       "dont": [
-        "Firing a network request from it directly. Debounce, or use `onSearch` — a request per keystroke is how a search box becomes the slowest thing on the page."
+        "Firing a network request from it directly. Debounce, or use `onSearch` \u2014 a request per keystroke is how a search box becomes the slowest thing on the page."
       ]
     },
     "onSearch": {
@@ -137,12 +136,12 @@
       "dont": [
         "Leaving it on while typing. It is for a committed query, and a spinner that flickers on every keystroke reads as breakage."
       ],
-      "a11y": "Sets `aria-busy` on the field. It does NOT announce the result — that is a live region of yours reporting how many things were found, because the count is the thing the reader needs and this component cannot know it."
+      "a11y": "Sets `aria-busy` on the field. It does NOT announce the result \u2014 that is a live region of yours reporting how many things were found, because the count is the thing the reader needs and this component cannot know it."
     },
     "landmark": {
       "summary": "Wraps the field in a search landmark.",
       "use": [
-        "THE search for the site or the app — the one someone navigating by landmark expects to find."
+        "THE search for the site or the app \u2014 the one someone navigating by landmark expects to find."
       ],
       "dont": [
         "A filter over a list on one page. That is not the site's search, and a second search landmark makes the real one ambiguous.",
@@ -165,7 +164,7 @@
         "`md` by default; `sm` in a dense toolbar; `lg` for a page's primary search."
       ],
       "dont": [
-        "Expecting the text to grow with it. Size changes the box, not the type — the same bargain Button and TextField make, which is what lets the three sit in one row."
+        "Expecting the text to grow with it. Size changes the box, not the type \u2014 the same bargain Button and TextField make, which is what lets the three sit in one row."
       ]
     },
     "clearLabel": {
@@ -180,24 +179,24 @@
     "disabled": {
       "summary": "Blocks the field while keeping it focusable and readable.",
       "use": [
-        "A search that cannot run yet — the index is still building."
+        "A search that cannot run yet \u2014 the index is still building."
       ],
       "dont": [
         "Disabling it to mean \"empty\". An empty search box is a usable one."
       ],
-      "a11y": "`aria-disabled` with `readOnly`, never the native attribute, so the field stays focusable and announced — the same contract `text-field` follows."
+      "a11y": "`aria-disabled` with `readOnly`, never the native attribute, so the field stays focusable and announced \u2014 the same contract `text-field` follows."
     },
     "id": {
       "summary": "Stable id for the input. Defaults to a generated one.",
       "use": [
-        "Pointing something else at the field — a `<label>` you render yourself, or an external `aria-controls`."
+        "Pointing something else at the field \u2014 a `<label>` you render yourself, or an external `aria-controls`."
       ],
       "dont": [
         "Reusing one across two fields. The label binding and the clear control's naming both hang off it."
       ]
     },
     "className": {
-      "summary": "Extra classes on the wrapper, for placement — not for restyling it.",
+      "summary": "Extra classes on the wrapper, for placement \u2014 not for restyling it.",
       "use": [
         "Sizing it within a layout: a search that should fill its toolbar."
       ],
@@ -211,13 +210,13 @@
       "case": "The site's search, in a header",
       "when": "The commonest case, and the only one that should be a landmark.",
       "example": "<Search\n  landmark\n  label=\"Search\"\n  placeholder=\"Search invoices\"\n  onSearch={(query) => navigate(`/search?q=${encodeURIComponent(query)}`)}\n/>",
-      "notes": "`label` is present and hidden, which is the default — the magnifier and the placeholder carry it on screen while the name is still there for anyone listening. `onSearch` rather than `onValueChange`, because this one navigates and should happen once."
+      "notes": "`label` is present and hidden, which is the default \u2014 the magnifier and the placeholder carry it on screen while the name is still there for anyone listening. `onSearch` rather than `onValueChange`, because this one navigates and should happen once."
     },
     {
       "case": "Filtering a list as you type",
       "when": "The data is already on the client, so every keystroke can be answered for free.",
       "example": "<Search\n  label=\"Filter rows\"\n  size=\"sm\"\n  value={query}\n  onValueChange={setQuery}\n/>",
-      "notes": "No `landmark`: this is a control over one list, not the site's search, and a second search landmark makes the real one ambiguous. No `onSearch` either — there is nothing to commit when the answer is already on screen."
+      "notes": "No `landmark`: this is a control over one list, not the site's search, and a second search landmark makes the real one ambiguous. No `onSearch` either \u2014 there is nothing to commit when the answer is already on screen."
     },
     {
       "case": "A committed query that went to the network",
@@ -227,20 +226,20 @@
     },
     {
       "case": "Don't: a placeholder standing in for the label",
-      "when": "Never — this is the shape to recognise and avoid.",
+      "when": "Never \u2014 this is the shape to recognise and avoid.",
       "example": "{/* Don't: the name disappears on the first keystroke. */}\n<Search label=\"\" placeholder=\"Search\" />",
-      "notes": "Don't. A placeholder is not a name: it is gone as soon as someone types, several screen readers never read it, and `role=\"searchbox\"` with no name is a 4.1.2 failure. `label` is required precisely so this cannot be written by accident — the empty string above is the only way to get close, and it is still wrong."
+      "notes": "Don't. A placeholder is not a name: it is gone as soon as someone types, several screen readers never read it, and `role=\"searchbox\"` with no name is a 4.1.2 failure. `label` is required precisely so this cannot be written by accident \u2014 the empty string above is the only way to get close, and it is still wrong."
     }
   ],
   "tokens": {
     "base": {
-      "summary": "The field itself, matching text-field step for step so the two line up in a row — including its focus treatment, which is that component's documented departure from the system ring.",
+      "summary": "The field itself, matching text-field step for step so the two line up in a row \u2014 including its focus treatment, which is that component's documented departure from the system ring.",
       "tokens": {
         "border": "border.default solid theme.border.strong",
         "border-radius": "radius.element",
         "background": "theme.bg.surface",
         "color": "theme.fg.primary",
-        "font-size": "type.control.size.md — constant across sizes, as size changes the box not the text",
+        "font-size": "type.control.size.md \u2014 constant across sizes, as size changes the box not the text",
         "line-height": "type.control.line-height.md",
         "placeholder colour": "theme.fg.muted",
         "hover": "inset band of theme.bg.muted at border.2",

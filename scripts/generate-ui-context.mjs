@@ -49,7 +49,7 @@ async function main() {
     const css = entry.status?.css?.state ?? "tbd";
     const react = entry.status?.react?.state ?? "tbd";
     const figma = entry.status?.figma?.state ?? "tbd";
-    return `| [${entry.name}](../docs/components/${entry.name}.md) | \`@rata/react\` | ${entry.family} | ${css} / ${react} / ${figma} | ${entry.tier ?? "free"} |`;
+    return `| [${entry.name}](../docs/components/${entry.name}.md) | \`@rata/react\` | ${entry.family} | ${css} / ${react} / ${figma} |`;
   });
 
   const propsSections = [];
@@ -86,8 +86,8 @@ this path is the honest answer to when it last actually moved.
 
 ## Components
 
-| Name | Import | Family | Status (css / react / figma) | Tier |
-|---|---|---|---|---|
+| Name | Import | Family | Status (css / react / figma) |
+|---|---|---|---|
 ${componentRows.join("\n")}
 
 ## Props

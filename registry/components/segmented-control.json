@@ -36,18 +36,17 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getSegmentedControlProps",
     "summary": "A `radiogroup` of `radio` options with one tab stop and arrow keys that select as they move. The radio pattern, because a segmented control is a question being answered and its value is submitted with the rest of a form.",
     "decisions": [
       {
-        "decision": "Which of three — and this is the question to settle first",
-        "why": "Three components in this system can look like one enclosed bar of options, which is why each one's contract says the same thing.\n\nSegmentedControl is a question with a short fixed set of answers, where showing them all is the point: single, always filled, cannot be cleared.\n\nToggleButtonGroup is the SAME ARIA pattern with a wider API — multiple selection, deselection, vertical orientation, the toggle-button variants. Reach for it when you need any of those, because this component deliberately cannot express them.\n\nTabs is a different pattern: tabs reveal a region, each naming a panel and each panel naming its tab. If what is being chosen is which content is shown rather than what gets submitted, it is Tabs — which can be drawn to look exactly like this, and is still announced as a tablist."
+        "decision": "Which of three \u2014 and this is the question to settle first",
+        "why": "Three components in this system can look like one enclosed bar of options, which is why each one's contract says the same thing.\n\nSegmentedControl is a question with a short fixed set of answers, where showing them all is the point: single, always filled, cannot be cleared.\n\nToggleButtonGroup is the SAME ARIA pattern with a wider API \u2014 multiple selection, deselection, vertical orientation, the toggle-button variants. Reach for it when you need any of those, because this component deliberately cannot express them.\n\nTabs is a different pattern: tabs reveal a region, each naming a panel and each panel naming its tab. If what is being chosen is which content is shown rather than what gets submitted, it is Tabs \u2014 which can be drawn to look exactly like this, and is still announced as a tablist."
       },
       {
         "decision": "It is narrower than ToggleButtonGroup on purpose, not by omission",
-        "why": "A segmented control has one shape: single selection, always filled, never empty. Every option the toggle group carries is one this cannot honour, so the narrow contract is the feature — an API that cannot express a cleared segmented control cannot produce one by accident. The cost is real and worth stating: this is a second implementation of a pattern the toggle group already covers, and the two can drift. These contracts are the mitigation, which is why both name the other."
+        "why": "A segmented control has one shape: single selection, always filled, never empty. Every option the toggle group carries is one this cannot honour, so the narrow contract is the feature \u2014 an API that cannot express a cleared segmented control cannot produce one by accident. The cost is real and worth stating: this is a second implementation of a pattern the toggle group already covers, and the two can drift. These contracts are the mitigation, which is why both name the other."
       },
       {
         "decision": "Re-picking the current answer is not a change",
@@ -63,7 +62,7 @@
       },
       {
         "decision": "The track is theme.bg.muted, and the background ladder gained a fourth step to allow it",
-        "why": "theme.bg.muted is documented as the most recessed background — \"an inset well, a track\" — which is this exactly. It nonetheless collided with the playground's own example stage, which was also using it, and the control vanished into the card demonstrating it.\n\nThe stage was the one in the wrong place: a stage is \"a quiet section band inside a surface\", which is theme.bg.subtle's job. But bg.subtle was tone 95 in light — identical to bg.canvas — and tone 10 in dark, identical to bg.surface, so four named steps resolved to three distinct values and the stage had taken muted because subtle could not do anything. bg.subtle has tones 97 and 15 of its own now, added to the palette's stops for this, so a section band and an inset well are finally different colours and neither needs a border to be seen."
+        "why": "theme.bg.muted is documented as the most recessed background \u2014 \"an inset well, a track\" \u2014 which is this exactly. It nonetheless collided with the playground's own example stage, which was also using it, and the control vanished into the card demonstrating it.\n\nThe stage was the one in the wrong place: a stage is \"a quiet section band inside a surface\", which is theme.bg.subtle's job. But bg.subtle was tone 95 in light \u2014 identical to bg.canvas \u2014 and tone 10 in dark, identical to bg.surface, so four named steps resolved to three distinct values and the stage had taken muted because subtle could not do anything. bg.subtle has tones 97 and 15 of its own now, added to the palette's stops for this, so a section band and an inset well are finally different colours and neither needs a border to be seen."
       }
     ]
   },
@@ -71,7 +70,7 @@
     "options": {
       "summary": "The answers, in the order they are read.",
       "use": [
-        "Two to about five short answers — a word each, ideally."
+        "Two to about five short answers \u2014 a word each, ideally."
       ],
       "dont": [
         "More than five, or long labels. The bar stops being scannable and a `RadioGroup` or a select reads better.",
@@ -83,7 +82,7 @@
     "value": {
       "summary": "The current answer. Makes the component controlled.",
       "use": [
-        "Driving it from state the rest of the page reads — a filter, a view mode."
+        "Driving it from state the rest of the page reads \u2014 a filter, a view mode."
       ],
       "dont": [
         "Passing it alongside `defaultValue`."
@@ -98,7 +97,7 @@
         "Opening on something other than the first answer."
       ],
       "dont": [
-        "A value that is not one of the options — nothing would be selected, which this control has no state for."
+        "A value that is not one of the options \u2014 nothing would be selected, which this control has no state for."
       ],
       "conflicts": [
         "value"
@@ -140,7 +139,7 @@
         "`md` by default; `sm` in a toolbar beside other small controls."
       ],
       "dont": [
-        "Expecting the text to grow with it — size changes the box, as everywhere else here."
+        "Expecting the text to grow with it \u2014 size changes the box, as everywhere else here."
       ]
     },
     "fullWidth": {
@@ -153,7 +152,7 @@
       ]
     },
     "className": {
-      "summary": "Extra classes on the group, for placement — not for restyling it.",
+      "summary": "Extra classes on the group, for placement \u2014 not for restyling it.",
       "use": [
         "Spacing it from what surrounds it."
       ],
@@ -167,7 +166,7 @@
       "case": "A view mode, chosen from three",
       "when": "The commonest case: a short fixed set where showing them all is the point.",
       "example": "<SegmentedControl\n  label=\"Range\"\n  value={range}\n  onValueChange={setRange}\n  options={[\n    { value: \"week\", label: \"Week\" },\n    { value: \"month\", label: \"Month\" },\n    { value: \"quarter\", label: \"Quarter\" },\n  ]}\n/>",
-      "notes": "`label` names the question, not the control — \"Range\", so a screen reader says \"Range, Month, selected\" rather than leaving the options unexplained. There is no cleared state to handle, which is the reason this exists rather than a `ToggleButtonGroup`."
+      "notes": "`label` names the question, not the control \u2014 \"Range\", so a screen reader says \"Range, Month, selected\" rather than leaving the options unexplained. There is no cleared state to handle, which is the reason this exists rather than a `ToggleButtonGroup`."
     },
     {
       "case": "Filling a narrow column",
@@ -177,16 +176,16 @@
     },
     {
       "case": "Don't: using it to switch which content is shown",
-      "when": "Never — this is the shape to recognise and avoid.",
+      "when": "Never \u2014 this is the shape to recognise and avoid.",
       "example": "{/* Don't: this is revealing a region, not answering a question. */}\n<SegmentedControl\n  label=\"View\"\n  value={view}\n  onValueChange={setView}\n  options={[\n    { value: \"details\", label: \"Details\" },\n    { value: \"history\", label: \"History\" },\n  ]}\n/>\n{view === \"details\" ? <Details /> : <History />}",
-      "notes": "Don't. Swapping content below it is what `Tabs` is: each tab names its panel and each panel names its tab, so a screen reader can move between them as regions. Written this way the relationship is invisible — a radiogroup says a form is being filled in, and the content that changed says nothing about why. `Tabs` with `variant=\"segmented\"` looks identical and is announced correctly."
+      "notes": "Don't. Swapping content below it is what `Tabs` is: each tab names its panel and each panel names its tab, so a screen reader can move between them as regions. Written this way the relationship is invisible \u2014 a radiogroup says a form is being filled in, and the content that changed says nothing about why. `Tabs` with `variant=\"segmented\"` looks identical and is announced correctly."
     }
   ],
   "tokens": {
     "base": {
       "summary": "The well: a recessed track the chosen option is raised out of, which is what makes the bar read as one control with a part selected rather than as buttons that happen to touch. That is the difference from toggle-button-group, which draws the same pattern as attached bordered buttons.",
       "tokens": {
-        "track background": "theme.bg.muted — exactly what that step is documented for: the most recessed background, an inset well or a track. No border: a track sitting a real step below what it is on does not need an edge drawn round it.",
+        "track background": "theme.bg.muted \u2014 exactly what that step is documented for: the most recessed background, an inset well or a track. No border: a track sitting a real step below what it is on does not need an edge drawn round it.",
         "track padding": "space.0-5",
         "track border-radius": "radius.element",
         "sizing": "hugs its options; fullWidth fills the container"

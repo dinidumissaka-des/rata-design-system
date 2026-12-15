@@ -409,20 +409,15 @@ use `react: na`. Three smaller additions:
   on both; `href`-style link props or `name` for form submission likely don't).
   Absent means both. It is a new key in `PROP_FIELDS` (`contract.mjs`), which
   currently rejects unknown fields — correctly.
-- **A per-platform tier** (decision N6: native is `pro`, web stays `free`).
-  Today `tier` is one top-level field (`free` | `pro`, default `free`), which
-  cannot say "free on the web, pro on native". Proposed: `tier` keeps its
-  meaning and becomes explicitly the **web** tier, and a sibling
-  `tiers.native` (same `free` | `pro` enum, default `pro`) sits alongside the
-  new `status.native` — so a manifest reads
-  `"tier": "free", "status": { …, "native": "future" }` and inherits
-  `native` = `pro` without stating it. A manifest states `tiers.native` only
-  to deviate from the default, which N6 gives no reason to do today. Keeping
-  `tier` rather than renaming it means no existing manifest, and nothing that
-  reads `tier`, changes; the CLI (`rata list`, `rata add --platform native`)
-  and the docs status matrix read the tier for the platform they show. When
-  `status.native` is `na` the native tier is meaningless and the build
-  should reject a stated `tiers.native`.
+- **A per-platform tier** — ~~proposed, now withdrawn~~. This section used to
+  propose a `tiers.native` field so a manifest could say "free on the web,
+  pro on native". Decision N6 has since been reversed: there are no tiers at
+  all, on either platform, and the `tier` field has been removed from every
+  manifest and from the tooling that read it. Nothing replaces it. Kept here
+  as a record of a proposal that was dropped, because the reasoning for the
+  reversal is a licensing decision rather than a technical one: a system
+  proposed as a public standard cannot have a tier an adopter must pay to
+  reach.
 
 **Tooling it touches** (none of it edited by this proposal):
 

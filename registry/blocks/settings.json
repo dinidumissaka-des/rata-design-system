@@ -210,7 +210,7 @@
   },
   "native": {
     "applies": true,
-    "reason": "App template: gets a native version by decision B3. Native is pro tier (decision N6) while the web version stays free; the registry field for that is proposed in docs/platforms.md §3.",
+    "reason": "App template: gets a native version by decision B3. Native and web ship under the same MIT licence (decision N6: no tiers).",
     "mapping": "Root screen: grouped list of categories; each pushes a screen of grouped sections (settings-page-section → list sections).",
     "ios": "NavigationStack with List(.insetGrouped).",
     "android": "PreferenceScreen hierarchy / Compose list with category headers."

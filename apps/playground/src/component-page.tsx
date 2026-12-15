@@ -149,7 +149,6 @@ export interface Contract {
   title: string;
   description: string;
   family: string;
-  tier: string;
   status: Record<string, { state: string; version?: string } | undefined>;
   dependencies: string[];
   importPath: string;
@@ -3510,7 +3509,7 @@ export function ComponentPage({
         </div>
         <p className="pg-component-description">{contract.description}</p>
         <p className="pg-note">
-          <code>{contract.name}</code> · {contract.family} · {contract.tier} tier
+          <code>{contract.name}</code> · {contract.family}
           {contract.dependencies.length > 0 && <> · depends on {contract.dependencies.join(", ")}</>}
         </p>
       </section>

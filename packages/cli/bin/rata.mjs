@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rata CLI — v0: resolves components from the local monorepo registry.
 // Later: fetch manifests over HTTPS from the hosted registry, with license
-// auth (`rata login`) gating pro-tier components.
+// auth. Every component in this system is free to install.
 //
 // `list` / `add` are the copy-paste distribution tool for consumer repos.
 // `props` / `tokens` / `pages` are the agent-lookup surface described in
@@ -58,7 +58,7 @@ async function list(dense) {
     const css = entry.status?.css?.state ?? "tbd";
     const react = entry.status?.react?.state ?? "tbd";
     console.log(
-      `${entry.name.padEnd(nameWidth)} ${entry.family.padEnd(12)} css:${css.padEnd(12)} react:${react.padEnd(12)} [${entry.tier ?? "free"}]`
+      `${entry.name.padEnd(nameWidth)} ${entry.family.padEnd(12)} css:${css.padEnd(12)} react:${react}`
     );
   }
 }

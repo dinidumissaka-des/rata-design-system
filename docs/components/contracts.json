@@ -4,7 +4,6 @@
     "title": "Avatar",
     "description": "A person or entity's image, falling back to initials when there is none.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -159,7 +158,6 @@
     "title": "Badge",
     "description": "A small inline label for a status, a count, or a category.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -336,7 +334,6 @@
     "title": "Bottom Nav",
     "description": "Three to five top-level destinations in a bar held to the bottom of a narrow viewport.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -486,7 +483,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "On the web it renders `<nav aria-label={label}>` holding a `<ul role=\"list\">` of `<li>`, each with an `<a href>` that carries `aria-current=\"page\"` when current. (`role=\"list\"` is explicit because Safari drops list semantics from a list styled `list-style: none`.) On React Native there is no address bar and no link, and the platform convention is the one VoiceOver and TalkBack announce for UITabBar and BottomNavigationView: a `View` with `accessibilityRole=\"tablist\"` holding a `Pressable` per item with `accessibilityRole=\"tab\"` and `accessibilityState={{ selected: current }}`, so it is read 'Inbox, tab, 1 of 4, selected'. That divergence is deliberate — each platform gets the role its readers already know. Web-only: `href`, `onClick` (a DOM `MouseEvent`), and `className`. Native-only, when that package exists: `onPress` on the item in place of `href`, and the safe-area inset read from `useSafeAreaInsets()` rather than `env()`. There is no gesture in this component, so nothing needs a non-gesture equivalent. Rata-drawn, not the OS tab bar (decision N5): `UITabBar` and `BottomNavigationView` belong to a navigator, and `@rata/native` does not couple to one (decision N3), so the bar is a drawn `View` driven by each item's `onPress` and `current`, carrying the tab roles those OS bars announce. The native implementation ships in the pro tier (decision N6)."
+          "why": "On the web it renders `<nav aria-label={label}>` holding a `<ul role=\"list\">` of `<li>`, each with an `<a href>` that carries `aria-current=\"page\"` when current. (`role=\"list\"` is explicit because Safari drops list semantics from a list styled `list-style: none`.) On React Native there is no address bar and no link, and the platform convention is the one VoiceOver and TalkBack announce for UITabBar and BottomNavigationView: a `View` with `accessibilityRole=\"tablist\"` holding a `Pressable` per item with `accessibilityRole=\"tab\"` and `accessibilityState={{ selected: current }}`, so it is read 'Inbox, tab, 1 of 4, selected'. That divergence is deliberate — each platform gets the role its readers already know. Web-only: `href`, `onClick` (a DOM `MouseEvent`), and `className`. Native-only, when that package exists: `onPress` on the item in place of `href`, and the safe-area inset read from `useSafeAreaInsets()` rather than `env()`. There is no gesture in this component, so nothing needs a non-gesture equivalent. Rata-drawn, not the OS tab bar (decision N5): `UITabBar` and `BottomNavigationView` belong to a navigator, and `@rata/native` does not couple to one (decision N3), so the bar is a drawn `View` driven by each item's `onPress` and `current`, carrying the tab roles those OS bars announce."
         }
       ]
     },
@@ -550,7 +547,6 @@
     "title": "Breadcrumbs",
     "description": "The trail from the site's root to the current page.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -656,7 +652,6 @@
     "title": "Button",
     "description": "Primary, secondary, tertiary, and destructive actions in three sizes, with loading and icon-only modes.",
     "family": "buttons",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -870,7 +865,6 @@
     "title": "Button Group",
     "description": "A named set of related buttons, spaced or attached into one bar, horizontal or vertical.",
     "family": "buttons",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -1048,7 +1042,6 @@
     "title": "Card",
     "description": "A bordered surface holding one self-contained item among several — a widget, a gallery entry, a settings group.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -1225,7 +1218,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: the element `as` names — `div` by default, or `article`, `section` or `li` — with no role added, because each of those elements already carries the right one. A `section` card should be named by its heading through `aria-labelledby`, or it is not exposed as a region at all. React Native: a `View` with no `accessibilityRole`, because RN has no article, section or listitem role that platforms announce; the list semantics of a gallery belong to the `FlatList` that renders the cards, not to each card. `as` is web-only and is ignored on native. `media` works on both; on native the clip comes from `overflow: \"hidden\"` with the same radius token. No OS control (decision N5): the card is Rata-drawn on both platforms, from the same recipe. On native, `raised` is the platform shadow (`elevation` on Android) taken from the same token. The stretched link is web-only — a nested `Text` link cannot be stretched — so on native the heading's Link is the target, and a list of whole-row targets is ListItem's job. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: the element `as` names — `div` by default, or `article`, `section` or `li` — with no role added, because each of those elements already carries the right one. A `section` card should be named by its heading through `aria-labelledby`, or it is not exposed as a region at all. React Native: a `View` with no `accessibilityRole`, because RN has no article, section or listitem role that platforms announce; the list semantics of a gallery belong to the `FlatList` that renders the cards, not to each card. `as` is web-only and is ignored on native. `media` works on both; on native the clip comes from `overflow: \"hidden\"` with the same radius token. No OS control (decision N5): the card is Rata-drawn on both platforms, from the same recipe. On native, `raised` is the platform shadow (`elevation` on Android) taken from the same token. The stretched link is web-only — a nested `Text` link cannot be stretched — so on native the heading's Link is the target, and a list of whole-row targets is ListItem's job."
         },
         {
           "decision": "Gate 2: every state's token mapping is approved",
@@ -1283,7 +1276,6 @@
     "title": "Checkbox",
     "description": "A single on/off choice, with an indeterminate state for a parent summarising its children.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -1563,7 +1555,6 @@
     "title": "Chip",
     "description": "A value the reader has added — a recipient, a selected filter, a tag on a record — shown with a control to remove it.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -1749,7 +1740,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "On the web it renders `<span>` with the text and `<button type=\"button\" aria-label=\"Remove …\">` holding an `aria-hidden` glyph, with `aria-disabled` on the button when disabled. A set of chips is the caller's `<ul role=\"list\">` with one per `<li>`, so the count is announced. On React Native it renders a `View` with `accessible`, `accessibilityLabel` set to the value, and `accessibilityActions={[{ name: \"delete\", label: removeLabel }]}` handled by `onAccessibilityAction` — one focus stop with the platform's own delete action, which is the native idiom and the reason the web needs a separate button and native does not. The visible remove `Pressable` is then `importantForAccessibility=\"no-hide-descendants\"` / `accessibilityElementsHidden`, so it is a touch target and not a second stop. `className` is web-only; no prop is native-only. There is no gesture: removal is always a press. Rata-drawn (decision N5): neither platform's OS controls include an input chip, so it is drawn from the same recipe; the delete action is the OS accessibility action. The native implementation ships in the pro tier (decision N6)."
+          "why": "On the web it renders `<span>` with the text and `<button type=\"button\" aria-label=\"Remove …\">` holding an `aria-hidden` glyph, with `aria-disabled` on the button when disabled. A set of chips is the caller's `<ul role=\"list\">` with one per `<li>`, so the count is announced. On React Native it renders a `View` with `accessible`, `accessibilityLabel` set to the value, and `accessibilityActions={[{ name: \"delete\", label: removeLabel }]}` handled by `onAccessibilityAction` — one focus stop with the platform's own delete action, which is the native idiom and the reason the web needs a separate button and native does not. The visible remove `Pressable` is then `importantForAccessibility=\"no-hide-descendants\"` / `accessibilityElementsHidden`, so it is a touch target and not a second stop. `className` is web-only; no prop is native-only. There is no gesture: removal is always a press. Rata-drawn (decision N5): neither platform's OS controls include an input chip, so it is drawn from the same recipe; the delete action is the OS accessibility action."
         }
       ]
     },
@@ -1793,7 +1784,6 @@
     "title": "Combobox",
     "description": "A text input that filters a popup list of options, for choices too many to scan or too rich for a native select.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -2261,7 +2251,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: an `<input role=\"combobox\">` with `aria-expanded`, `aria-controls`, `aria-autocomplete=\"list\"` and `aria-activedescendant`, a `<ul role=\"listbox\">` of `<li role=\"option\" aria-selected>` in a manual popover, and a hidden input carrying `name`. Touch works the same as pointer; on a narrow viewport the popup still anchors below the field, sized to stay above the on-screen keyboard. React Native: a `TextInput` with `accessibilityRole=\"combobox\"` and `accessibilityState={{ expanded }}`, with results in a `FlatList` of `Pressable` rows carrying `accessibilityState={{ selected, disabled }}`. There is no `aria-activedescendant` on native — the screen reader moves into the list itself — so the highlight model and the count region are web-only behaviour, and native announces the count with `AccessibilityInfo.announceForAccessibility`. On a phone the results render in a full-screen `Modal` with the input pinned at the top, because an anchored list below a field is under the keyboard. `name` is web-only: there is no form post on native. `size` is web-only; native rows take the platform's minimum touch height. Rata-drawn (decision N5): neither platform has an OS combobox, so the field is the platform `TextInput` and the results list is drawn by Rata from the same recipe. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: an `<input role=\"combobox\">` with `aria-expanded`, `aria-controls`, `aria-autocomplete=\"list\"` and `aria-activedescendant`, a `<ul role=\"listbox\">` of `<li role=\"option\" aria-selected>` in a manual popover, and a hidden input carrying `name`. Touch works the same as pointer; on a narrow viewport the popup still anchors below the field, sized to stay above the on-screen keyboard. React Native: a `TextInput` with `accessibilityRole=\"combobox\"` and `accessibilityState={{ expanded }}`, with results in a `FlatList` of `Pressable` rows carrying `accessibilityState={{ selected, disabled }}`. There is no `aria-activedescendant` on native — the screen reader moves into the list itself — so the highlight model and the count region are web-only behaviour, and native announces the count with `AccessibilityInfo.announceForAccessibility`. On a phone the results render in a full-screen `Modal` with the input pinned at the top, because an anchored list below a field is under the keyboard. `name` is web-only: there is no form post on native. `size` is web-only; native rows take the platform's minimum touch height. Rata-drawn (decision N5): neither platform has an OS combobox, so the field is the platform `TextInput` and the results list is drawn by Rata from the same recipe."
         }
       ]
     },
@@ -2338,7 +2328,6 @@
     "title": "Date Picker",
     "description": "A labelled field for one calendar date: typed in the page's locale, or chosen from a calendar grid.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -2758,7 +2747,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a text input inside a Field, a calendar `<button>` with a click guard, a hidden input carrying `name`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are buttons with `aria-selected`, `aria-current=\"date\"` on today, and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: no typed entry and no drawn calendar — the field is a `Pressable` with `accessibilityRole=\"button\"`, the label as its name and the formatted date as `accessibilityValue={{ text }}`, opening the OS picker (UIDatePicker on iOS, the Material date dialog on Android). That is the right picker on a phone and it is accessible by construction, but it costs three things: it is not in core, so it is a community-package dependency; it cannot be styled; and Android's picker supports `min` and `max` but not individual unavailable days, so on native `isDateUnavailable` is enforced after the choice, as an `invalid` status with a message, rather than in the picker. `firstDayOfWeek` is honoured on Android only. `isDateUnavailable` as an in-grid affordance, `placeholder`, `name` and `size` are web-only. The OS control on native, not a Rata-drawn calendar (decision N5): the system picker is the one a phone's readers already know, and it is accessible by construction; the web keeps the Rata-drawn calendar for the reasons above. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a text input inside a Field, a calendar `<button>` with a click guard, a hidden input carrying `name`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are buttons with `aria-selected`, `aria-current=\"date\"` on today, and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: no typed entry and no drawn calendar — the field is a `Pressable` with `accessibilityRole=\"button\"`, the label as its name and the formatted date as `accessibilityValue={{ text }}`, opening the OS picker (UIDatePicker on iOS, the Material date dialog on Android). That is the right picker on a phone and it is accessible by construction, but it costs three things: it is not in core, so it is a community-package dependency; it cannot be styled; and Android's picker supports `min` and `max` but not individual unavailable days, so on native `isDateUnavailable` is enforced after the choice, as an `invalid` status with a message, rather than in the picker. `firstDayOfWeek` is honoured on Android only. `isDateUnavailable` as an in-grid affordance, `placeholder`, `name` and `size` are web-only. The OS control on native, not a Rata-drawn calendar (decision N5): the system picker is the one a phone's readers already know, and it is accessible by construction; the web keeps the Rata-drawn calendar for the reasons above."
         }
       ]
     },
@@ -2850,7 +2839,6 @@
     "title": "Date Range Picker",
     "description": "A labelled field for a start and an end date: each typed in the page's locale, or both chosen on one calendar grid.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -3320,7 +3308,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `role=\"group\"` labelled by `label`, holding two text inputs with their own labels, a calendar `<button>` with a click guard, two hidden inputs carrying `startName` and `endName`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are `role=\"gridcell\"` cells each holding a day button, with `aria-selected` on the ends' cells (ARIA does not support it on `button`), `aria-current=\"date\"` on today and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: the two ends are `Pressable` fields with `accessibilityRole=\"button\"` and the formatted date as `accessibilityValue={{ text }}`, opening one calendar through the core `Modal` as a sheet. Rata-drawn, not the OS control (decision N5): iOS's date picker has no range mode and Android's range picker belongs to the Material library rather than the OS, so native draws the calendar from the same grid primitive and recipe as the web — which is also why the grid is a primitive. Typed entry, `placeholder`, `startName`, `endName` and `size` are web-only. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `role=\"group\"` labelled by `label`, holding two text inputs with their own labels, a calendar `<button>` with a click guard, two hidden inputs carrying `startName` and `endName`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are `role=\"gridcell\"` cells each holding a day button, with `aria-selected` on the ends' cells (ARIA does not support it on `button`), `aria-current=\"date\"` on today and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: the two ends are `Pressable` fields with `accessibilityRole=\"button\"` and the formatted date as `accessibilityValue={{ text }}`, opening one calendar through the core `Modal` as a sheet. Rata-drawn, not the OS control (decision N5): iOS's date picker has no range mode and Android's range picker belongs to the Material library rather than the OS, so native draws the calendar from the same grid primitive and recipe as the web — which is also why the grid is a primitive. Typed entry, `placeholder`, `startName`, `endName` and `size` are web-only."
         }
       ]
     },
@@ -3420,7 +3408,6 @@
     "title": "Dialog",
     "description": "Modal dialog with focus trapping, scroll locking, and dismiss behavior.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -3786,7 +3773,6 @@
     "title": "Disclosure",
     "description": "A button that shows and hides a panel of content, expanded in place.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -4059,7 +4045,6 @@
     "title": "Divider",
     "description": "A rule marking a change of topic within a page, or a separation between groups in a toolbar.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -4175,7 +4160,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: `<hr>` horizontally; `<div role=\"separator\" aria-orientation=\"vertical\">` vertically; with `decorative`, the same element with `aria-hidden=\"true\"` (and `role=\"none\"` on the `<hr>`). React Native has no separator role: a hairline `View` that is always hidden from assistive tech with `importantForAccessibility=\"no\"` and `accessibilityElementsHidden`, whatever `decorative` says — the topic change is carried by the heading that follows it, which is the only structure native screen readers navigate by. `decorative` therefore has an effect on web only. Rata-drawn (decision N5): there is no OS separator control. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: `<hr>` horizontally; `<div role=\"separator\" aria-orientation=\"vertical\">` vertically; with `decorative`, the same element with `aria-hidden=\"true\"` (and `role=\"none\"` on the `<hr>`). React Native has no separator role: a hairline `View` that is always hidden from assistive tech with `importantForAccessibility=\"no\"` and `accessibilityElementsHidden`, whatever `decorative` says — the topic change is carried by the heading that follows it, which is the only structure native screen readers navigate by. `decorative` therefore has an effect on web only. Rata-drawn (decision N5): there is no OS separator control."
         }
       ]
     },
@@ -4204,7 +4189,6 @@
     "title": "Empty state",
     "description": "What a collection shows when it has nothing in it: why it is empty, and the one thing to do about it.",
     "family": "feedback",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -4385,7 +4369,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `div`; with `live`, it carries `role=\"status\"` (polite) or `role=\"alert\"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole=\"header\"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `div`; with `live`, it carries `role=\"status\"` (polite) or `role=\"alert\"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole=\"header\"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web."
         }
       ]
     },
@@ -4417,7 +4401,6 @@
     "title": "FAB",
     "description": "The one primary action of a screen, floating over its content at the bottom inline-end corner.",
     "family": "buttons",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -4636,7 +4619,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "On the web it renders `<button type=\"button\">`, position fixed, with `aria-label={label}` only when `labelHidden` is set — otherwise the visible text is the name, and the icon is `aria-hidden`. While `loading` it carries `aria-disabled=\"true\"` and `aria-busy=\"true\"`. On React Native it renders a `Pressable` with `accessibilityRole=\"button\"`, `accessibilityLabel={label}`, and `accessibilityState={{ disabled, busy: loading }}`, absolutely positioned inside the screen and offset by `useSafeAreaInsets()`. Web-only: `className`, and the BottomNav clearance, which is a CSS `:has()` rule — a native screen knows its tab bar's height from the navigator and offsets by that instead. No prop is native-only. There is no gesture. Rata-drawn (decision N5): iOS has no floating action button and Android's is a Material library component rather than an OS control, so it is a drawn `Pressable` from the same recipe on both. The native implementation ships in the pro tier (decision N6)."
+          "why": "On the web it renders `<button type=\"button\">`, position fixed, with `aria-label={label}` only when `labelHidden` is set — otherwise the visible text is the name, and the icon is `aria-hidden`. While `loading` it carries `aria-disabled=\"true\"` and `aria-busy=\"true\"`. On React Native it renders a `Pressable` with `accessibilityRole=\"button\"`, `accessibilityLabel={label}`, and `accessibilityState={{ disabled, busy: loading }}`, absolutely positioned inside the screen and offset by `useSafeAreaInsets()`. Web-only: `className`, and the BottomNav clearance, which is a CSS `:has()` rule — a native screen knows its tab bar's height from the navigator and offsets by that instead. No prop is native-only. There is no gesture. Rata-drawn (decision N5): iOS has no floating action button and Android's is a Material library component rather than an OS control, so it is a drawn `Pressable` from the same recipe on both."
         },
         {
           "decision": "BottomNav publishes the clearance; the FAB reads it",
@@ -4686,7 +4669,6 @@
     "title": "Field",
     "description": "The label, helper text, message and validation state around a form control.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -4994,7 +4976,6 @@
     "title": "File Upload",
     "description": "Choose files with a button or drop them in, see what was chosen, and remove what was not meant.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -5407,7 +5388,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a visually hidden `<input type=\"file\">` carrying `name`, `accept` and `multiple`; the system Button; a drop zone `<div>` with no role; and the file list as a `<ul>` with one remove button per row, all inside a `role=\"group\"` labelled by `label`. React Native has no file input. The native component is a `Pressable` with `accessibilityRole=\"button\"` opening the OS document picker — which is not in core, so it is a community-package dependency every native consumer installs, and photos from the library are a second picker with its own permission prompt. That costs three things: `dropzone` is web-only; `accept` extensions such as `.pdf` are web-only, because native pickers filter by type (MIME on Android, translated to UTIs on iOS), which is why `accept` should lead with MIME types; and `name` is web-only, since there is no form post. `PickedFile` is the same shape on both — `{ name, size, type }` — with `file: File` on web and `uri` on native, so validation code is shared. The OS control, not a Rata-drawn one (decision N5): choosing goes through the OS document picker on native and the OS file dialog on web, because no drawn control can reach the file system; the button and the file list around it are Rata-drawn from the same recipe. On native a row's bar is a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max: 100, now: progress }}`. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a visually hidden `<input type=\"file\">` carrying `name`, `accept` and `multiple`; the system Button; a drop zone `<div>` with no role; and the file list as a `<ul>` with one remove button per row, all inside a `role=\"group\"` labelled by `label`. React Native has no file input. The native component is a `Pressable` with `accessibilityRole=\"button\"` opening the OS document picker — which is not in core, so it is a community-package dependency every native consumer installs, and photos from the library are a second picker with its own permission prompt. That costs three things: `dropzone` is web-only; `accept` extensions such as `.pdf` are web-only, because native pickers filter by type (MIME on Android, translated to UTIs on iOS), which is why `accept` should lead with MIME types; and `name` is web-only, since there is no form post. `PickedFile` is the same shape on both — `{ name, size, type }` — with `file: File` on web and `uri` on native, so validation code is shared. The OS control, not a Rata-drawn one (decision N5): choosing goes through the OS document picker on native and the OS file dialog on web, because no drawn control can reach the file system; the button and the file list around it are Rata-drawn from the same recipe. On native a row's bar is a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max: 100, now: progress }}`."
         }
       ]
     },
@@ -5472,7 +5453,6 @@
     "title": "Heading",
     "description": "A heading whose outline level and visual size are stated separately.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -5633,7 +5613,6 @@
     "title": "Icon",
     "description": "A Lucide glyph sized from the size.icon.* scale, inheriting its colour from the text around it.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -5772,7 +5751,6 @@
     "title": "Link",
     "description": "A navigation to another page or place, styled either inside running text or standing on its own.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -5929,7 +5907,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: an `<a href>`; `newTab` adds `target` and `rel`, a glyph and a visually-hidden suffix; a router intercepts `onClick` and calls `preventDefault`. React Native has no anchor: the link is a nested `Text` with `accessibilityRole=\"link\"` and `onPress`, so it flows inside a paragraph, and `href` is opened with `Linking.openURL` unless the caller's `onPress` handles it for in-app navigation. `newTab` is web-only. `variant` works on both; the native state-layer equivalent is the `Pressable` pressed style, and the inline underline is `textDecorationLine: \"underline\"`. The OS's own text and link handling, not a Rata-drawn control (decision N5): the platform `Text` carries the link and `Linking` opens it; Rata supplies only the colour and underline. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: an `<a href>`; `newTab` adds `target` and `rel`, a glyph and a visually-hidden suffix; a router intercepts `onClick` and calls `preventDefault`. React Native has no anchor: the link is a nested `Text` with `accessibilityRole=\"link\"` and `onPress`, so it flows inside a paragraph, and `href` is opened with `Linking.openURL` unless the caller's `onPress` handles it for in-app navigation. `newTab` is web-only. `variant` works on both; the native state-layer equivalent is the `Pressable` pressed style, and the inline underline is `textDecorationLine: \"underline\"`. The OS's own text and link handling, not a Rata-drawn control (decision N5): the platform `Text` carries the link and `Linking` opens it; Rata supplies only the colour and underline."
         },
         {
           "decision": "Gate 2: every state's token mapping is approved",
@@ -5980,7 +5958,6 @@
     "title": "List",
     "description": "A vertical stack of rows — contacts, settings, messages, files — each a ListItem, divided and edge-to-edge.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -6162,7 +6139,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "On the web it renders `<ul role=\"list\">`, named by `aria-label` or `aria-labelledby` when given one. The explicit role is load-bearing: Safari removes list semantics from a list styled `list-style: none`, which is every list here, and without it VoiceOver stops announcing 'list, 12 items'. On React Native it renders a `View` with `accessibilityRole=\"list\"` for short static lists. A long native list should be a `FlatList` — virtualization is not optional at a few hundred rows on a phone — so the native package is expected to take `data` and `renderItem` where the web takes `children`; that divergence is an open question for the native package's own gate 1. `className` is web-only. Swipe actions live on ListItem, and this component has no gesture of its own. Rata-drawn rows inside the core list views (decision N5): `View` or `FlatList` supplies the scrolling and the list semantics, and no OS table or list styling (UITableView, RecyclerView) is used. The native implementation ships in the pro tier (decision N6)."
+          "why": "On the web it renders `<ul role=\"list\">`, named by `aria-label` or `aria-labelledby` when given one. The explicit role is load-bearing: Safari removes list semantics from a list styled `list-style: none`, which is every list here, and without it VoiceOver stops announcing 'list, 12 items'. On React Native it renders a `View` with `accessibilityRole=\"list\"` for short static lists. A long native list should be a `FlatList` — virtualization is not optional at a few hundred rows on a phone — so the native package is expected to take `data` and `renderItem` where the web takes `children`; that divergence is an open question for the native package's own gate 1. `className` is web-only. Swipe actions live on ListItem, and this component has no gesture of its own. Rata-drawn rows inside the core list views (decision N5): `View` or `FlatList` supplies the scrolling and the list semantics, and no OS table or list styling (UITableView, RecyclerView) is used."
         },
         {
           "decision": "A row's focus ring is drawn inside the row, so the list needs no block padding",
@@ -6198,7 +6175,6 @@
     "title": "List Item",
     "description": "One row in a List: a line of text, an optional second line, slots at either end, and optionally a link, a button, or secondary actions.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -6463,7 +6439,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "On the web it renders `<li>`, with an `<a href>` or `<button type=\"button\">` over the text when interactive, `aria-describedby` to the description, and `aria-disabled` when disabled. The actions trigger is an icon-only Button with `aria-haspopup=\"menu\"` opening a Menu. On React Native it renders a `View` (or a `Pressable` with `accessibilityRole=\"link\"` or `\"button\"` when interactive), `accessibilityHint` from the description, and `accessibilityState={{ disabled }}`. `actions` become the row's `accessibilityActions`, with `onAccessibilityAction` dispatching to each `onSelect` — so VoiceOver's actions rotor and TalkBack's actions menu reach them from the row itself — and the visible trailing button remains for touch. A future swipe reveals the same array on both platforms. Web-only: `href`, `onClick` (a DOM `MouseEvent`) and `className`; the native package takes `onPress` in their place. No prop is native-only. Rata-drawn (decision N5): the row is a drawn `View` or `Pressable` from the same recipe, not an OS table cell. The native implementation ships in the pro tier (decision N6)."
+          "why": "On the web it renders `<li>`, with an `<a href>` or `<button type=\"button\">` over the text when interactive, `aria-describedby` to the description, and `aria-disabled` when disabled. The actions trigger is an icon-only Button with `aria-haspopup=\"menu\"` opening a Menu. On React Native it renders a `View` (or a `Pressable` with `accessibilityRole=\"link\"` or `\"button\"` when interactive), `accessibilityHint` from the description, and `accessibilityState={{ disabled }}`. `actions` become the row's `accessibilityActions`, with `onAccessibilityAction` dispatching to each `onSelect` — so VoiceOver's actions rotor and TalkBack's actions menu reach them from the row itself — and the visible trailing button remains for touch. A future swipe reveals the same array on both platforms. Web-only: `href`, `onClick` (a DOM `MouseEvent`) and `className`; the native package takes `onPress` in their place. No prop is native-only. Rata-drawn (decision N5): the row is a drawn `View` or `Pressable` from the same recipe, not an OS table cell."
         },
         {
           "decision": "The stretched hit area is the target's ::before; the state layer keeps the row's ::after",
@@ -6527,7 +6503,6 @@
     "title": "Menu",
     "description": "A transient list of actions anchored to a trigger.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -6754,7 +6729,6 @@
     "title": "MenuItem",
     "description": "One action in a Menu, plus the separator that groups them.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -6982,7 +6956,6 @@
     "title": "MobileNav",
     "description": "A navigation drawer behind a trigger, for viewports too narrow for a rail.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -7266,7 +7239,6 @@
     "title": "Notice",
     "description": "An inline banner carrying an informational, success, warning, or error message.",
     "family": "feedback",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -7550,7 +7522,6 @@
     "title": "Number Field",
     "description": "A labelled input for a numeric quantity, with keyboard and button stepping, locale-aware formatting, and bounds.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -8004,7 +7975,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: the text input above with `role=\"spinbutton\"` inside a Field, two `<button tabindex=\"-1\">` with `aria-label`, and a hidden input carrying `name`. React Native: a `TextInput` with `keyboardType=\"decimal-pad\"` — or `numbers-and-punctuation` when `min` is below zero, because the iOS decimal pad has no minus key — flanked by two `Pressable` buttons with `accessibilityRole=\"button\"` and the two labels. iOS cannot make one element both editable text and adjustable, so on native the input keeps its text role and the stepping lives on the buttons; `accessibilityValue={{ min, max, now, text }}` is set on the input so the range is still announced. `name` and `size` are web-only. Rata-drawn around the OS text input (decision N5): the `TextInput` is the platform's own and the step buttons are drawn from the recipe — not `UIStepper`, which has no text entry and no Android counterpart. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: the text input above with `role=\"spinbutton\"` inside a Field, two `<button tabindex=\"-1\">` with `aria-label`, and a hidden input carrying `name`. React Native: a `TextInput` with `keyboardType=\"decimal-pad\"` — or `numbers-and-punctuation` when `min` is below zero, because the iOS decimal pad has no minus key — flanked by two `Pressable` buttons with `accessibilityRole=\"button\"` and the two labels. iOS cannot make one element both editable text and adjustable, so on native the input keeps its text role and the stepping lives on the buttons; `accessibilityValue={{ min, max, now, text }}` is set on the input so the range is still announced. `name` and `size` are web-only. Rata-drawn around the OS text input (decision N5): the `TextInput` is the platform's own and the step buttons are drawn from the recipe — not `UIStepper`, which has no text entry and no Android counterpart."
         }
       ]
     },
@@ -8050,7 +8021,6 @@
     "title": "Pagination",
     "description": "Links to the pages of a long, ordered result set, with previous, next and the current page marked.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -8221,7 +8191,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: `<nav aria-label>` around a `<ul>` of `<a>` elements, `aria-current=\"page\"` on the current one, `aria-disabled` on an unavailable Previous or Next. React Native has no URLs to link to, so `href` is web-only and `onPageChange` is what drives navigation; it is required there. Each item is a `Pressable` with `accessibilityRole=\"button\"` — on native, changing a page is an action rather than a link — with `accessibilityLabel` \"Page 4\" and `accessibilityState` carrying `selected` for the current page and `disabled` for an unavailable Previous or Next. The row wraps in a `View` with `accessibilityLabel` set from `label`. Rata-drawn (decision N5): there is no OS page-selector control, so each item is a drawn `Pressable`. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: `<nav aria-label>` around a `<ul>` of `<a>` elements, `aria-current=\"page\"` on the current one, `aria-disabled` on an unavailable Previous or Next. React Native has no URLs to link to, so `href` is web-only and `onPageChange` is what drives navigation; it is required there. Each item is a `Pressable` with `accessibilityRole=\"button\"` — on native, changing a page is an action rather than a link — with `accessibilityLabel` \"Page 4\" and `accessibilityState` carrying `selected` for the current page and `disabled` for an unavailable Previous or Next. The row wraps in a `View` with `accessibilityLabel` set from `label`. Rata-drawn (decision N5): there is no OS page-selector control, so each item is a drawn `Pressable`."
         }
       ]
     },
@@ -8271,7 +8241,6 @@
     "title": "Panel",
     "description": "A titled region beside the content it describes, with its own scroll and an optional close.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -8517,7 +8486,6 @@
     "title": "Pin Input",
     "description": "A fixed-length code entered into one input drawn as boxes — one-time codes and PINs.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -8904,7 +8872,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: one `<input>` with `inputmode=\"numeric\"` (or `text` for alphanumeric), `autocomplete=\"one-time-code\"` or `off`, `type=\"password\"` for `pin`, `maxLength`, inside a Field; the boxes are `aria-hidden` and the input lies over them, transparent, so taps anywhere land in it. React Native: one `TextInput` with `keyboardType=\"number-pad\"`, `textContentType=\"oneTimeCode\"` on iOS and `autoComplete=\"sms-otp\"` on Android — the two platforms' SMS autofill hooks — and `secureTextEntry` for `pin`; the boxes are `View`s with `accessibilityElementsHidden` and `importantForAccessibility=\"no-hide-descendants\"`, so only the input is announced. `name` is web-only. Rata-drawn around the OS text input (decision N5): the single `TextInput` is the platform's, so SMS autofill, paste and deletion are too; the boxes are drawn from the recipe. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: one `<input>` with `inputmode=\"numeric\"` (or `text` for alphanumeric), `autocomplete=\"one-time-code\"` or `off`, `type=\"password\"` for `pin`, `maxLength`, inside a Field; the boxes are `aria-hidden` and the input lies over them, transparent, so taps anywhere land in it. React Native: one `TextInput` with `keyboardType=\"number-pad\"`, `textContentType=\"oneTimeCode\"` on iOS and `autoComplete=\"sms-otp\"` on Android — the two platforms' SMS autofill hooks — and `secureTextEntry` for `pin`; the boxes are `View`s with `accessibilityElementsHidden` and `importantForAccessibility=\"no-hide-descendants\"`, so only the input is announced. `name` is web-only. Rata-drawn around the OS text input (decision N5): the single `TextInput` is the platform's, so SMS autofill, paste and deletion are too; the boxes are drawn from the recipe."
         }
       ]
     },
@@ -8937,7 +8905,6 @@
     "title": "Popover",
     "description": "A non-modal, titled surface anchored to a trigger, holding a small piece of interactive content the reader opened on purpose.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -9145,7 +9112,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `role=\"dialog\"` element, not `aria-modal`, with the `popover=\"auto\"` attribute and `aria-labelledby` pointing at its title; the trigger receives `aria-expanded` and `aria-controls` (deliberately not `aria-haspopup=\"dialog\"`, which screen readers announce inconsistently). React Native has no anchored overlay and no top layer, and a small anchored surface is the wrong shape for a phone anyway. On native it renders through the core `Modal` as a sheet from the block-end edge, with `accessibilityViewIsModal` on iOS and the title as `accessibilityRole=\"header\"` — modal on native because the platform offers no non-modal floating surface that screen readers handle. `placement` is web-only. Rata-drawn content inside the OS's own modal presentation (decision N5): the core `Modal` supplies the presentation and its screen-reader behaviour, and Rata draws the sheet; no platform popover or action sheet is used. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `role=\"dialog\"` element, not `aria-modal`, with the `popover=\"auto\"` attribute and `aria-labelledby` pointing at its title; the trigger receives `aria-expanded` and `aria-controls` (deliberately not `aria-haspopup=\"dialog\"`, which screen readers announce inconsistently). React Native has no anchored overlay and no top layer, and a small anchored surface is the wrong shape for a phone anyway. On native it renders through the core `Modal` as a sheet from the block-end edge, with `accessibilityViewIsModal` on iOS and the title as `accessibilityRole=\"header\"` — modal on native because the platform offers no non-modal floating surface that screen readers handle. `placement` is web-only. Rata-drawn content inside the OS's own modal presentation (decision N5): the core `Modal` supplies the presentation and its screen-reader behaviour, and Rata draws the sheet; no platform popover or action sheet is used."
         },
         {
           "decision": "Gate 2: every state's token mapping is approved",
@@ -9197,7 +9164,6 @@
     "title": "Progress",
     "description": "A labelled bar showing how much of a task with a known end is done.",
     "family": "loading",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -9350,7 +9316,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `div` with `role=\"progressbar\"`, `aria-valuenow`, `aria-valuemin=\"0\"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `div` with `role=\"progressbar\"`, `aria-valuenow`, `aria-valuemin=\"0\"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar."
         }
       ]
     },
@@ -9379,7 +9345,6 @@
     "title": "Radio",
     "description": "One option inside a radio group. Not usable on its own.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -9523,7 +9488,6 @@
     "title": "Radio Group",
     "description": "A set of radios holding one answer, with the group owning the name, the value and the focus model.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -9753,7 +9717,6 @@
     "title": "Search",
     "description": "A search field with a clear control, an in-flight state, and an optional landmark.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -10116,7 +10079,6 @@
     "title": "SegmentedControl",
     "description": "One answer out of a few, shown all at once in a single enclosed bar.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -10386,7 +10348,6 @@
     "title": "Select",
     "description": "A labelled control for choosing one option from a list.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -10777,7 +10738,6 @@
     "title": "Sheet",
     "description": "A modal surface anchored to an edge of the viewport — a bottom sheet or a side drawer.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -11146,7 +11106,6 @@
     "title": "SideNav",
     "description": "A vertical navigation rail, grouped into named sections.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -11335,7 +11294,6 @@
     "title": "Skeleton",
     "description": "A placeholder in the shape of content that is about to load, so the layout does not jump when it arrives.",
     "family": "loading",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -11448,7 +11406,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `span` (so it can sit inside text or inline layout) with `aria-hidden=\"true\"`; the loading container carries `aria-busy`. React Native: a `View` with `importantForAccessibility=\"no-hide-descendants\"` and `accessibilityElementsHidden`, animated with the core `Animated` API and skipped when `AccessibilityInfo.isReduceMotionEnabled()` is true. The container's loading state is `accessibilityState={{ busy: true }}`. All props work on both. Rata-drawn (decision N5): there is no OS placeholder control. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `span` (so it can sit inside text or inline layout) with `aria-hidden=\"true\"`; the loading container carries `aria-busy`. React Native: a `View` with `importantForAccessibility=\"no-hide-descendants\"` and `accessibilityElementsHidden`, animated with the core `Animated` API and skipped when `AccessibilityInfo.isReduceMotionEnabled()` is true. The container's loading state is `accessibilityState={{ busy: true }}`. All props work on both. Rata-drawn (decision N5): there is no OS placeholder control."
         }
       ]
     },
@@ -11491,7 +11449,6 @@
     "title": "Slider",
     "description": "Choose a value, or a range of two, along a bounded track.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -11866,7 +11823,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: one `<input type=\"range\">` per thumb, with `aria-valuetext` from `formatValue` and `aria-label` from `thumbLabels` on a range, inside a Field; a range is a `role=\"group\"` labelled by `label`. Pointer, touch and keyboard all go through the native input. React Native: core no longer ships a Slider (it moved to a community package), and taking that dependency would make every native consumer install it, so the native component is a `View` driven by the responder system with `accessibilityRole=\"adjustable\"`, `accessibilityValue={{ min, max, now, text }}` — `text` from `formatValue` — and `accessibilityActions` for increment and decrement, which is what VoiceOver's and TalkBack's swipe gestures call. A range is two adjustable views. `onValueCommit` maps to responder release and to each accessibility action. `name` is web-only. Rata-drawn (decision N5): React Native core has no slider any more and the community one cannot be styled to the recipe, so native draws the track and thumb itself rather than using an OS control. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: one `<input type=\"range\">` per thumb, with `aria-valuetext` from `formatValue` and `aria-label` from `thumbLabels` on a range, inside a Field; a range is a `role=\"group\"` labelled by `label`. Pointer, touch and keyboard all go through the native input. React Native: core no longer ships a Slider (it moved to a community package), and taking that dependency would make every native consumer install it, so the native component is a `View` driven by the responder system with `accessibilityRole=\"adjustable\"`, `accessibilityValue={{ min, max, now, text }}` — `text` from `formatValue` — and `accessibilityActions` for increment and decrement, which is what VoiceOver's and TalkBack's swipe gestures call. A range is two adjustable views. `onValueCommit` maps to responder release and to each accessibility action. `name` is web-only. Rata-drawn (decision N5): React Native core has no slider any more and the community one cannot be styled to the recipe, so native draws the track and thumb itself rather than using an OS control."
         }
       ]
     },
@@ -11908,7 +11865,6 @@
     "title": "Loading: Spinner",
     "description": "Inline loading indicator that scales with font size.",
     "family": "loading",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -11967,7 +11923,6 @@
     "title": "State layer",
     "description": "Composable hover/press overlay that gives every interactive component identical state feedback.",
     "family": "foundations",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -12015,7 +11970,6 @@
     "title": "Steps",
     "description": "Shows where the reader is in a linear multi-step flow, and lets them return to steps already reached.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -12201,7 +12155,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: a `<nav aria-label>` (only when navigable) around an `<ol aria-label>` of `<li>`, with `aria-current=\"step\"` on the current item and a system Button-styled `<button>` inside each navigable one; markers and connectors are `aria-hidden`. Pointer, touch and keyboard all reach the same buttons. React Native: a `View` with `accessibilityRole=\"list\"`, each step a `View` — or a `Pressable` with `accessibilityRole=\"button\"` when navigable — whose `accessibilityLabel` is the same derived name, and `accessibilityState={{ selected: true }}` on the current step, since native has no `aria-current`. The web measures the row against its container; the native package chooses the compact form from the window width instead. No prop is platform-specific. Rata-drawn (decision N5): neither platform has an OS step indicator, so it is drawn from the same recipe as the web. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: a `<nav aria-label>` (only when navigable) around an `<ol aria-label>` of `<li>`, with `aria-current=\"step\"` on the current item and a system Button-styled `<button>` inside each navigable one; markers and connectors are `aria-hidden`. Pointer, touch and keyboard all reach the same buttons. React Native: a `View` with `accessibilityRole=\"list\"`, each step a `View` — or a `Pressable` with `accessibilityRole=\"button\"` when navigable — whose `accessibilityLabel` is the same derived name, and `accessibilityState={{ selected: true }}` on the current step, since native has no `aria-current`. The web measures the row against its container; the native package chooses the compact form from the window width instead. No prop is platform-specific. Rata-drawn (decision N5): neither platform has an OS step indicator, so it is drawn from the same recipe as the web."
         }
       ]
     },
@@ -12262,7 +12216,6 @@
     "title": "Switch",
     "description": "An on/off setting that takes effect the moment it moves.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -12515,7 +12468,6 @@
     "title": "Table",
     "description": "Rows of records compared column by column, with a caption, optional sorting and a horizontal scroll that keyboard users can reach.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -12764,7 +12716,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: `<table>` with `<caption>`, `<th scope=\"col\">` headers, `<th scope=\"row\">` for the column marked `rowHeader`, and `aria-sort` on the sorted header; the scroll wrapper is `role=\"region\"` labelled by the caption. React Native has no table: there is no core component and the platform screen readers have no table navigation to offer. On native the table renders as a `FlatList` with `accessibilityRole=\"list\"`, one row per item, and each row is a single accessible element whose `accessibilityLabel` reads header and value pairs in column order (\"Invoice, INV-204. Amount, 120.00. Status, Overdue.\") — that is what makes a record usable without column navigation. Sorting is offered on native through a header row of `accessibilityRole=\"button\"` controls carrying `accessibilityState` with `selected`. `hideCaption` and the scroll region are web-only. Rata-drawn (decision N5): neither platform has a table control in React Native, so the rows are drawn inside the core `FlatList`. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: `<table>` with `<caption>`, `<th scope=\"col\">` headers, `<th scope=\"row\">` for the column marked `rowHeader`, and `aria-sort` on the sorted header; the scroll wrapper is `role=\"region\"` labelled by the caption. React Native has no table: there is no core component and the platform screen readers have no table navigation to offer. On native the table renders as a `FlatList` with `accessibilityRole=\"list\"`, one row per item, and each row is a single accessible element whose `accessibilityLabel` reads header and value pairs in column order (\"Invoice, INV-204. Amount, 120.00. Status, Overdue.\") — that is what makes a record usable without column navigation. Sorting is offered on native through a header row of `accessibilityRole=\"button\"` controls carrying `accessibilityState` with `selected`. `hideCaption` and the scroll region are web-only. Rata-drawn (decision N5): neither platform has a table control in React Native, so the rows are drawn inside the core `FlatList`."
         }
       ]
     },
@@ -12827,7 +12779,6 @@
     "title": "Tabs",
     "description": "Several panels, one shown at a time, chosen from a row of tabs.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -13111,7 +13062,6 @@
     "title": "Text",
     "description": "Body and supporting text at a named role from the type scale.",
     "family": "content",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -13325,7 +13275,6 @@
     "title": "Input: Text field",
     "description": "Single-line text input with label, helper text, and validation states.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -13623,7 +13572,6 @@
     "title": "Textarea",
     "description": "A labelled multi-line text input.",
     "family": "inputs",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -13921,7 +13869,6 @@
     "title": "Toast",
     "description": "A brief, polite confirmation of something the reader just did, shown away from the content and gone on its own.",
     "family": "feedback",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -14104,7 +14051,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: each toast is a `div` inside one `role=\"status\"` region, named \"Notifications\" with `aria-label` so it can be found by landmark navigation; the region carries `popover=\"manual\"`. Icons are `aria-hidden`, as in Notice. React Native has no top layer: the region is an absolutely positioned `View` mounted once at the root, above the navigation container. Each toast sets `accessibilityLiveRegion=\"polite\"` on Android and is announced with `AccessibilityInfo.announceForAccessibility` on iOS, where live regions do not exist; the action is `accessibilityRole=\"button\"`. Swipe-to-dismiss is native-only, and always backed by the dismiss button, because a gesture is not discoverable by a screen reader. The pause-on-hover half of the timer rule is web-only; on native the timer pauses while a screen reader is running. Rata-drawn on both platforms, not the OS's own toast (decision N5): Android's system Toast cannot carry an action or a dismiss button, and iOS has none, so one drawn component behaves the same everywhere. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: each toast is a `div` inside one `role=\"status\"` region, named \"Notifications\" with `aria-label` so it can be found by landmark navigation; the region carries `popover=\"manual\"`. Icons are `aria-hidden`, as in Notice. React Native has no top layer: the region is an absolutely positioned `View` mounted once at the root, above the navigation container. Each toast sets `accessibilityLiveRegion=\"polite\"` on Android and is announced with `AccessibilityInfo.announceForAccessibility` on iOS, where live regions do not exist; the action is `accessibilityRole=\"button\"`. Swipe-to-dismiss is native-only, and always backed by the dismiss button, because a gesture is not discoverable by a screen reader. The pause-on-hover half of the timer rule is web-only; on native the timer pauses while a screen reader is running. Rata-drawn on both platforms, not the OS's own toast (decision N5): Android's system Toast cannot carry an action or a dismiss button, and iOS has none, so one drawn component behaves the same everywhere."
         },
         {
           "decision": "Open question for approval: toasts while a modal Dialog is open",
@@ -14176,7 +14123,6 @@
     "title": "Toggle Button",
     "description": "A button that stays on: an on/off state the user sets directly, announced with aria-pressed.",
     "family": "buttons",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -14500,7 +14446,6 @@
     "title": "Toggle Button Group",
     "description": "A set of toggle buttons that holds a value: one choice out of several, or any number of independent states.",
     "family": "buttons",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -14828,7 +14773,6 @@
     "title": "Tooltip",
     "description": "A short, non-interactive text hint that names or describes the control it is attached to, shown on hover and keyboard focus.",
     "family": "overlays",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",
@@ -14994,7 +14938,7 @@
         },
         {
           "decision": "Web and native",
-          "why": "Web: the trigger is the caller's element, cloned to receive `aria-labelledby` or `aria-describedby`; the tooltip is a `role=\"tooltip\"` element carrying the `popover` attribute (`hint` where supported, `manual` otherwise) so it renders in the top layer without a portal. React Native has no hover and no tooltip core component, so nothing is drawn: with `relationship=\"label\"` the text becomes the trigger's `accessibilityLabel`, and with `relationship=\"description\"` it becomes its `accessibilityHint` — which is what both platform screen readers read after the name. `placement` is web-only. The native behaviour is the touch behaviour above, followed through: the information still reaches assistive tech, and nothing is drawn that a finger cannot dismiss. Neither OS control nor Rata-drawn (decision N5): nothing is drawn on native, and the platform screen reader is what delivers the text. The native implementation ships in the pro tier (decision N6)."
+          "why": "Web: the trigger is the caller's element, cloned to receive `aria-labelledby` or `aria-describedby`; the tooltip is a `role=\"tooltip\"` element carrying the `popover` attribute (`hint` where supported, `manual` otherwise) so it renders in the top layer without a portal. React Native has no hover and no tooltip core component, so nothing is drawn: with `relationship=\"label\"` the text becomes the trigger's `accessibilityLabel`, and with `relationship=\"description\"` it becomes its `accessibilityHint` — which is what both platform screen readers read after the name. `placement` is web-only. The native behaviour is the touch behaviour above, followed through: the information still reaches assistive tech, and nothing is drawn that a finger cannot dismiss. Neither OS control nor Rata-drawn (decision N5): nothing is drawn on native, and the platform screen reader is what delivers the text."
         }
       ]
     },
@@ -15026,7 +14970,6 @@
     "title": "TopNav",
     "description": "The page's banner: a brand, the primary navigation, and room for actions.",
     "family": "navigation",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest"
@@ -15242,7 +15185,6 @@
     "title": "Visually hidden",
     "description": "Takes an element off screen while leaving it in the accessibility tree.",
     "family": "foundations",
-    "tier": "free",
     "status": {
       "css": {
         "state": "latest",

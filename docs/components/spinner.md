@@ -13,7 +13,6 @@ import { LoadingSpinner } from "@rata/react";
 |---|---|
 | Registry name | `spinner` |
 | Family | loading |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

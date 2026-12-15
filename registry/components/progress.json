@@ -35,13 +35,12 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A label above a track, with the filled part in the accent fill. The track is the recessed well `theme.bg.muted` is documented for, because a progress bar reports status and is not a control.",
       "tokens": {
-        "track background": "theme.bg.muted — status, not interactive, so not Slider's theme.border.strong; see the track decision",
-        "fill background": "theme.accent-role.bg — a verified AA-nontext pairing on theme.bg.muted (4.89:1 light, 7.75:1 dark)",
+        "track background": "theme.bg.muted \u2014 status, not interactive, so not Slider's theme.border.strong; see the track decision",
+        "fill background": "theme.accent-role.bg \u2014 a verified AA-nontext pairing on theme.bg.muted (4.89:1 light, 7.75:1 dark)",
         "track block-size": "size.track",
         "track border-radius": "radius.pill",
         "fill border-radius": "radius.pill",
@@ -59,7 +58,7 @@
     "decisions": [
       {
         "decision": "Determinate only; an unknown end is Spinner's job",
-        "why": "An indeterminate bar and a spinner answer the same question — \"something is happening, I don't know how long\" — and two components for one answer means callers pick between them by taste. Progress exists for the other question: how far along is it. Keeping `value` required makes the bar mean something every time it is on screen; a bar that sometimes shows progress and sometimes only motion teaches readers to ignore it."
+        "why": "An indeterminate bar and a spinner answer the same question \u2014 \"something is happening, I don't know how long\" \u2014 and two components for one answer means callers pick between them by taste. Progress exists for the other question: how far along is it. Keeping `value` required makes the bar mean something every time it is on screen; a bar that sometimes shows progress and sometimes only motion teaches readers to ignore it."
       },
       {
         "decision": "Progress is not a meter",
@@ -75,15 +74,15 @@
       },
       {
         "decision": "It does not announce every change",
-        "why": "A progress bar updating every 200ms as a live region would read a number every time the screen reader paused. The role is enough for a reader who navigates to it to hear the current value. What does need announcing is completion — and that is the caller's message, usually a Toast or a Notice, because only the caller knows what \"done\" means."
+        "why": "A progress bar updating every 200ms as a live region would read a number every time the screen reader paused. The role is enough for a reader who navigates to it to hear the current value. What does need announcing is completion \u2014 and that is the caller's message, usually a Toast or a Notice, because only the caller knows what \"done\" means."
       },
       {
         "decision": "The track is `theme.bg.muted`, not Slider's `theme.border.strong`",
-        "why": "Approved at gate 1 (decision C8, docs/decisions/2026-11-gate-1-review.md). Slider and Progress look alike and are split by role. A slider's empty track is part of a control — it shows how far the value can still go — so it takes the boundary tone tuned to the 3:1 WCAG 1.4.11 asks of a control. A progress bar takes no input, and its empty track carries no information on its own: what the reader needs is the fill against it, which the pairing decision below covers. So the track is the recessed well `theme.bg.muted` is documented for, and a progress bar beside a slider does not read as something to drag."
+        "why": "Approved at gate 1 (decision C8, docs/decisions/2026-11-gate-1-review.md). Slider and Progress look alike and are split by role. A slider's empty track is part of a control \u2014 it shows how far the value can still go \u2014 so it takes the boundary tone tuned to the 3:1 WCAG 1.4.11 asks of a control. A progress bar takes no input, and its empty track carries no information on its own: what the reader needs is the fill against it, which the pairing decision below covers. So the track is the recessed well `theme.bg.muted` is documented for, and a progress bar beside a slider does not read as something to drag."
       },
       {
         "decision": "Track thickness: size.track",
-        "why": "The bar is size.track, 4px, the same token Slider's track uses — one thickness for every linear value bar, so a progress bar and a slider side by side read as the same family. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
+        "why": "The bar is size.track, 4px, the same token Slider's track uses \u2014 one thickness for every linear value bar, so a progress bar and a slider side by side read as the same family. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "The fill on its track is a verified pairing",
@@ -91,7 +90,7 @@
       },
       {
         "decision": "Web and native",
-        "why": "Web: a `div` with `role=\"progressbar\"`, `aria-valuenow`, `aria-valuemin=\"0\"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a `div` with `role=\"progressbar\"`, `aria-valuenow`, `aria-valuemin=\"0\"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar."
       }
     ]
   },
@@ -102,14 +101,14 @@
         "A noun phrase naming the task: \"Uploading tokens.json\", \"Import\"."
       ],
       "dont": [
-        "\"Loading…\" on its own. Say what is loading."
+        "\"Loading\u2026\" on its own. Say what is loading."
       ],
       "a11y": "The bar's accessible name, wired with `aria-labelledby`."
     },
     "value": {
       "summary": "How much is done, from 0 to `max`.",
       "use": [
-        "The real count of done units — bytes, files, steps."
+        "The real count of done units \u2014 bytes, files, steps."
       ],
       "dont": [
         "A value that is not real. A bar that eases toward 90% to look busy is a spinner pretending to know something; use Spinner."
@@ -119,7 +118,7 @@
     "max": {
       "summary": "The value that means done.",
       "use": [
-        "The total of whatever `value` counts — `max={7}` for seven files."
+        "The total of whatever `value` counts \u2014 `max={7}` for seven files."
       ],
       "dont": [
         "Converting to a percentage yourself. Pass the real total and let `valueText` say it in the reader's units."
@@ -151,13 +150,13 @@
       "case": "A multi-file upload",
       "when": "A task with a countable end, which the reader is waiting on.",
       "example": "<Progress label=\"Uploading assets\" value={done} max={files.length} valueText={`${done} of ${files.length} files`} />",
-      "notes": "`max` is the real total and `valueText` says it in files rather than percent. Completion is announced by the caller — a Toast saying \"7 files uploaded\" — because the bar itself is not a live region."
+      "notes": "`max` is the real total and `valueText` says it in files rather than percent. Completion is announced by the caller \u2014 a Toast saying \"7 files uploaded\" \u2014 because the bar itself is not a live region."
     },
     {
       "case": "Reaching for the wrong component",
       "when": "A request whose duration nobody knows.",
       "example": "<Progress label=\"Loading\" value={fakeProgress} />",
-      "notes": "Don't. A value that is not real is a spinner pretending to know something — use `<Spinner label=\"Loading invoices\" />`. Equally, storage used out of a quota is a meter, not progress."
+      "notes": "Don't. A value that is not real is a spinner pretending to know something \u2014 use `<Spinner label=\"Loading invoices\" />`. Equally, storage used out of a quota is a meter, not progress."
     }
   ]
 }

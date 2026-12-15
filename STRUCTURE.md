@@ -398,7 +398,8 @@ which a single catalogue could not express.
 built by `build-theme.mjs` into scoped CSS containing only what differs from
 base — and refusing to emit at all if the brand breaks a contrast promise
 `usage.json` makes. That is the multi-brand theming the README lists as the
-paid tier, with the safety property that makes it sellable.
+multi-brand theming the README describes, with the safety property that
+makes it trustworthy across brands.
 [THEME-ENGINE.md](packages/tokens/THEME-ENGINE.md) documents the precedence
 rules, what is generated versus stated, and every deviation from Astryx.
 

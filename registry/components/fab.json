@@ -41,25 +41,24 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A primary button in shape and colour, held to a corner of the viewport. The fill and its label token are Button's primary pair unchanged, because this is the screen's primary action and nothing about floating changes that.",
       "tokens": {
         "background": "theme.accent-role.bg",
-        "color": "theme.fg.on-accent — the one label token that belongs on theme.accent-role.bg",
+        "color": "theme.fg.on-accent \u2014 the one label token that belongs on theme.accent-role.bg",
         "block-size": "size.target.min",
         "inline-size, label hidden": "equal to the block-size, so the hidden-label FAB is a circle",
         "padding-inline, label visible": "space.control.padding-inline.lg",
-        "border-radius": "radius.pill — one radius that makes the hidden-label FAB a circle and the labelled one a pill, so the two are visibly the same control",
+        "border-radius": "radius.pill \u2014 one radius that makes the hidden-label FAB a circle and the labelled one a pill, so the two are visibly the same control",
         "box-shadow": "theme.elevation.floating",
         "icon size": "size.icon.lg",
         "gap between icon and label": "space.gap.sm",
         "font-size": "type.control.size.md",
         "font-weight": "type.control.weight",
         "line-height": "type.control.line-height.md",
-        "hover / press": "compose the .rata-state-layer class — do not swap the background",
-        "focus ring": "theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible — never offset 0, because this is a filled accent control",
+        "hover / press": "compose the .rata-state-layer class \u2014 do not swap the background",
+        "focus ring": "theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible \u2014 never offset 0, because this is a filled accent control",
         "disabled": "state.disabled-opacity, on aria-disabled",
         "transition-duration": "motion.interactive.duration",
         "transition-timing-function": "motion.interactive.easing"
@@ -72,8 +71,8 @@
         "inset-inline-end": "max(space.padding.md, env(safe-area-inset-right) plus space.padding.md)",
         "inset-block-end": "max(space.padding.md, env(safe-area-inset-bottom) plus space.padding.md)",
         "placement center": "inset-inline-start 50% with a translate of half its own inline size, in place of inset-inline-end",
-        "clearance above a BottomNav": "when `:root:has(.rata-bottom-nav)`, inset-block-end adds the bar's own block size — computed from the same tokens BottomNav's recipe uses, so nothing is measured at runtime",
-        "z-index": "above page content and below the top layer — a Dialog, Sheet or Menu opened from it must cover it, and they do, because the top layer is above every z-index"
+        "clearance above a BottomNav": "when `:root:has(.rata-bottom-nav)`, inset-block-end adds the bar's own block size \u2014 computed from the same tokens BottomNav's recipe uses, so nothing is measured at runtime",
+        "z-index": "above page content and below the top layer \u2014 a Dialog, Sheet or Menu opened from it must cover it, and they do, because the top layer is above every z-index"
       }
     }
   },
@@ -82,15 +81,15 @@
     "decisions": [
       {
         "decision": "It is a component, not a Button with a className",
-        "why": "This system's test for a new component is a difference in semantics, and a FAB has none: it is announced as a button and activated as one. What it adds is a placement that every consumer would otherwise hand-write — fixed to a corner, offset by the safe-area inset, lifted clear of a BottomNav — and that is exactly the kind of value that ends up as `bottom: 72px` in a stylesheet and wrong on the next phone. It composes Button's primitive rather than restating it, so the only new thing is the geometry."
+        "why": "This system's test for a new component is a difference in semantics, and a FAB has none: it is announced as a button and activated as one. What it adds is a placement that every consumer would otherwise hand-write \u2014 fixed to a corner, offset by the safe-area inset, lifted clear of a BottomNav \u2014 and that is exactly the kind of value that ends up as `bottom: 72px` in a stylesheet and wrong on the next phone. It composes Button's primitive rather than restating it, so the only new thing is the geometry."
       },
       {
-        "decision": "One per screen, and always the primary fill — so there is no `variant`",
+        "decision": "One per screen, and always the primary fill \u2014 so there is no `variant`",
         "why": "A FAB says 'this is what this screen is for'. Two of them say nothing, and a secondary-styled one is a primary action that has been told to look unimportant while still floating over everything. The fill is Button's primary pair because it is the primary action; a destructive action never floats, because the one control that is always under the thumb is the last one that should delete something."
       },
       {
         "decision": "`label` is required and shown by default",
-        "why": "A floating glyph is the least explained control on a screen: it is detached from any content that could give it context. So the label is visible unless `labelHidden` is set, the same default and the same prop name as Switch. When it is hidden it becomes the `aria-label`, and it is still required, because an icon-only button with no name is announced as 'button' — this is Button's `iconOnly` obligation, enforced by the type instead of the contract."
+        "why": "A floating glyph is the least explained control on a screen: it is detached from any content that could give it context. So the label is visible unless `labelHidden` is set, the same default and the same prop name as Switch. When it is hidden it becomes the `aria-label`, and it is still required, because an icon-only button with no name is announced as 'button' \u2014 this is Button's `iconOnly` obligation, enforced by the type instead of the contract."
       },
       {
         "decision": "It does not shrink or hide on scroll",
@@ -102,19 +101,19 @@
       },
       {
         "decision": "It covers content, and the page reserves space for that",
-        "why": "A fixed control sits over whatever scrolls beneath it, so the last row of a list ends behind it. BottomNav avoids this by being sticky; a FAB cannot, because it floats in a corner rather than spanning an edge. The page's scrolling content needs `padding-block-end` of at least the FAB's block size plus its offset — the recipe states both in tokens, so the reservation is a sum of the same tokens rather than a measured number."
+        "why": "A fixed control sits over whatever scrolls beneath it, so the last row of a list ends behind it. BottomNav avoids this by being sticky; a FAB cannot, because it floats in a corner rather than spanning an edge. The page's scrolling content needs `padding-block-end` of at least the FAB's block size plus its offset \u2014 the recipe states both in tokens, so the reservation is a sum of the same tokens rather than a measured number."
       },
       {
         "decision": "A speed dial is a Menu, not a mode of this",
-        "why": "A FAB that fans out into three smaller actions is a trigger and a transient list of actions, which is precisely Menu — focus moves into it, Escape returns to the trigger, the arrow keys move between items. `<Menu trigger={<Fab … />}>` gets all of that from a component that already owns it; a `speedDial` prop here would be a second, unreviewed menu."
+        "why": "A FAB that fans out into three smaller actions is a trigger and a transient list of actions, which is precisely Menu \u2014 focus moves into it, Escape returns to the trigger, the arrow keys move between items. `<Menu trigger={<Fab \u2026 />}>` gets all of that from a component that already owns it; a `speedDial` prop here would be a second, unreviewed menu."
       },
       {
         "decision": "`loading` and `disabled` behave exactly as they do on Button",
-        "why": "Both are aria-disabled: the FAB stays focusable and discoverable and activation is blocked in the primitive. `loading` shows a Spinner in place of the icon and keeps the label, so the FAB does not change size while an action is pending. They are mutually exclusive for Button's reason — a control cannot be both busy and unavailable."
+        "why": "Both are aria-disabled: the FAB stays focusable and discoverable and activation is blocked in the primitive. `loading` shows a Spinner in place of the icon and keeps the label, so the FAB does not change size while an action is pending. They are mutually exclusive for Button's reason \u2014 a control cannot be both busy and unavailable."
       },
       {
         "decision": "Touch target: size.target.min",
-        "why": "The hit area is size.target.min, 48px, on every platform — Material's minimum, which also clears Apple's 44pt and WCAG 2.5.5. It sizes where the control can be tapped, never the drawn box. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
+        "why": "The hit area is size.target.min, 48px, on every platform \u2014 Material's minimum, which also clears Apple's 44pt and WCAG 2.5.5. It sizes where the control can be tapped, never the drawn box. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "Elevation: theme.elevation.floating",
@@ -122,7 +121,7 @@
       },
       {
         "decision": "Web and native",
-        "why": "On the web it renders `<button type=\"button\">`, position fixed, with `aria-label={label}` only when `labelHidden` is set — otherwise the visible text is the name, and the icon is `aria-hidden`. While `loading` it carries `aria-disabled=\"true\"` and `aria-busy=\"true\"`. On React Native it renders a `Pressable` with `accessibilityRole=\"button\"`, `accessibilityLabel={label}`, and `accessibilityState={{ disabled, busy: loading }}`, absolutely positioned inside the screen and offset by `useSafeAreaInsets()`. Web-only: `className`, and the BottomNav clearance, which is a CSS `:has()` rule — a native screen knows its tab bar's height from the navigator and offsets by that instead. No prop is native-only. There is no gesture. Rata-drawn (decision N5): iOS has no floating action button and Android's is a Material library component rather than an OS control, so it is a drawn `Pressable` from the same recipe on both. The native implementation ships in the pro tier (decision N6)."
+        "why": "On the web it renders `<button type=\"button\">`, position fixed, with `aria-label={label}` only when `labelHidden` is set \u2014 otherwise the visible text is the name, and the icon is `aria-hidden`. While `loading` it carries `aria-disabled=\"true\"` and `aria-busy=\"true\"`. On React Native it renders a `Pressable` with `accessibilityRole=\"button\"`, `accessibilityLabel={label}`, and `accessibilityState={{ disabled, busy: loading }}`, absolutely positioned inside the screen and offset by `useSafeAreaInsets()`. Web-only: `className`, and the BottomNav clearance, which is a CSS `:has()` rule \u2014 a native screen knows its tab bar's height from the navigator and offsets by that instead. No prop is native-only. There is no gesture. Rata-drawn (decision N5): iOS has no floating action button and Android's is a Material library component rather than an OS control, so it is a drawn `Pressable` from the same recipe on both."
       },
       {
         "decision": "BottomNav publishes the clearance; the FAB reads it",
@@ -132,7 +131,7 @@
   },
   "props": {
     "label": {
-      "summary": "What the action does, as a verb phrase — shown beside the icon, or used as the accessible name when hidden.",
+      "summary": "What the action does, as a verb phrase \u2014 shown beside the icon, or used as the accessible name when hidden.",
       "use": [
         "A short imperative: 'Compose', 'New invoice', 'Add photo'."
       ],
@@ -144,7 +143,7 @@
     "icon": {
       "summary": "The glyph, which is always shown.",
       "use": [
-        "A glyph that means the action on its own — a plus for create, a pencil for compose."
+        "A glyph that means the action on its own \u2014 a plus for create, a pencil for compose."
       ],
       "dont": [
         "A brand mark or an illustration. Above `size.icon.lg` a graphic is no longer an icon, and the FAB's size is fixed."
@@ -154,7 +153,7 @@
     "labelHidden": {
       "summary": "Shows the icon alone, as a circle, with `label` as the accessible name.",
       "use": [
-        "An action so conventional on its screen that the glyph explains it — the plus on a list of notes."
+        "An action so conventional on its screen that the glyph explains it \u2014 the plus on a list of notes."
       ],
       "dont": [
         "Saving space on a screen where the action is not obvious. The label is what explains a floating control, and a circle with a glyph in it saves one word's width."
@@ -162,7 +161,7 @@
       "a11y": "The name does not change; only whether it is visible."
     },
     "placement": {
-      "summary": "Which bottom corner it floats at — inline-end, or centred.",
+      "summary": "Which bottom corner it floats at \u2014 inline-end, or centred.",
       "use": [
         "`center` when the screen's content is symmetrical and the action belongs to all of it, such as a camera's shutter."
       ],
@@ -190,7 +189,7 @@
         "The action exists on this screen but cannot run yet, and the reader should be able to find out it exists."
       ],
       "dont": [
-        "Permanently. A FAB that can never be pressed on a screen should not be rendered there — a disabled control floating over everything is the most prominent thing on the screen, and it does nothing."
+        "Permanently. A FAB that can never be pressed on a screen should not be rendered there \u2014 a disabled control floating over everything is the most prominent thing on the screen, and it does nothing."
       ],
       "conflicts": [
         "loading"
@@ -198,7 +197,7 @@
       "a11y": "`aria-disabled`, not the `disabled` attribute, so it stays in the tab order and screen readers announce it as unavailable rather than skipping it."
     },
     "className": {
-      "summary": "Extra classes, for placement adjustments — not for restyling it.",
+      "summary": "Extra classes, for placement adjustments \u2014 not for restyling it.",
       "use": [
         "Hiding it at widths where the action lives in a toolbar instead."
       ],
@@ -230,7 +229,7 @@
       "case": "Reaching for the wrong component: two floating actions",
       "when": "A screen with a primary action and a secondary one, both wanting to float.",
       "example": "<Fab label=\"Save\" icon={Check} />\n<Fab label=\"Discard\" icon={X} />",
-      "notes": "Don't. Two FABs is no primary action. Discard is not something to keep under the thumb at all — it belongs in a footer or a Menu, as a Button or a destructive MenuItem."
+      "notes": "Don't. Two FABs is no primary action. Discard is not something to keep under the thumb at all \u2014 it belongs in a footer or a Menu, as a Button or a destructive MenuItem."
     }
   ]
 }

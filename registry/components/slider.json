@@ -44,35 +44,34 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "The track, the fill and the row they sit in. The drawn track is decoration over a transparent native input, so these measurements are what the reader sees, not what they touch.",
       "tokens": {
-        "hit area block-size": "size.control.sm — the transparent input's height, and so the touch target, regardless of the drawn thumb",
+        "hit area block-size": "size.control.sm \u2014 the transparent input's height, and so the touch target, regardless of the drawn thumb",
         "track block-size": "size.track",
         "track border-radius": "radius.pill",
-        "track background": "theme.border.strong — the boundary tone tuned to the 3:1 WCAG 1.4.11 asks of a control (decision C8). Progress's track is theme.bg.muted because a progress bar reports status; a slider's empty track is part of an interactive control and says how far the value can still go, so it has to be seen",
-        "fill background": "theme.accent-role.bg — from min to the thumb, or between the two thumbs of a range",
+        "track background": "theme.border.strong \u2014 the boundary tone tuned to the 3:1 WCAG 1.4.11 asks of a control (decision C8). Progress's track is theme.bg.muted because a progress bar reports status; a slider's empty track is part of an interactive control and says how far the value can still go, so it has to be seen",
+        "fill background": "theme.accent-role.bg \u2014 from min to the thumb, or between the two thumbs of a range",
         "gap between label row and track": "space.stack.2xs",
         "label colour": "theme.fg.primary",
         "output colour": "theme.fg.secondary",
         "output font-size": "type.control.size.sm",
         "output font-variant": "tabular-nums, so the number does not shift width as it changes",
-        "opacity (aria-disabled)": "state.disabled-opacity — Field's, on the root"
+        "opacity (aria-disabled)": "state.disabled-opacity \u2014 Field's, on the root"
       }
     },
     "thumb": {
       "summary": "The drawn handle. Surface-filled with an accent edge, so it reads against both the fill and the empty track it travels between.",
       "tokens": {
-        "inline-size / block-size": "size.icon.md — the checkbox box's size, so a slider and a checkbox in one settings column carry the same visual weight",
+        "inline-size / block-size": "size.icon.md \u2014 the checkbox box's size, so a slider and a checkbox in one settings column carry the same visual weight",
         "border-radius": "radius.pill",
         "background": "theme.bg.surface",
         "border": "border.2 solid theme.accent-role.bg",
         "box-shadow": "theme.elevation.raised",
         "hover / press": "compose the .rata-state-layer class, triggered by the data-hovered and data-pressed attributes the primitive sets (decision C9)",
         "focus ring": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset, drawn on the thumb when the input matches :focus-visible",
-        "movement": "transform, not a layout property, with no transition while dragging — a thumb that lags the finger reads as broken"
+        "movement": "transform, not a layout property, with no transition while dragging \u2014 a thumb that lags the finger reads as broken"
       }
     }
   },
@@ -82,15 +81,15 @@
     "decisions": [
       {
         "decision": "It is built on native `<input type=\"range\">`, one per thumb, not a `div role=\"slider\"`",
-        "why": "The APG Slider and Multi-Thumb Slider patterns describe `role=\"slider\"` on any element, and both are satisfied by a native range input, which brings things a div cannot: iOS VoiceOver's swipe-to-adjust, which fires no key events and so never reaches a scripted slider; form participation; and the platform's keyboard model including Home, End and PageUp/PageDown. A range is two inputs sharing a track, each its own tab stop with its own name — which is what the multi-thumb pattern asks for anyway."
+        "why": "The APG Slider and Multi-Thumb Slider patterns describe `role=\"slider\"` on any element, and both are satisfied by a native range input, which brings things a div cannot: iOS VoiceOver's swipe-to-adjust, which fires no key events and so never reaches a scripted slider; form participation; and the platform's keyboard model including Home, End and PageUp/PageDown. A range is two inputs sharing a track, each its own tab stop with its own name \u2014 which is what the multi-thumb pattern asks for anyway."
       },
       {
         "decision": "The native input is the hit surface; the track and thumb are drawn",
-        "why": "A range input's thumb is a pseudo-element, styled differently in every engine and unable to carry a class. So the input is laid over the drawn track at full size and transparent, receiving every pointer, touch and key event, while the visible thumb is a real element positioned from the value. The hit area is the input's block-size, size.control.sm, independent of the drawn thumb's size — 2.5.8's target minimum met without a thumb that looks swollen."
+        "why": "A range input's thumb is a pseudo-element, styled differently in every engine and unable to carry a class. So the input is laid over the drawn track at full size and transparent, receiving every pointer, touch and key event, while the visible thumb is a real element positioned from the value. The hit area is the input's block-size, size.control.sm, independent of the drawn thumb's size \u2014 2.5.8's target minimum met without a thumb that looks swollen."
       },
       {
         "decision": "The thumb composes `.rata-state-layer`, which will also respond to `[data-hovered]` and `[data-pressed]`",
-        "why": "The state layer reacts to `:hover` and `:active` on the element carrying the class, but here the element under the pointer is the transparent input and the element that shows the feedback is the drawn thumb. A `:has(input:hover)` rule would be the hand-rolled hover this system forbids. So `.rata-state-layer` is to be extended to respond to `[data-hovered]` and `[data-pressed]` as well, set by the slider primitive from pointer events on the input, and the thumb composes the class like any other control — identical feedback, with state.hover-opacity and state.press-opacity unchanged; only the trigger widens. That extension is a state-layer change in its own gated step, not part of this contract, and the slider cannot ship before it does (decision C9, docs/decisions/2026-11-gate-1-review.md)."
+        "why": "The state layer reacts to `:hover` and `:active` on the element carrying the class, but here the element under the pointer is the transparent input and the element that shows the feedback is the drawn thumb. A `:has(input:hover)` rule would be the hand-rolled hover this system forbids. So `.rata-state-layer` is to be extended to respond to `[data-hovered]` and `[data-pressed]` as well, set by the slider primitive from pointer events on the input, and the thumb composes the class like any other control \u2014 identical feedback, with state.hover-opacity and state.press-opacity unchanged; only the trigger widens. That extension is a state-layer change in its own gated step, not part of this contract, and the slider cannot ship before it does (decision C9, docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "Track tone is split from Progress by role; track thickness is one shared token, still to be proposed",
@@ -102,11 +101,11 @@
       },
       {
         "decision": "Horizontal only",
-        "why": "A vertical slider on the web is a rotated input with a different keyboard direction, it fights vertical page scroll on touch, and every case seen so far — volume, zoom — is better served horizontally in the layouts this system builds. The track sets `touch-action: pan-y` so a horizontal drag adjusts while a vertical swipe still scrolls the page. Vertical can be added as an `orientation` prop when something needs it; it should not be paid for before."
+        "why": "A vertical slider on the web is a rotated input with a different keyboard direction, it fights vertical page scroll on touch, and every case seen so far \u2014 volume, zoom \u2014 is better served horizontally in the layouts this system builds. The track sets `touch-action: pan-y` so a horizontal drag adjusts while a vertical swipe still scrolls the page. Vertical can be added as an `orientation` prop when something needs it; it should not be paid for before."
       },
       {
         "decision": "`onValueCommit` exists beside `onValueChange`",
-        "why": "Change fires on every pointer move, and the commonest bug with sliders is a query per pixel. Commit fires once per interaction — release, keypress or AT adjustment — so the expensive work has a correct place to go that does not require the caller to build a debounce and guess its delay."
+        "why": "Change fires on every pointer move, and the commonest bug with sliders is a query per pixel. Commit fires once per interaction \u2014 release, keypress or AT adjustment \u2014 so the expensive work has a correct place to go that does not require the caller to build a debounce and guess its delay."
       },
       {
         "decision": "No `status`, `message` or `required`",
@@ -114,7 +113,7 @@
       },
       {
         "decision": "No tick marks or labelled stops in this version",
-        "why": "Marks look simple and carry three decisions: whether they snap, how their labels avoid colliding at narrow widths, and whether they are announced. A discrete scale is served meanwhile by `step` plus `formatValue` returning the stop's name, which gets the announcement right — the part that matters most."
+        "why": "Marks look simple and carry three decisions: whether they snap, how their labels avoid colliding at narrow widths, and whether they are announced. A discrete scale is served meanwhile by `step` plus `formatValue` returning the stop's name, which gets the announcement right \u2014 the part that matters most."
       },
       {
         "decision": "Proposed primitive: `getSliderProps`",
@@ -122,13 +121,13 @@
       },
       {
         "decision": "Web and native",
-        "why": "Web: one `<input type=\"range\">` per thumb, with `aria-valuetext` from `formatValue` and `aria-label` from `thumbLabels` on a range, inside a Field; a range is a `role=\"group\"` labelled by `label`. Pointer, touch and keyboard all go through the native input. React Native: core no longer ships a Slider (it moved to a community package), and taking that dependency would make every native consumer install it, so the native component is a `View` driven by the responder system with `accessibilityRole=\"adjustable\"`, `accessibilityValue={{ min, max, now, text }}` — `text` from `formatValue` — and `accessibilityActions` for increment and decrement, which is what VoiceOver's and TalkBack's swipe gestures call. A range is two adjustable views. `onValueCommit` maps to responder release and to each accessibility action. `name` is web-only. Rata-drawn (decision N5): React Native core has no slider any more and the community one cannot be styled to the recipe, so native draws the track and thumb itself rather than using an OS control. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: one `<input type=\"range\">` per thumb, with `aria-valuetext` from `formatValue` and `aria-label` from `thumbLabels` on a range, inside a Field; a range is a `role=\"group\"` labelled by `label`. Pointer, touch and keyboard all go through the native input. React Native: core no longer ships a Slider (it moved to a community package), and taking that dependency would make every native consumer install it, so the native component is a `View` driven by the responder system with `accessibilityRole=\"adjustable\"`, `accessibilityValue={{ min, max, now, text }}` \u2014 `text` from `formatValue` \u2014 and `accessibilityActions` for increment and decrement, which is what VoiceOver's and TalkBack's swipe gestures call. A range is two adjustable views. `onValueCommit` maps to responder release and to each accessibility action. `name` is web-only. Rata-drawn (decision N5): React Native core has no slider any more and the community one cannot be styled to the recipe, so native draws the track and thumb itself rather than using an OS control."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "What the value measures. Always required — `labelHidden` hides it, nothing removes it.",
+      "summary": "What the value measures. Always required \u2014 `labelHidden` hides it, nothing removes it.",
       "use": [
         "The quantity, with its unit when the output does not carry one: \"Volume\", \"Max price (USD)\"."
       ],
@@ -168,13 +167,13 @@
         "Updating the visible output and anything cheap that should track the thumb."
       ],
       "dont": [
-        "A network request. A drag fires this dozens of times a second — that is `onValueCommit`."
+        "A network request. A drag fires this dozens of times a second \u2014 that is `onValueCommit`."
       ]
     },
     "onValueCommit": {
       "summary": "Fires once when an interaction ends: pointer release, a key press, or an assistive-technology adjustment.",
       "use": [
-        "Re-running a query or saving a preference — anything expensive enough that it should happen once per decision."
+        "Re-running a query or saving a preference \u2014 anything expensive enough that it should happen once per decision."
       ],
       "dont": [
         "Assuming it follows a drag only. Each arrow-key press is a complete interaction and commits."
@@ -189,13 +188,13 @@
     "max": {
       "summary": "The highest value.",
       "use": [
-        "The real ceiling. If there is none, this is the wrong control — a slider needs both ends to mean anything; use `NumberField`."
+        "The real ceiling. If there is none, this is the wrong control \u2014 a slider needs both ends to mean anything; use `NumberField`."
       ]
     },
     "step": {
       "summary": "The grid values snap to. Arrow keys move one step, PageUp and PageDown ten.",
       "use": [
-        "A step that makes every reachable value meaningful — a price filter in 5s, not in cents."
+        "A step that makes every reachable value meaningful \u2014 a price filter in 5s, not in cents."
       ],
       "dont": [
         "So fine a step that the thumb cannot land on a chosen value by touch. A hundred steps across a phone-width track is about the limit; past it, add a `NumberField` beside the slider."
@@ -204,7 +203,7 @@
     "thumbLabels": {
       "summary": "Names for the two thumbs of a range. Required when the value is a tuple.",
       "use": [
-        "\"Minimum price\" and \"Maximum price\" — each thumb is its own control and needs its own name."
+        "\"Minimum price\" and \"Maximum price\" \u2014 each thumb is its own control and needs its own name."
       ],
       "dont": [
         "Setting it on a single-thumb slider. There is one control and `label` already names it."
@@ -225,7 +224,7 @@
     "showValue": {
       "summary": "Renders the current value as visible text beside the label.",
       "use": [
-        "Almost always. A slider without a number is a guess, and touch makes it a worse one — the finger covers the thumb."
+        "Almost always. A slider without a number is a guess, and touch makes it a worse one \u2014 the finger covers the thumb."
       ],
       "dont": [
         "Turning it off because the value is shown elsewhere and then not tying the two together. If you hide it, the value has to be visible somewhere the reader is looking."
@@ -254,7 +253,7 @@
         "A form library that addresses fields by id, or an error summary linking to the field it names."
       ],
       "dont": [
-        "Reusing one across two fields. Every id under it — description, message, popup — is derived from this."
+        "Reusing one across two fields. Every id under it \u2014 description, message, popup \u2014 is derived from this."
       ]
     },
     "description": {
@@ -273,12 +272,12 @@
         "A setting that depends on another being on."
       ],
       "dont": [
-        "Assuming the value is withheld. It still submits — the same consequence the text field documents."
+        "Assuming the value is withheld. It still submits \u2014 the same consequence the text field documents."
       ],
       "a11y": "`aria-disabled` on each thumb. A range input has no `readOnly`, so the primitive blocks the change itself: keys and pointer down are refused, and an assistive-technology adjustment that slips past them is reverted to the current value."
     },
     "className": {
-      "summary": "Class for the wrapper — the width the layout wants, not a restyle.",
+      "summary": "Class for the wrapper \u2014 the width the layout wants, not a restyle.",
       "use": [
         "The inline size of the track, which is the layout's decision."
       ],

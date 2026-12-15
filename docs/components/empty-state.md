@@ -13,7 +13,6 @@ import { Emptystate } from "@rata/react";
 |---|---|
 | Registry name | `empty-state` |
 | Family | feedback |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `icon` |
 
@@ -28,7 +27,7 @@ A `div` with a title, an optional description and an optional action, rendered w
 - **One action, at most** — An empty state exists to get the reader out of it. One action — Create the first one, Clear filters — is the way out; two is a choice the reader did not come here to make. Secondary help belongs in the description as a link.
 - **An icon, never an illustration** — Illustrations are brand, they carry no token, and they push the action below the fold on a phone. A `size.icon.lg` glyph in `theme.fg.muted` marks the area as intentionally empty without competing with the text. It is `aria-hidden`: the title says what it means.
 - **Line length: size.measure.compact** — The description is bounded at size.measure.compact, 45ch — short enough to read as one thought, centred under its heading, and in ch so it follows the text. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
-- **Web and native** — Web: a `div`; with `live`, it carries `role="status"` (polite) or `role="alert"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole="header"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web. The native implementation ships in the pro tier (decision N6).
+- **Web and native** — Web: a `div`; with `live`, it carries `role="status"` (polite) or `role="alert"` (assertive), as Notice does. The icon is `aria-hidden`. React Native: a `View`; the title is plain `Text`, not `accessibilityRole="header"`, for the outline reason above. `live` maps to `accessibilityLiveRegion` on Android and to `AccessibilityInfo.announceForAccessibility` with the title on iOS. All props work on both. Rata-drawn (decision N5): React Native exposes no OS empty-state view, so it is drawn from the same recipe as the web.
 
 ## Props
 

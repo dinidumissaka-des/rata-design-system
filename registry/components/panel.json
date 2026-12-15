@@ -38,14 +38,13 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A bordered surface inside the layout. No elevation and no scrim: it is not floating above anything, and a shadow would claim it is.",
       "tokens": {
         "background": "theme.bg.surface",
         "color": "theme.fg.primary",
-        "border-radius": "radius.none — it is flush against the content on one side and the viewport on the other three, and a radius on a flush edge shows as a gap rather than a corner",
+        "border-radius": "radius.none \u2014 it is flush against the content on one side and the viewport on the other three, and a radius on a flush edge shows as a gap rather than a corner",
         "padding": "space.padding.md",
         "gap between head and body": "space.stack.sm",
         "border on the edge it meets the content": "theme.border.default at border.default, on the inline-start edge for edge=\"inline-end\" and the inline-end edge for edge=\"inline-start\""
@@ -64,7 +63,7 @@
     "dismiss": {
       "summary": "The close control. Same construction as Dialog's and Notice's, so a close button is the same control everywhere.",
       "tokens": {
-        "color": "currentColor — inherited from the panel's own foreground",
+        "color": "currentColor \u2014 inherited from the panel's own foreground",
         "glyph size": "size.icon.text",
         "target inline-size / block-size": "size.control.sm",
         "border-radius": "radius.inner",
@@ -74,11 +73,11 @@
     }
   },
   "behavior": {
-    "summary": "A `<aside>` complementary landmark named by its own heading, in normal flow. Not a dialog, not in the top layer, and not dismissed by Escape. The page reflows around it and everything beside it stays usable — which is the only reason to choose it over a Sheet.",
+    "summary": "A `<aside>` complementary landmark named by its own heading, in normal flow. Not a dialog, not in the top layer, and not dismissed by Escape. The page reflows around it and everything beside it stays usable \u2014 which is the only reason to choose it over a Sheet.",
     "decisions": [
       {
         "decision": "It is in the layout, and that is the whole distinction from Sheet",
-        "why": "Reading a token's contract while still seeing the swatch grid is the point of this pattern: the comparison IS the task. A Sheet covers the page and makes everything behind it inert, so the same content in a sheet would answer a different question. Two components rather than one with a `modal` boolean, because the two render through completely different mechanisms — normal flow against the top layer — and a boolean that swaps the rendering model is two components wearing one name."
+        "why": "Reading a token's contract while still seeing the swatch grid is the point of this pattern: the comparison IS the task. A Sheet covers the page and makes everything behind it inert, so the same content in a sheet would answer a different question. Two components rather than one with a `modal` boolean, because the two render through completely different mechanisms \u2014 normal flow against the top layer \u2014 and a boolean that swaps the rendering model is two components wearing one name."
       },
       {
         "decision": "Escape does not close it",
@@ -90,19 +89,19 @@
       },
       {
         "decision": "The page owns the measure, not the component",
-        "why": "The same bargain SideNav makes. Where a panel stops fitting depends on the panel's content and the page around it, which is the page's knowledge — and this system has no breakpoint tokens for exactly that reason. Found the hard way: the playground's own inspector hardcoded `width: 340px`, a bare pixel value in a repo whose first rule is that there are none."
+        "why": "The same bargain SideNav makes. Where a panel stops fitting depends on the panel's content and the page around it, which is the page's knowledge \u2014 and this system has no breakpoint tokens for exactly that reason. Found the hard way: the playground's own inspector hardcoded `width: 340px`, a bare pixel value in a repo whose first rule is that there are none."
       },
       {
         "decision": "The heading level is the caller's, because only they know it",
-        "why": "A complementary landmark should be headed, and the heading names the landmark through `aria-labelledby`. But a panel sits inside the page's existing outline and cannot know its depth — the same problem Notice has, which Notice solves by not being a heading at all. A panel cannot take that way out because it needs the name, so the level is stated instead of guessed. Dialog can hardcode `<h2>` only because everything behind a modal is inert and its outline genuinely starts fresh."
+        "why": "A complementary landmark should be headed, and the heading names the landmark through `aria-labelledby`. But a panel sits inside the page's existing outline and cannot know its depth \u2014 the same problem Notice has, which Notice solves by not being a heading at all. A panel cannot take that way out because it needs the name, so the level is stated instead of guessed. Dialog can hardcode `<h2>` only because everything behind a modal is inert and its outline genuinely starts fresh."
       },
       {
         "decision": "Closing is optional, and its absence means persistent",
-        "why": "A panel that is always there — a properties rail, a filter column — has nothing to close, and rendering a close button that the caller has to ignore invites them to wire it to nothing. Omitting `onClose` omits the control."
+        "why": "A panel that is always there \u2014 a properties rail, a filter column \u2014 has nothing to close, and rendering a close button that the caller has to ignore invites them to wire it to nothing. Omitting `onClose` omits the control."
       },
       {
         "decision": "The body scrolls, the head does not",
-        "why": "Same construction as Dialog's. A panel is tall and narrow by nature, so the title is the first thing to scroll away and the close control goes with it — leaving the reader inside a region with no name in view and no way out of it."
+        "why": "Same construction as Dialog's. A panel is tall and narrow by nature, so the title is the first thing to scroll away and the close control goes with it \u2014 leaving the reader inside a region with no name in view and no way out of it."
       },
       {
         "decision": "Gate 2 is where `edge` appeared",
@@ -114,7 +113,7 @@
     "title": {
       "summary": "The panel's name. Required.",
       "use": [
-        "A noun phrase naming what the panel is about — the token path, the selected row's name."
+        "A noun phrase naming what the panel is about \u2014 the token path, the selected row's name."
       ],
       "dont": [
         "A verb phrase. This names a region, it does not describe an action."
@@ -124,7 +123,7 @@
     "children": {
       "summary": "The panel's content.",
       "use": [
-        "Whatever the panel is about — the detail, the contract, the form."
+        "Whatever the panel is about \u2014 the detail, the contract, the form."
       ],
       "dont": [
         "The page's primary content. If it is the main thing on the page it is not complementary, and this is the wrong container."
@@ -134,7 +133,7 @@
     "headingLevel": {
       "summary": "Where the title sits in the page's outline.",
       "use": [
-        "The level below whatever heading the panel's section sits under — a panel inside a section headed `<h2>` takes `3`."
+        "The level below whatever heading the panel's section sits under \u2014 a panel inside a section headed `<h2>` takes `3`."
       ],
       "dont": [
         "Picking it for type size. The size comes from the recipe; this is the outline only."
@@ -144,18 +143,18 @@
     "edge": {
       "summary": "Which side of the content the panel is attached to.",
       "use": [
-        "`inline-end` for a detail or inspector panel, which is where a reader expects one — and the same side Sheet's `inline-end` drawer comes from, so the two are interchangeable as the viewport changes.",
+        "`inline-end` for a detail or inspector panel, which is where a reader expects one \u2014 and the same side Sheet's `inline-end` drawer comes from, so the two are interchangeable as the viewport changes.",
         "`inline-start` for a filter or tree column."
       ],
       "dont": [
         "Using it to move the panel. It states which edge the panel meets so the border and the corners land on the right side; where the panel sits is the page's layout."
       ],
-      "a11y": "Presentational only — it changes no roles and no announcement. Logical, not physical: `inline-start` is the left in a left-to-right document and the right in a right-to-left one."
+      "a11y": "Presentational only \u2014 it changes no roles and no announcement. Logical, not physical: `inline-start` is the left in a left-to-right document and the right in a right-to-left one."
     },
     "onClose": {
       "summary": "Called when the reader closes the panel. Omitting it makes the panel persistent.",
       "use": [
-        "A panel opened by a selection — clicking a swatch, a row, a node — which the reader can put away again."
+        "A panel opened by a selection \u2014 clicking a swatch, a row, a node \u2014 which the reader can put away again."
       ],
       "dont": [
         "Passing a no-op to get the button. No handler means no button, and that is the intended way to say the panel does not close."
@@ -173,7 +172,7 @@
       "a11y": "Becomes the button's `aria-label`. The control is icon-only, so without a name it announces as \"button\"."
     },
     "className": {
-      "summary": "Extra classes on the panel, for placement and measure — not for restyling it.",
+      "summary": "Extra classes on the panel, for placement and measure \u2014 not for restyling it.",
       "use": [
         "Setting the width and how it sits in the page's grid or flex row, which the component deliberately leaves open."
       ],
@@ -187,25 +186,25 @@
       "case": "An inspector beside the thing it documents",
       "when": "The reader needs to compare the detail against the grid, list or canvas it came from. This is the case the component exists for.",
       "example": "<div className=\"page-with-rail\">\n  <TokenGrid onSelect={setSelected} />\n  {selected !== null && (\n    <Panel\n      title={selected}\n      onClose={() => setSelected(null)}\n      closeLabel=\"Close token documentation\"\n    >\n      <TokenContract path={selected} />\n    </Panel>\n  )}\n</div>",
-      "notes": "The width belongs to `.page-with-rail`, not to the Panel — there is no `size` prop, because where a panel stops fitting depends on the page around it. `closeLabel` is spelled out because \"Close\" alone is ambiguous on a page that can also close other things."
+      "notes": "The width belongs to `.page-with-rail`, not to the Panel \u2014 there is no `size` prop, because where a panel stops fitting depends on the page around it. `closeLabel` is spelled out because \"Close\" alone is ambiguous on a page that can also close other things."
     },
     {
       "case": "A persistent properties rail",
       "when": "The panel is part of the page rather than a response to a selection, so there is nothing to close.",
       "example": "<Panel title=\"Properties\" headingLevel={3}>\n  <PropertyList node={node} />\n</Panel>",
-      "notes": "No `onClose`, so no close button is rendered — that is how a persistent panel is said, rather than by passing a no-op handler to a control the reader can press. `headingLevel={3}` because this page's sections are already `h2`, and a skipped level breaks the heading navigation many readers use to move around."
+      "notes": "No `onClose`, so no close button is rendered \u2014 that is how a persistent panel is said, rather than by passing a no-op handler to a control the reader can press. `headingLevel={3}` because this page's sections are already `h2`, and a skipped level breaks the heading navigation many readers use to move around."
     },
     {
       "case": "A filter column on the inline-start side",
       "when": "The panel sits before the content it refines rather than after it, which is where a filter column belongs.",
       "example": "<Panel title=\"Filters\" edge=\"inline-start\" onClose={() => setFiltering(false)}>\n  <CheckboxGroup label=\"Status\" items={statuses} />\n</Panel>",
-      "notes": "`edge=\"inline-start\"` moves the border to the side facing the content — it does not move the panel, which is the page's layout. Logical, so in a right-to-left document this is the right-hand column and the border still faces the content."
+      "notes": "`edge=\"inline-start\"` moves the border to the side facing the content \u2014 it does not move the panel, which is the page's layout. Logical, so in a right-to-left document this is the right-hand column and the border still faces the content."
     },
     {
       "case": "The same content as a Sheet, chosen by width",
       "when": "One piece of detail, beside the content when there is room and over it when there is not.",
       "example": "wide ? (\n  <Panel title={record.name} onClose={close}>\n    <RecordDetail record={record} />\n  </Panel>\n) : (\n  <Sheet open onClose={close} edge=\"block-end\" title={record.name}>\n    <RecordDetail record={record} />\n  </Sheet>\n)",
-      "notes": "`wide` is the page's own media query, not a prop on either component: this system has no breakpoint tokens, because where a rail stops fitting is the page's knowledge. Note that the two are not interchangeable in behaviour — the Sheet traps focus and makes the page inert, and the Panel does neither."
+      "notes": "`wide` is the page's own media query, not a prop on either component: this system has no breakpoint tokens, because where a rail stops fitting is the page's knowledge. Note that the two are not interchangeable in behaviour \u2014 the Sheet traps focus and makes the page inert, and the Panel does neither."
     }
   ]
 }

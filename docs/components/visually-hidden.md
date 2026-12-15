@@ -11,7 +11,6 @@ Takes an element off screen while leaving it in the accessibility tree.
 |---|---|
 | Registry name | `visually-hidden` |
 | Family | foundations |
-| Tier | free |
 | Status (css / react / figma) | latest / na / na |
 | Depends on | — |
 

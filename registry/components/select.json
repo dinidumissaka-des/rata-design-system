@@ -39,28 +39,27 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "The box, matching `.rata-text-field-input` step for step so a select and a text field in one row are indistinguishable in everything but their content. Field owns the label, helper text, message and disabled dimming.",
       "tokens": {
         "font-family": "font.family.sans",
-        "font-size": "type.control.size.md — constant across all three sizes, the same constant the button family and the text field use",
+        "font-size": "type.control.size.md \u2014 constant across all three sizes, the same constant the button family and the text field use",
         "line-height": "type.control.line-height.md",
         "background": "theme.bg.surface",
         "color": "theme.fg.primary",
         "border-color": "theme.border.strong",
         "border-radius": "radius.element",
-        "block-size": "size.control.md — and size.control.sm / size.control.lg at the other sizes",
-        "padding-inline-start": "space.control.padding-inline.md — and the sm / lg steps at the other sizes"
+        "block-size": "size.control.md \u2014 and size.control.sm / size.control.lg at the other sizes",
+        "padding-inline-start": "space.control.padding-inline.md \u2014 and the sm / lg steps at the other sizes"
       }
     },
     "chevron-well": {
       "summary": "Room reserved at the end edge for the chevron, which is drawn rather than inherited: the platform's own arrow cannot be themed, so the control sets appearance to none and this system supplies the glyph.",
       "tokens": {
-        "padding-inline-end": "space.control.padding-inline.md plus size.icon.text plus space.gap.sm — reserved whether or not a value is chosen, so nothing reflows when one is",
+        "padding-inline-end": "space.control.padding-inline.md plus size.icon.text plus space.gap.sm \u2014 reserved whether or not a value is chosen, so nothing reflows when one is",
         "chevron size": "size.icon.text",
-        "chevron colour": "theme.fg.secondary — it is an affordance rather than content, so it sits below the value it points at",
+        "chevron colour": "theme.fg.secondary \u2014 it is an affordance rather than content, so it sits below the value it points at",
         "chevron inset": "space.control.padding-inline.md from the end edge"
       }
     },
@@ -73,13 +72,13 @@
     "states": {
       "summary": "Selected from the primitive's data-status on the Field root, exactly as the text field's are. The rings are inset strokes, never the focus ring, so a control can be focused and invalid at once.",
       "tokens": {
-        "hover inner band": "theme.bg.muted at border.2 as an inset shadow, idle only — the validation rings occupy the same 2px and box-shadow does not accumulate",
+        "hover inner band": "theme.bg.muted at border.2 as an inset shadow, idle only \u2014 the validation rings occupy the same 2px and box-shadow does not accumulate",
         "focus border-color": "theme.fg.primary",
-        "focus outline": "focus.ring-width solid theme.fg.primary at space.0 offset — the same deliberate departure the text field documents, so every control in a form focuses alike",
+        "focus outline": "focus.ring-width solid theme.fg.primary at space.0 offset \u2014 the same deliberate departure the text field documents, so every control in a form focuses alike",
         "validating ring": "theme.accent-role.ring",
         "valid ring": "theme.success-role.ring",
         "invalid ring": "theme.danger-role.ring",
-        "disabled cursor": "not-allowed — the dimming itself is Field's, on the root"
+        "disabled cursor": "not-allowed \u2014 the dimming itself is Field's, on the root"
       }
     }
   },
@@ -88,11 +87,11 @@
     "decisions": [
       {
         "decision": "It is a native `<select>`, not a listbox built out of divs",
-        "why": "What the platform gives away here is enormous and expensive to rebuild: the picker a phone shows instead of a dropdown, the full keyboard model including typeahead, the behaviour when the list is longer than the viewport, and an accessibility implementation that is correct by construction rather than by our testing. A built listbox needs a primitive owning roving focus, `aria-activedescendant`, typeahead and popover placement, and it is worse on a phone no matter how well it is written. The cost of choosing native is real and is stated in the next decision — it is not that nobody noticed."
+        "why": "What the platform gives away here is enormous and expensive to rebuild: the picker a phone shows instead of a dropdown, the full keyboard model including typeahead, the behaviour when the list is longer than the viewport, and an accessibility implementation that is correct by construction rather than by our testing. A built listbox needs a primitive owning roving focus, `aria-activedescendant`, typeahead and popover placement, and it is worse on a phone no matter how well it is written. The cost of choosing native is real and is stated in the next decision \u2014 it is not that nobody noticed."
       },
       {
         "decision": "Options cannot be styled, and that is the price",
-        "why": "A `<option>` renders as the operating system draws it. No icon, no second line, no badge, no colour. So this component cannot express an option that is anything more than a string — and when a design needs that, the answer is not to force it here but to build the listbox version, which will be a separate entry with its own primitive and its own contract. Naming the limit is what stops someone discovering it three screens into a build."
+        "why": "A `<option>` renders as the operating system draws it. No icon, no second line, no badge, no colour. So this component cannot express an option that is anything more than a string \u2014 and when a design needs that, the answer is not to force it here but to build the listbox version, which will be a separate entry with its own primitive and its own contract. Naming the limit is what stops someone discovering it three screens into a build."
       },
       {
         "decision": "An option's `label` is a string, where every other option type in this system takes a ReactNode",
@@ -100,15 +99,15 @@
       },
       {
         "decision": "No `multiple`",
-        "why": "The native multi-select is a scrolling box that requires modifier-clicking to use and that readers routinely fail to operate or even recognise as multi-choice. Choosing several things is a different interaction with a different contract — a checkbox group for a short list, a dedicated component for a long one — and a boolean here would quietly turn a well-understood control into a badly-understood one."
+        "why": "The native multi-select is a scrolling box that requires modifier-clicking to use and that readers routinely fail to operate or even recognise as multi-choice. Choosing several things is a different interaction with a different contract \u2014 a checkbox group for a short list, a dedicated component for a long one \u2014 and a boolean here would quietly turn a well-understood control into a badly-understood one."
       },
       {
         "decision": "`placeholder` renders a disabled empty option rather than a real choice",
-        "why": "A select always has a value, so an unanswered one has to show something. Making that something selectable would let a reader deliberately choose \"Select a country\", which then has to be validated against as though it were a mistake they made rather than one the control invited. Disabled and empty means it can be shown and cannot be chosen — and with `required`, the browser's own validation already treats it as unanswered."
+        "why": "A select always has a value, so an unanswered one has to show something. Making that something selectable would let a reader deliberately choose \"Select a country\", which then has to be validated against as though it were a mistake they made rather than one the control invited. Disabled and empty means it can be shown and cannot be chosen \u2014 and with `required`, the browser's own validation already treats it as unanswered."
       },
       {
         "decision": "The chevron is drawn by this system, over a control with `appearance: none`",
-        "why": "The platform's arrow cannot be themed, sized or recoloured, so a select next to this system's other controls looked like it came from somewhere else. Drawing our own means reserving the space for it in the control's end padding — reserved whether or not a value is chosen, so picking one does not reflow the text under the reader's eye. The glyph takes `pointer-events: none`, so the whole control including the chevron stays one click target."
+        "why": "The platform's arrow cannot be themed, sized or recoloured, so a select next to this system's other controls looked like it came from somewhere else. Drawing our own means reserving the space for it in the control's end padding \u2014 reserved whether or not a value is chosen, so picking one does not reflow the text under the reader's eye. The glyph takes `pointer-events: none`, so the whole control including the chevron stays one click target."
       },
       {
         "decision": "`size` exists here where `Textarea` has none",
@@ -116,13 +115,13 @@
       },
       {
         "decision": "Options may be grouped, because the platform does it for free",
-        "why": "`<optgroup>` costs three lines here and is the difference between a usable list of forty and an unusable one. Passing a group in place of an option is the whole API — nothing about a group is styleable either, for the reason above."
+        "why": "`<optgroup>` costs three lines here and is the difference between a usable list of forty and an unusable one. Passing a group in place of an option is the whole API \u2014 nothing about a group is styleable either, for the reason above."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "The control's label. Always required — `labelHidden` hides it, nothing removes it.",
+      "summary": "The control's label. Always required \u2014 `labelHidden` hides it, nothing removes it.",
       "use": [
         "A short noun phrase naming what is being chosen: \"Country\", not \"Choose a country\"."
       ],
@@ -135,7 +134,7 @@
       "summary": "The choices, in the order they are read.",
       "use": [
         "A flat array for a short list; groups once the list is long enough that a reader has to hunt.",
-        "The order a reader expects — alphabetical for places, frequency for everything else."
+        "The order a reader expects \u2014 alphabetical for places, frequency for everything else."
       ],
       "dont": [
         "A label that is anything but a string. An `<option>` holds text, so a ReactNode would be flattened or would crash.",
@@ -152,7 +151,7 @@
         "Using it as the label. It disappears on the first answer, and a control whose name vanishes when used has no name.",
         "Leaving it off on a `required` control with no `defaultValue`. The first option would then be pre-chosen, and a reader who wanted it cannot tell their answer from the control's assumption."
       ],
-      "a11y": "Rendered disabled and empty, so it is announced but cannot be selected — and `required` validation treats it as unanswered rather than as a value."
+      "a11y": "Rendered disabled and empty, so it is announced but cannot be selected \u2014 and `required` validation treats it as unanswered rather than as a value."
     },
     "value": {
       "summary": "Controls the chosen option from outside.",
@@ -190,7 +189,7 @@
     "size": {
       "summary": "Control height and inline padding. Text size does not change with it.",
       "use": [
-        "Matching whatever the control sits beside — a select and a button in one row should be the same height."
+        "Matching whatever the control sits beside \u2014 a select and a button in one row should be the same height."
       ],
       "dont": [
         "`sm` to fit more on the page. It is the same text at a smaller target, which costs a reader more than the space is worth."
@@ -261,12 +260,12 @@
         "A choice that depends on an answer nobody has given yet."
       ],
       "dont": [
-        "Disabling it to show a fixed value. A control nobody can change is text — render the text."
+        "Disabling it to show a fixed value. A control nobody can change is text \u2014 render the text."
       ],
-      "a11y": "`aria-disabled` from Field. Note that unlike a text input, a select has no `readOnly` to fall back on, so the native attribute IS used here to block the change — the contract's one departure from the system rule, because the alternative is a control that looks unavailable and is not."
+      "a11y": "`aria-disabled` from Field. Note that unlike a text input, a select has no `readOnly` to fall back on, so the native attribute IS used here to block the change \u2014 the contract's one departure from the system rule, because the alternative is a control that looks unavailable and is not."
     },
     "className": {
-      "summary": "Class for the wrapper — the width the form wants, not a restyle.",
+      "summary": "Class for the wrapper \u2014 the width the form wants, not a restyle.",
       "use": [
         "The measure or grid placement the form decides."
       ],
@@ -292,13 +291,13 @@
       "case": "A choice that failed validation",
       "when": "Reporting an answer the form cannot accept.",
       "example": "<Select\n  label=\"Environment\"\n  status=\"invalid\"\n  message=\"Pick an environment you have access to.\"\n  options={[{ value: \"prod\", label: \"Production\" }]}\n/>",
-      "notes": "The ring and the message are Field's, identical to a text field's — which is the point of both being built on it."
+      "notes": "The ring and the message are Field's, identical to a text field's \u2014 which is the point of both being built on it."
     },
     {
       "case": "Reaching for the wrong component",
       "when": "The options need icons, two lines, or colour.",
-      "example": "<Select\n  label=\"Assignee\"\n  options={[{ value: \"ada\", label: \"Ada Hartley — Engineering\" }]}\n/>",
-      "notes": "Don't fake it with punctuation. An `<option>` is text the operating system draws, so a design that needs more than a string has outgrown this component — that is the listbox version, which is a separate entry with its own primitive, and it does not exist yet. Say so rather than shipping a string that pretends."
+      "example": "<Select\n  label=\"Assignee\"\n  options={[{ value: \"ada\", label: \"Ada Hartley \u2014 Engineering\" }]}\n/>",
+      "notes": "Don't fake it with punctuation. An `<option>` is text the operating system draws, so a design that needs more than a string has outgrown this component \u2014 that is the listbox version, which is a separate entry with its own primitive, and it does not exist yet. Say so rather than shipping a string that pretends."
     }
   ]
 }

@@ -13,7 +13,6 @@ import { InputTextfield } from "@rata/react";
 |---|---|
 | Registry name | `text-field` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `field`, `visually-hidden` |
 

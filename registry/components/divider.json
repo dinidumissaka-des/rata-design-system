@@ -36,13 +36,12 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "One hairline in the divider colour `theme.border.default` documents. No margin: the stack it sits in owns the space either side.",
       "tokens": {
         "border-block-start": "border.default solid theme.border.default",
-        "margin": "space.0 — the parent's gap places it, as with Heading",
+        "margin": "space.0 \u2014 the parent's gap places it, as with Heading",
         "inline-size": "the full width of its container"
       }
     },
@@ -64,7 +63,7 @@
       },
       {
         "decision": "Semantic by default, `decorative` to opt out",
-        "why": "An `<hr>` is a thematic break, announced as a separator, and it tells a screen-reader user what a sighted reader sees: the topic changed here. When the line is only visual — the gap would have done, but the design wants a line — `decorative` hides it so a reader does not hear \"separator\" between two things that are not separate. Defaulting the other way would make every semantic break silent unless the caller remembered."
+        "why": "An `<hr>` is a thematic break, announced as a separator, and it tells a screen-reader user what a sighted reader sees: the topic changed here. When the line is only visual \u2014 the gap would have done, but the design wants a line \u2014 `decorative` hides it so a reader does not hear \"separator\" between two things that are not separate. Defaulting the other way would make every semantic break silent unless the caller remembered."
       },
       {
         "decision": "Vertical is a `role=\"separator\"`, not an `<hr>`",
@@ -72,11 +71,11 @@
       },
       {
         "decision": "No label in the middle",
-        "why": "\"— or —\" between two sign-in options is a sentence, not a rule, and rendering text inside a separator makes a screen reader either skip the text or read the separator as content. Write the word as text between two decorative dividers if the design needs it. A labelled divider is not part of this gate."
+        "why": "\"\u2014 or \u2014\" between two sign-in options is a sentence, not a rule, and rendering text inside a separator makes a screen reader either skip the text or read the separator as content. Write the word as text between two decorative dividers if the design needs it. A labelled divider is not part of this gate."
       },
       {
         "decision": "Web and native",
-        "why": "Web: `<hr>` horizontally; `<div role=\"separator\" aria-orientation=\"vertical\">` vertically; with `decorative`, the same element with `aria-hidden=\"true\"` (and `role=\"none\"` on the `<hr>`). React Native has no separator role: a hairline `View` that is always hidden from assistive tech with `importantForAccessibility=\"no\"` and `accessibilityElementsHidden`, whatever `decorative` says — the topic change is carried by the heading that follows it, which is the only structure native screen readers navigate by. `decorative` therefore has an effect on web only. Rata-drawn (decision N5): there is no OS separator control. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: `<hr>` horizontally; `<div role=\"separator\" aria-orientation=\"vertical\">` vertically; with `decorative`, the same element with `aria-hidden=\"true\"` (and `role=\"none\"` on the `<hr>`). React Native has no separator role: a hairline `View` that is always hidden from assistive tech with `importantForAccessibility=\"no\"` and `accessibilityElementsHidden`, whatever `decorative` says \u2014 the topic change is carried by the heading that follows it, which is the only structure native screen readers navigate by. `decorative` therefore has an effect on web only. Rata-drawn (decision N5): there is no OS separator control."
       }
     ]
   },
@@ -94,7 +93,7 @@
     "decorative": {
       "summary": "Hides the rule from assistive tech when it marks no real change of topic.",
       "use": [
-        "A line the design wants where the content does not change subject — around an \"or\" between two sign-in options."
+        "A line the design wants where the content does not change subject \u2014 around an \"or\" between two sign-in options."
       ],
       "dont": [
         "Every divider, by habit. A real topic break should be heard as one."
@@ -128,7 +127,7 @@
       "case": "Reaching for the wrong component",
       "when": "A rule between every row of a list.",
       "example": "{rows.map((row) => (\n  <>\n    <Row row={row} />\n    <Divider />\n  </>\n))}",
-      "notes": "Don't. A screen reader hears \"separator\" between every row, and the list cannot drop the last one cleanly. The list owns its row borders — a Table, or the list's own CSS with `theme.border.default`."
+      "notes": "Don't. A screen reader hears \"separator\" between every row, and the list cannot drop the last one cleanly. The list owns its row borders \u2014 a Table, or the list's own CSS with `theme.border.default`."
     }
   ]
 }

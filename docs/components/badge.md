@@ -13,7 +13,6 @@ import { Badge } from "@rata/react";
 |---|---|
 | Registry name | `badge` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

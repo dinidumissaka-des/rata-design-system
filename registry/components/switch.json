@@ -41,10 +41,9 @@
       "target": "lib/keep-checkedness.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getSwitchProps",
-    "summary": "A native input[type=checkbox] carrying role=\"switch\". The platform supplies Space-to-toggle, the checked state and form participation; the role changes only how it is announced — \"Notifications, on\" rather than \"Notifications, checked\".",
+    "summary": "A native input[type=checkbox] carrying role=\"switch\". The platform supplies Space-to-toggle, the checked state and form participation; the role changes only how it is announced \u2014 \"Notifications, on\" rather than \"Notifications, checked\".",
     "decisions": [
       {
         "decision": "A setting, not a value waiting to be submitted",
@@ -56,21 +55,21 @@
       },
       {
         "decision": "No indeterminate state",
-        "why": "A setting is on or off. \"Partly on\" is not a state a system can be in — a parent summarising children that disagree is a Checkbox, which has exactly that state for exactly that reason."
+        "why": "A setting is on or off. \"Partly on\" is not a state a system can be in \u2014 a parent summarising children that disagree is a Checkbox, which has exactly that state for exactly that reason."
       },
       {
         "decision": "The label does not change with the state",
-        "why": "aria-checked already says which way it is set. Swapping the label to \"Turn off notifications\" means the name and the state contradict each other, and a screen reader announces \"Turn off notifications, on\" — a double negative the user has to unpick. The same rule toggle-button follows."
+        "why": "aria-checked already says which way it is set. Swapping the label to \"Turn off notifications\" means the name and the state contradict each other, and a screen reader announces \"Turn off notifications, on\" \u2014 a double negative the user has to unpick. The same rule toggle-button follows."
       },
       {
         "decision": "Activation is guarded, not disabled",
-        "why": "As everywhere in this system: aria-disabled plus a refused activation, so the switch stays focusable and keeps announcing which way it is set. readOnly is no help — it has no effect on a checkbox."
+        "why": "As everywhere in this system: aria-disabled plus a refused activation, so the switch stays focusable and keeps announcing which way it is set. readOnly is no help \u2014 it has no effect on a checkbox."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "The setting's label. Always required — `labelHidden` can take it off screen, but nothing removes it.",
+      "summary": "The setting's label. Always required \u2014 `labelHidden` can take it off screen, but nothing removes it.",
       "use": [
         "Always. Name the setting, not the action: \"Notifications\", not \"Turn on notifications\"."
       ],
@@ -88,7 +87,7 @@
       "dont": [
         "A standalone switch. With nothing else naming it, the label is the only thing saying what is being turned on."
       ],
-      "a11y": "Clipped, not `display: none` — the label element is still rendered and still bound, so the accessible name is unchanged."
+      "a11y": "Clipped, not `display: none` \u2014 the label element is still rendered and still bound, so the accessible name is unchanged."
     },
     "checked": {
       "summary": "Whether the setting is on. Makes the component controlled.",
@@ -97,7 +96,7 @@
       ],
       "dont": [
         "Passing it without `onCheckedChange`; the switch would render its state and refuse to change it.",
-        "Flipping it optimistically when the change is a server round trip that can fail — the switch would be lying about the setting."
+        "Flipping it optimistically when the change is a server round trip that can fail \u2014 the switch would be lying about the setting."
       ],
       "conflicts": [
         "defaultChecked"
@@ -116,7 +115,7 @@
     "onCheckedChange": {
       "summary": "Called with the state the setting should move to.",
       "use": [
-        "Applying the change immediately — that is what makes this a switch rather than a checkbox."
+        "Applying the change immediately \u2014 that is what makes this a switch rather than a checkbox."
       ],
       "dont": [
         "Deferring the effect to a Save button. If the change needs saving, the control is a Checkbox."
@@ -147,7 +146,7 @@
     "className": {
       "summary": "Class for the switch's wrapper.",
       "dont": [
-        "Restyling the track or thumb — those are the approved token mapping."
+        "Restyling the track or thumb \u2014 those are the approved token mapping."
       ]
     }
   },
@@ -156,7 +155,7 @@
       "case": "A setting that applies immediately",
       "when": "The canonical case, and the only one this component is for.",
       "example": "<Switch\n  label=\"Notifications\"\n  checked={notifications}\n  onCheckedChange={setNotifications}\n/>",
-      "notes": "The label names the setting, not the action. `aria-checked` says which way it is set, so \"Notifications\" is announced as \"Notifications, on\" — which is what a setting sounds like."
+      "notes": "The label names the setting, not the action. `aria-checked` says which way it is set, so \"Notifications\" is announced as \"Notifications, on\" \u2014 which is what a setting sounds like."
     },
     {
       "case": "A setting whose consequence needs saying",
@@ -166,40 +165,40 @@
     {
       "case": "A row in a settings table",
       "when": "Where the column heading already names the setting.",
-      "example": "<Switch label=\"Email digest\" labelHidden checked={row.digest} onCheckedChange={…} />",
-      "notes": "`labelHidden` hides the pixels, not the name — each row is still announced with what it controls."
+      "example": "<Switch label=\"Email digest\" labelHidden checked={row.digest} onCheckedChange={\u2026} />",
+      "notes": "`labelHidden` hides the pixels, not the name \u2014 each row is still announced with what it controls."
     },
     {
       "case": "Reaching for the wrong component",
       "when": "The change is not applied until a form is submitted.",
       "example": "<Switch label=\"Email me updates\" checked={draft.email} onCheckedChange={setDraft} />\n<Button>Save changes</Button>",
-      "notes": "Don't. A switch beside a Save button promises something it does not do: it says the setting took effect, and it did not. That is a Checkbox — a value you are about to submit. The distinction is the entire reason both components exist."
+      "notes": "Don't. A switch beside a Save button promises something it does not do: it says the setting took effect, and it did not. That is a Checkbox \u2014 a value you are about to submit. The distinction is the entire reason both components exist."
     }
   ],
   "tokens": {
     "base": {
       "summary": "A track the thumb slides along. The track's fill is the state, and the thumb's position says the same thing a second way, so the setting is never carried by colour alone.",
       "tokens": {
-        "track inline-size": "size.control.lg — the track is twice the thumb's diameter plus its inset, which is what gives the thumb somewhere to travel; borrowing a control step keeps it on the scale",
-        "track block-size": "size.icon.md — the same height as a checkbox's box, so a switch and a checkbox in one settings column line up",
+        "track inline-size": "size.control.lg \u2014 the track is twice the thumb's diameter plus its inset, which is what gives the thumb somewhere to travel; borrowing a control step keeps it on the scale",
+        "track block-size": "size.icon.md \u2014 the same height as a checkbox's box, so a switch and a checkbox in one settings column line up",
         "track border-radius": "radius.pill",
-        "track background (off)": "theme.bg.muted — the most recessed surface, so an off switch reads as an empty channel rather than a filled control",
+        "track background (off)": "theme.bg.muted \u2014 the most recessed surface, so an off switch reads as an empty channel rather than a filled control",
         "track background (on)": "theme.accent-role.bg",
-        "track border": "border.default solid theme.border.strong when off — an off track needs its own boundary at the 3:1 WCAG 1.4.11 asks of a control's edge, because its fill is nearly its surroundings. On, the accent fill is the boundary and the border matches it",
-        "thumb size": "space.gap.lg — a spacing step rather than the icon scale, because the thumb is a mark and not a glyph, the same reasoning the radio's dot follows. At 16px it fills 89% of the track's inner height, which is the proportion a switch reads as; smaller and it looks like a dot rattling in a channel",
+        "track border": "border.default solid theme.border.strong when off \u2014 an off track needs its own boundary at the 3:1 WCAG 1.4.11 asks of a control's edge, because its fill is nearly its surroundings. On, the accent fill is the boundary and the border matches it",
+        "thumb size": "space.gap.lg \u2014 a spacing step rather than the icon scale, because the thumb is a mark and not a glyph, the same reasoning the radio's dot follows. At 16px it fills 89% of the track's inner height, which is the proportion a switch reads as; smaller and it looks like a dot rattling in a channel",
         "thumb border-radius": "radius.pill",
         "thumb background (off)": "theme.fg.secondary",
-        "thumb background (on)": "theme.fg.on-accent — the only foreground permitted on the accent fill, and it inverts with the accent in the dark scheme",
-        "thumb inset": "space.0-5 at both ends of the travel — tighter than the checkbox's inset on purpose, since a large thumb wants a couple of pixels of channel showing rather than a gutter",
+        "thumb background (on)": "theme.fg.on-accent \u2014 the only foreground permitted on the accent fill, and it inverts with the accent in the dark scheme",
+        "thumb inset": "space.0-5 at both ends of the travel \u2014 tighter than the checkbox's inset on purpose, since a large thumb wants a couple of pixels of channel showing rather than a gutter",
         "thumb travel": "transform, not a layout property: the thumb slides rather than reflowing, so nothing around it moves",
         "gap between track and label": "space.gap.sm",
-        "gap between label and description": "none — the label and the description each carry line-height leading, which already reads as 7px of separation. A gap on top of that made 11px and read as two unrelated lines",
+        "gap between label and description": "none \u2014 the label and the description each carry line-height leading, which already reads as 7px of separation. A gap on top of that made 11px and read as two unrelated lines",
         "label color": "theme.fg.primary",
         "label font-size": "type.control.size.md",
         "description color": "theme.fg.secondary",
         "description font-size": "type.supporting.size",
         "hover/press": "compose the .rata-state-layer class",
-        "outline (focus-visible)": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset — drawn on the track, and the offset is kept: a pill this small has no room for a flush ring to read as separate from its own edge",
+        "outline (focus-visible)": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset \u2014 drawn on the track, and the offset is kept: a pill this small has no room for a flush ring to read as separate from its own edge",
         "opacity (aria-disabled)": "state.disabled-opacity",
         "transition": "motion.interactive.duration with motion.interactive.easing, on the thumb's transform and the track's fill"
       }

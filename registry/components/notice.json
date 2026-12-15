@@ -38,10 +38,9 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
-      "summary": "The shared frame. Only the tinted subtle backgrounds carry text; the saturated role fills are not used here at all — they are non-text indicator tones, and text on them is a recorded contrast gap.",
+      "summary": "The shared frame. Only the tinted subtle backgrounds carry text; the saturated role fills are not used here at all \u2014 they are non-text indicator tones, and text on them is a recorded contrast gap.",
       "tokens": {
         "padding": "space.padding.sm space.padding.md",
         "border-radius": "radius.element",
@@ -83,20 +82,20 @@
       }
     },
     "dismiss": {
-      "summary": "The close button, when `onDismiss` is passed. It takes currentColor so the glyph always matches the variant's foreground and cannot clash with the tint it sits on — which is also why it is not a Button: a tertiary Button would bring its own colour into a tinted surface.",
+      "summary": "The close button, when `onDismiss` is passed. It takes currentColor so the glyph always matches the variant's foreground and cannot clash with the tint it sits on \u2014 which is also why it is not a Button: a tertiary Button would bring its own colour into a tinted surface.",
       "tokens": {
-        "color": "currentColor — inherited from the variant's own foreground",
+        "color": "currentColor \u2014 inherited from the variant's own foreground",
         "glyph size": "size.icon.text",
         "target inline-size / block-size": "size.control.sm",
         "border-radius": "radius.inner",
         "hover / press": "compose the .rata-state-layer class",
         "focus ring": "theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible",
-        "background": "transparent — the variant's tint shows through"
+        "background": "transparent \u2014 the variant's tint shows through"
       }
     }
   },
   "behavior": {
-    "summary": "A plain div. There is no primitive: nothing here owns keyboard interaction, roving focus or an activation to guard, and the one stateful thing — whether the notice is still on screen — belongs to the caller, who is the only one who knows what replaces it.",
+    "summary": "A plain div. There is no primitive: nothing here owns keyboard interaction, roving focus or an activation to guard, and the one stateful thing \u2014 whether the notice is still on screen \u2014 belongs to the caller, who is the only one who knows what replaces it.",
     "decisions": [
       {
         "decision": "When it announces is a prop, not a consequence of the variant",
@@ -104,15 +103,15 @@
       },
       {
         "decision": "The icon is on by default",
-        "why": "Colour is the only thing separating the four variants, so the icon is the 1.4.1 redundancy rather than decoration — which is also why it is aria-hidden: it repeats the severity the text already carries, and a glyph that could disagree with its message is worse than no glyph."
+        "why": "Colour is the only thing separating the four variants, so the icon is the 1.4.1 redundancy rather than decoration \u2014 which is also why it is aria-hidden: it repeats the severity the text already carries, and a glyph that could disagree with its message is worse than no glyph."
       },
       {
         "decision": "`info` is tinted neutral, not with the brand accent",
-        "why": "There is no info role in the token set, and the obvious substitute — accent-role.subtle — moves with the brand. In rust (#C22D05) or ember an informational notice would be tinted red and read as an error, which is a worse failure than looking plain. bg.muted with fg.primary is the same pairing Badge's neutral uses and is safe in all seven brands."
+        "why": "There is no info role in the token set, and the obvious substitute \u2014 accent-role.subtle \u2014 moves with the brand. In rust (#C22D05) or ember an informational notice would be tinted red and read as an error, which is a worse failure than looking plain. bg.muted with fg.primary is the same pairing Badge's neutral uses and is safe in all seven brands."
       },
       {
         "decision": "`title` is a styled paragraph, never a heading element",
-        "why": "A notice cannot know what heading level it sits under, and a wrong level breaks the document outline for anyone navigating by headings — a quieter failure than an unstyled title, and a harder one to notice."
+        "why": "A notice cannot know what heading level it sits under, and a wrong level breaks the document outline for anyone navigating by headings \u2014 a quieter failure than an unstyled title, and a harder one to notice."
       }
     ]
   },
@@ -131,7 +130,7 @@
     "variant": {
       "summary": "Which kind of message this is.",
       "use": [
-        "`info` for context the reader did not ask for but benefits from — the default.",
+        "`info` for context the reader did not ask for but benefits from \u2014 the default.",
         "`success` to confirm something completed.",
         "`warning` for something that will go wrong if it is left alone.",
         "`danger` for something that has already gone wrong."
@@ -145,7 +144,7 @@
     "live": {
       "summary": "Whether assistive technology is told about this notice when it appears.",
       "use": [
-        "`off` for a notice that is part of the page when it loads — the default, and correct more often than it looks.",
+        "`off` for a notice that is part of the page when it loads \u2014 the default, and correct more often than it looks.",
         "`polite` for a notice that appears in response to something the user did and can wait for a pause: a save confirmation.",
         "`assertive` only when the user must stop: their work failed to save, or a deadline just passed."
       ],
@@ -154,7 +153,7 @@
         "Any live setting on a notice that is present at page load. There is no change to announce, so it is read out of context or silently dropped.",
         "More than one assertive region on a screen. They interrupt each other and the user hears fragments."
       ],
-      "a11y": "`polite` renders `role=\"status\"`, `assertive` renders `role=\"alert\"`, and `off` renders no role at all. A live region must already be in the document before its content arrives, so `{error && <Notice live=\"assertive\">…}` is unreliable — the persistent wrapper has to be yours. See the usage case below."
+      "a11y": "`polite` renders `role=\"status\"`, `assertive` renders `role=\"alert\"`, and `off` renders no role at all. A live region must already be in the document before its content arrives, so `{error && <Notice live=\"assertive\">\u2026}` is unreliable \u2014 the persistent wrapper has to be yours. See the usage case below."
     },
     "title": {
       "summary": "A short first line above the message.",
@@ -170,7 +169,7 @@
     "icon": {
       "summary": "Overrides the icon the variant chooses, or removes it.",
       "use": [
-        "A glyph more specific than the severity when the notice is about one recognisable thing — a clock for an expiry, a lock for a permission.",
+        "A glyph more specific than the severity when the notice is about one recognisable thing \u2014 a clock for an expiry, a lock for a permission.",
         "`false` only where a parent already shows the severity and a second glyph is noise."
       ],
       "dont": [
@@ -183,25 +182,25 @@
       "summary": "Buttons or links for what to do about the message.",
       "use": [
         "One action, occasionally two: \"Retry\", or \"Retry\" and \"Download the log\".",
-        "`Button` with `variant=\"secondary\"` or a plain link — a notice is not the page's primary call to action."
+        "`Button` with `variant=\"secondary\"` or a plain link \u2014 a notice is not the page's primary call to action."
       ],
       "dont": [
         "A third action. At that point the notice is a form and belongs in a dialog.",
         "The dismiss control. That is `onDismiss`, which places and names it for you."
       ],
-      "a11y": "Rendered after the message in DOM order, so it is reached after the text explaining it. Each action needs its own accessible name — \"Retry\" is fine; an icon-only button here needs `aria-label` like anywhere else."
+      "a11y": "Rendered after the message in DOM order, so it is reached after the text explaining it. Each action needs its own accessible name \u2014 \"Retry\" is fine; an icon-only button here needs `aria-label` like anywhere else."
     },
     "onDismiss": {
       "summary": "Called when the reader closes the notice. Its presence is what renders the close button.",
       "use": [
         "A notice the reader can finish with: a confirmation, or a tip.",
-        "Removing the notice from your own state in the handler — `Notice` does not hide itself, because it cannot know what should fill the space."
+        "Removing the notice from your own state in the handler \u2014 `Notice` does not hide itself, because it cannot know what should fill the space."
       ],
       "dont": [
         "A notice reporting a condition that is still true. Dismissing an unsaved-changes warning does not save the changes, and offering the button implies it might.",
         "Relying on it to unmount anything. The handler is yours; nothing happens to the notice unless you make it happen."
       ],
-      "a11y": "Dismissing destroys the element that had focus, so focus falls to `<body>` and the reader loses their place. `Notice` cannot know where focus belongs next — move it in your handler, usually to whatever the notice was about."
+      "a11y": "Dismissing destroys the element that had focus, so focus falls to `<body>` and the reader loses their place. `Notice` cannot know where focus belongs next \u2014 move it in your handler, usually to whatever the notice was about."
     },
     "dismissLabel": {
       "summary": "Accessible name for the close button.",
@@ -231,7 +230,7 @@
       "case": "A dismissible confirmation, with focus handled",
       "when": "Something succeeded and the reader can be done with the message.",
       "example": "{/* `live` stays off and the region sits on the wrapper: the notice is\n    mounted at the same moment its text appears, and a live region has\n    to pre-exist its content to be announced reliably. */}\n<div aria-live=\"polite\">\n  {sent ? (\n    <Notice\n      variant=\"success\"\n      onDismiss={() => {\n        setSent(false);\n        // Dismissing destroys the focused button, so focus has to go\n        // somewhere deliberate rather than fall to <body>.\n        tableRef.current?.focus();\n      }}\n    >\n      Invitations sent to 12 people.\n    </Notice>\n  ) : null}\n</div>",
-      "notes": "The handler does two things, neither of which happens on its own: `Notice` does not own its visibility, and it cannot guess where the reader's place was. Reach for `live` on the notice itself only when the notice stays mounted and only its children change — a status line that updates in place, not a banner that appears."
+      "notes": "The handler does two things, neither of which happens on its own: `Notice` does not own its visibility, and it cannot guess where the reader's place was. Reach for `live` on the notice itself only when the notice stays mounted and only its children change \u2014 a status line that updates in place, not a banner that appears."
     }
   ]
 }

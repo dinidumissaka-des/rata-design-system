@@ -13,7 +13,6 @@ import { Icon } from "@rata/icons";
 |---|---|
 | Registry name | `icon` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

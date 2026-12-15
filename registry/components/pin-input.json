@@ -1,7 +1,7 @@
 {
   "name": "pin-input",
   "title": "Pin Input",
-  "description": "A fixed-length code entered into one input drawn as boxes — one-time codes and PINs.",
+  "description": "A fixed-length code entered into one input drawn as boxes \u2014 one-time codes and PINs.",
   "family": "inputs",
   "alsoKnownAs": [
     "otp-input",
@@ -45,26 +45,25 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A row of boxes, each the text field's box in miniature. Field owns the label, helper text, message and disabled dimming.",
       "tokens": {
         "gap between boxes": "space.gap.sm",
-        "box inline-size": "size.control.md at md, size.control.lg at lg — a control step used as a width, the way Dialog measures itself in controls",
+        "box inline-size": "size.control.md at md, size.control.lg at lg \u2014 a control step used as a width, the way Dialog measures itself in controls",
         "box block-size": "size.control.lg at md, calc(size.control.lg plus space.2) at lg",
         "box background": "theme.bg.surface",
         "box border": "border.default solid theme.border.strong",
         "box border-radius": "radius.element",
-        "character font-family": "font.family.mono — every character the same width, so a 1 and an 8 sit centred alike",
+        "character font-family": "font.family.mono \u2014 every character the same width, so a 1 and an 8 sit centred alike",
         "character font-size": "type.control.size.lg",
         "character colour": "theme.fg.primary",
-        "masked character": "a dot of space.2 in theme.fg.primary with radius.pill — a spacing step for a mark rather than a glyph, the reasoning Switch's thumb follows",
-        "active box": "focus.ring-width solid theme.fg.primary at space.0 offset, on the box at the caret while the input is focused — the text field's focus departure, so this reads as a text box",
+        "masked character": "a dot of space.2 in theme.fg.primary with radius.pill \u2014 a spacing step for a mark rather than a glyph, the reasoning Switch's thumb follows",
+        "active box": "focus.ring-width solid theme.fg.primary at space.0 offset, on the box at the caret while the input is focused \u2014 the text field's focus departure, so this reads as a text box",
         "caret": "border.2 in theme.fg.primary, centred in the active empty box, blinking at motion.duration.slow and steady under prefers-reduced-motion",
         "validating ring": "theme.accent-role.ring on every box",
         "valid ring": "theme.success-role.ring on every box",
-        "invalid ring": "theme.danger-role.ring on every box — the code is wrong as a whole, not one digit of it"
+        "invalid ring": "theme.danger-role.ring on every box \u2014 the code is wrong as a whole, not one digit of it"
       }
     }
   },
@@ -73,12 +72,12 @@
     "summary": "A single labelled text input, capped at `length`, rendered as a row of boxes it lies over. Composed with Field for the label, helper text and validation. Autofill, paste and Backspace are the platform's, because there is only one input.",
     "decisions": [
       {
-        "decision": "One input, with the boxes drawn — never one input per box",
+        "decision": "One input, with the boxes drawn \u2014 never one input per box",
         "why": "Six inputs is how most code fields are built and it breaks four things at once: SMS and email autofill (`autocomplete=\"one-time-code\"`) fills one input, not six; paste lands in the first box only unless every box intercepts it; a screen reader announces six unlabelled edit fields; and Backspace across boxes has to be reimplemented and is usually wrong at the boundaries. One input gets all four from the platform. The boxes are an `aria-hidden` rendering of its value, with the caret position drawn as the active box."
       },
       {
         "decision": "No APG pattern applies, so it is a text input and says so",
-        "why": "There is no WAI-ARIA pattern for a segmented code, and inventing a composite role would announce something no reader has learned. It is a labelled `textbox` with `maxLength`, `inputmode` and `autocomplete` — which is what it is."
+        "why": "There is no WAI-ARIA pattern for a segmented code, and inventing a composite role would announce something no reader has learned. It is a labelled `textbox` with `maxLength`, `inputmode` and `autocomplete` \u2014 which is what it is."
       },
       {
         "decision": "`purpose` rather than a `mask` boolean",
@@ -90,7 +89,7 @@
       },
       {
         "decision": "Length is stated, not only drawn",
-        "why": "The boxes tell a sighted reader how long the code is. A screen-reader user hears none of them, so the count joins the description chain from the primitive — \"6 characters\" — ahead of any helper text."
+        "why": "The boxes tell a sighted reader how long the code is. A screen-reader user hears none of them, so the count joins the description chain from the primitive \u2014 \"6 characters\" \u2014 ahead of any helper text."
       },
       {
         "decision": "Disabled is `aria-disabled` plus `readOnly`, inherited from Field",
@@ -98,17 +97,17 @@
       },
       {
         "decision": "Proposed primitive: `getPinInputProps`",
-        "why": "No primitive exists yet. The proposal filters input to the character set, uppercases alphanumeric codes, caps at `length`, reports completion once per fill, and derives each drawn box's state — filled, active, empty — from the value and the selection, so the boxes cannot disagree with the input."
+        "why": "No primitive exists yet. The proposal filters input to the character set, uppercases alphanumeric codes, caps at `length`, reports completion once per fill, and derives each drawn box's state \u2014 filled, active, empty \u2014 from the value and the selection, so the boxes cannot disagree with the input."
       },
       {
         "decision": "Web and native",
-        "why": "Web: one `<input>` with `inputmode=\"numeric\"` (or `text` for alphanumeric), `autocomplete=\"one-time-code\"` or `off`, `type=\"password\"` for `pin`, `maxLength`, inside a Field; the boxes are `aria-hidden` and the input lies over them, transparent, so taps anywhere land in it. React Native: one `TextInput` with `keyboardType=\"number-pad\"`, `textContentType=\"oneTimeCode\"` on iOS and `autoComplete=\"sms-otp\"` on Android — the two platforms' SMS autofill hooks — and `secureTextEntry` for `pin`; the boxes are `View`s with `accessibilityElementsHidden` and `importantForAccessibility=\"no-hide-descendants\"`, so only the input is announced. `name` is web-only. Rata-drawn around the OS text input (decision N5): the single `TextInput` is the platform's, so SMS autofill, paste and deletion are too; the boxes are drawn from the recipe. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: one `<input>` with `inputmode=\"numeric\"` (or `text` for alphanumeric), `autocomplete=\"one-time-code\"` or `off`, `type=\"password\"` for `pin`, `maxLength`, inside a Field; the boxes are `aria-hidden` and the input lies over them, transparent, so taps anywhere land in it. React Native: one `TextInput` with `keyboardType=\"number-pad\"`, `textContentType=\"oneTimeCode\"` on iOS and `autoComplete=\"sms-otp\"` on Android \u2014 the two platforms' SMS autofill hooks \u2014 and `secureTextEntry` for `pin`; the boxes are `View`s with `accessibilityElementsHidden` and `importantForAccessibility=\"no-hide-descendants\"`, so only the input is announced. `name` is web-only. Rata-drawn around the OS text input (decision N5): the single `TextInput` is the platform's, so SMS autofill, paste and deletion are too; the boxes are drawn from the recipe."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "What the code is. Always required — `labelHidden` hides it, nothing removes it.",
+      "summary": "What the code is. Always required \u2014 `labelHidden` hides it, nothing removes it.",
       "use": [
         "Where the code came from, when that is the useful part: \"Code from your authenticator app\"."
       ],
@@ -120,7 +119,7 @@
     "length": {
       "summary": "How many characters the code has. Draws that many boxes and caps the input.",
       "use": [
-        "The exact length the server sends — usually 6 for a one-time code, 4 to 8 for a PIN."
+        "The exact length the server sends \u2014 usually 6 for a one-time code, 4 to 8 for a PIN."
       ],
       "dont": [
         "A variable-length code. The boxes promise a length; if it varies, use a `TextField` with `autoComplete=\"one-time-code\"`."
@@ -157,7 +156,7 @@
     "onComplete": {
       "summary": "Fires once when the code reaches `length` characters.",
       "use": [
-        "Starting verification — the commonest reason for this component's existence is to save the reader a tap."
+        "Starting verification \u2014 the commonest reason for this component's existence is to save the reader a tap."
       ],
       "dont": [
         "Navigating away inside it before the server answers. A mistyped code then becomes a page change the reader cannot undo; verify, and keep them on the field until it passes."
@@ -171,12 +170,12 @@
       "dont": [
         "Assuming lowercase. Alphanumeric codes are uppercased as typed, since case-sensitive one-time codes are a usability bug on the issuing side."
       ],
-      "a11y": "Characters outside the set are dropped rather than rejected with an error, and a paste is filtered the same way — so a pasted \"123-456\" becomes \"123456\"."
+      "a11y": "Characters outside the set are dropped rather than rejected with an error, and a paste is filtered the same way \u2014 so a pasted \"123-456\" becomes \"123456\"."
     },
     "purpose": {
       "summary": "Whether this is a code the reader was sent or a secret they know.",
       "use": [
-        "`one-time-code` for SMS and email codes — the browser and the OS offer to fill it from the message.",
+        "`one-time-code` for SMS and email codes \u2014 the browser and the OS offer to fill it from the message.",
         "`pin` for a secret the reader remembers, which masks every box and turns autofill off."
       ],
       "dont": [
@@ -212,7 +211,7 @@
         "A form library that addresses fields by id, or an error summary linking to the field it names."
       ],
       "dont": [
-        "Reusing one across two fields. Every id under it — description, message, popup — is derived from this."
+        "Reusing one across two fields. Every id under it \u2014 description, message, popup \u2014 is derived from this."
       ]
     },
     "status": {
@@ -241,7 +240,7 @@
         "What to do about an `invalid` status, in the imperative."
       ],
       "dont": [
-        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle — that is `description`."
+        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle \u2014 that is `description`."
       ],
       "a11y": "Announced politely rather than as an alert, because it is already in `aria-describedby`."
     },
@@ -261,12 +260,12 @@
         "While a verification request is in flight, alongside `status=\"validating\"`."
       ],
       "dont": [
-        "Assuming the value is withheld. `readOnly` still submits — the text field's consequence, unchanged."
+        "Assuming the value is withheld. `readOnly` still submits \u2014 the text field's consequence, unchanged."
       ],
       "a11y": "`aria-disabled` plus `readOnly` from Field."
     },
     "className": {
-      "summary": "Class for the wrapper — placement, not a restyle.",
+      "summary": "Class for the wrapper \u2014 placement, not a restyle.",
       "use": [
         "Centring the boxes in a verification screen."
       ]
@@ -277,7 +276,7 @@
       "case": "A code sent by SMS or email",
       "when": "Verifying a phone number or a sign-in.",
       "example": "<PinInput\n  label=\"Verification code\"\n  description=\"We sent it to the number ending 0142.\"\n  length={6}\n  onComplete={verify}\n/>",
-      "notes": "`purpose` defaults to `one-time-code`, which is what lets iOS, Android and the browser offer to fill it from the message — one tap instead of six."
+      "notes": "`purpose` defaults to `one-time-code`, which is what lets iOS, Android and the browser offer to fill it from the message \u2014 one tap instead of six."
     },
     {
       "case": "A wrong code",
