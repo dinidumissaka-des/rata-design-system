@@ -42,9 +42,8 @@
       "target": "lib/scroll-lock.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
-    "summary": "A trigger and a native `<dialog>` opened with `showModal()`, holding a `SideNav`. The browser supplies the focus trap, `inert` on the page behind, the backdrop, Escape, and focus returned to the trigger — the same reasoning Dialog follows, and the same reason not to hand-roll any of it.",
+    "summary": "A trigger and a native `<dialog>` opened with `showModal()`, holding a `SideNav`. The browser supplies the focus trap, `inert` on the page behind, the backdrop, Escape, and focus returned to the trigger \u2014 the same reasoning Dialog follows, and the same reason not to hand-roll any of it.",
     "decisions": [
       {
         "decision": "It is modal, and a real <dialog>",
@@ -52,15 +51,15 @@
       },
       {
         "decision": "It renders a SideNav rather than reimplementing one",
-        "why": "The drawer's content is a rail — sections, nested groups, current-page marking, the lot. Rebuilding that markup here would be a second copy to keep in step, and the two would drift on exactly the details that matter: which element carries the group name, and how the current page is announced."
+        "why": "The drawer's content is a rail \u2014 sections, nested groups, current-page marking, the lot. Rebuilding that markup here would be a second copy to keep in step, and the two would drift on exactly the details that matter: which element carries the group name, and how the current page is announced."
       },
       {
         "decision": "Picking a destination closes it",
-        "why": "A drawer that stays open over the page you just navigated to is the commonest complaint about this pattern, and under client-side routing nothing else closes it — the document never unloads. Handled here rather than left to every caller, because every caller wants it."
+        "why": "A drawer that stays open over the page you just navigated to is the commonest complaint about this pattern, and under client-side routing nothing else closes it \u2014 the document never unloads. Handled here rather than left to every caller, because every caller wants it."
       },
       {
         "decision": "It does not decide when it applies",
-        "why": "There are no breakpoint tokens in this system, deliberately: where a rail stops fitting depends on the rail's width and the page around it, which is the page's knowledge. So this hides itself at no width — the caller's own media query does that, the same way SideNav takes its width from the page."
+        "why": "There are no breakpoint tokens in this system, deliberately: where a rail stops fitting depends on the rail's width and the page around it, which is the page's knowledge. So this hides itself at no width \u2014 the caller's own media query does that, the same way SideNav takes its width from the page."
       },
       {
         "decision": "The scroll lock is shared with Dialog, not its own",
@@ -70,7 +69,7 @@
   },
   "props": {
     "sections": {
-      "summary": "The destinations, grouped — the same shape SideNav takes.",
+      "summary": "The destinations, grouped \u2014 the same shape SideNav takes.",
       "use": [
         "The same array you give the rail, so the two cannot disagree about what the product contains."
       ],
@@ -97,7 +96,7 @@
       "dont": [
         "Leaving it out. A modal with no accessible name is announced as \"dialog\" and nothing else."
       ],
-      "a11y": "Wired with `aria-labelledby` on the dialog, and rendered as a paragraph rather than a heading — the drawer sits in the page's outline and cannot know what level it is at, the same reasoning Notice's title follows."
+      "a11y": "Wired with `aria-labelledby` on the dialog, and rendered as a paragraph rather than a heading \u2014 the drawer sits in the page's outline and cannot know what level it is at, the same reasoning Notice's title follows."
     },
     "triggerLabel": {
       "summary": "Accessible name for the control that opens the drawer.",
@@ -134,7 +133,7 @@
       "summary": "Called when the drawer should open or close.",
       "use": [
         "Controlled mode, to set `open`.",
-        "Reacting — closing a search, or logging."
+        "Reacting \u2014 closing a search, or logging."
       ],
       "dont": [
         "Using it to close the drawer on navigation. It already does that."
@@ -146,11 +145,11 @@
         "Translating it."
       ],
       "dont": [
-        "An empty string — the control is icon-only."
+        "An empty string \u2014 the control is icon-only."
       ]
     },
     "footer": {
-      "summary": "Content pinned below the destinations — an account link, a sign-out.",
+      "summary": "Content pinned below the destinations \u2014 an account link, a sign-out.",
       "use": [
         "The things a top nav would put in its actions slot, which has nowhere else to go at this width."
       ],
@@ -160,7 +159,7 @@
       "a11y": "Outside the `SideNav`'s landmark, because none of it is navigation."
     },
     "className": {
-      "summary": "Extra classes on the trigger's wrapper, for placement — not for restyling it.",
+      "summary": "Extra classes on the trigger's wrapper, for placement \u2014 not for restyling it.",
       "use": [
         "The media query that decides at what width this appears at all."
       ],
@@ -173,18 +172,18 @@
     {
       "case": "A drawer beside a rail, sharing one set of destinations",
       "when": "The commonest case: the same navigation, presented two ways.",
-      "example": "const sections = [\n  {\n    items: [\n      { label: \"Invoices\", href: \"/invoices\", current: true },\n      { label: \"Clients\", href: \"/clients\" },\n    ],\n  },\n];\n\n{/* The media queries are the page's — this system has no breakpoint\n    tokens, because where a rail stops fitting depends on the rail. */}\n<MobileNav className=\"narrow-only\" title=\"Ratā\" label=\"Main\" sections={sections} />\n<SideNav className=\"wide-only\" label=\"Main\" sections={sections} />",
+      "example": "const sections = [\n  {\n    items: [\n      { label: \"Invoices\", href: \"/invoices\", current: true },\n      { label: \"Clients\", href: \"/clients\" },\n    ],\n  },\n];\n\n{/* The media queries are the page's \u2014 this system has no breakpoint\n    tokens, because where a rail stops fitting depends on the rail. */}\n<MobileNav className=\"narrow-only\" title=\"Rat\u0101\" label=\"Main\" sections={sections} />\n<SideNav className=\"wide-only\" label=\"Main\" sections={sections} />",
       "notes": "One array, two presentations. Two navigations listing different things is worse than either alone, which is why the same value goes to both rather than each being given its own."
     },
     {
       "case": "A drawer with account actions under the destinations",
       "when": "At this width there is no top bar to put them in.",
-      "example": "<MobileNav\n  title=\"Ratā\"\n  sections={sections}\n  footer={\n    <>\n      <Button variant=\"secondary\">Settings</Button>\n      <Button variant=\"tertiary\">Sign out</Button>\n    </>\n  }\n/>",
-      "notes": "`footer` sits outside the nav landmark, because none of it is navigation — the same split TopNav makes between `items` and `actions`."
+      "example": "<MobileNav\n  title=\"Rat\u0101\"\n  sections={sections}\n  footer={\n    <>\n      <Button variant=\"secondary\">Settings</Button>\n      <Button variant=\"tertiary\">Sign out</Button>\n    </>\n  }\n/>",
+      "notes": "`footer` sits outside the nav landmark, because none of it is navigation \u2014 the same split TopNav makes between `items` and `actions`."
     },
     {
       "case": "Don't: a non-modal drawer over a live page",
-      "when": "Never — this is the shape to recognise and avoid.",
+      "when": "Never \u2014 this is the shape to recognise and avoid.",
       "example": "{/* Don't: this is what NOT using MobileNav looks like. */}\n<div className={open ? \"drawer open\" : \"drawer\"}>\n  <SideNav label=\"Main\" sections={sections} />\n</div>",
       "notes": "Don't. A drawer covering the page is modal whether or not it is called one: without `showModal()` the content behind stays in the tab order, a screen reader walks straight into a page nobody can see, and the page scrolls under the drawer. Those three are what this component exists to get from the platform rather than approximate."
     }
@@ -215,7 +214,7 @@
       }
     },
     "backdrop": {
-      "summary": "The wash over the inert page behind it — the same token and the same reasoning as Dialog's.",
+      "summary": "The wash over the inert page behind it \u2014 the same token and the same reasoning as Dialog's.",
       "tokens": {
         "background": "theme.scrim",
         "fade": "motion.modal.duration with motion.easing.enter"

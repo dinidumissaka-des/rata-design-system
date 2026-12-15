@@ -13,7 +13,6 @@ import { Tabs } from "@rata/react";
 |---|---|
 | Registry name | `tabs` |
 | Family | navigation |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

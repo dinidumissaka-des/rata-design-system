@@ -13,7 +13,6 @@ import { MobileNav } from "@rata/react";
 |---|---|
 | Registry name | `mobile-nav` |
 | Family | navigation |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon`, `side-nav` |
 

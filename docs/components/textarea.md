@@ -13,7 +13,6 @@ import { Textarea } from "@rata/react";
 |---|---|
 | Registry name | `textarea` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `field` |
 

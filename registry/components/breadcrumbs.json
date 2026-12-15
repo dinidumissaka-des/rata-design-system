@@ -34,7 +34,6 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "props": {
     "items": {
       "summary": "The trail in order, root first. The last item is the current page and is not a link.",
@@ -43,7 +42,7 @@
       ],
       "dont": [
         "Omitting the current page. The trail ends at where you are; ending it at the parent leaves the reader unsure whether the last crumb is a link they are already on.",
-        "A trail that is not a hierarchy. Breadcrumbs say where this page sits, not how the user got here — history is the back button's job.",
+        "A trail that is not a hierarchy. Breadcrumbs say where this page sits, not how the user got here \u2014 history is the back button's job.",
         "Giving the last item an `href`. It is the page you are on, and this component drops it."
       ],
       "a11y": "Rendered as an ordered list inside a `<nav>`, so the count and the order are announced. The last item gets `aria-current=\"page\"` and renders as text rather than a link."
@@ -68,7 +67,7 @@
       "case": "A page three levels deep",
       "when": "The ordinary case.",
       "example": "<Breadcrumbs\n  items={[\n    { label: \"Home\", href: \"/\" },\n    { label: \"Reports\", href: \"/reports\" },\n    { label: \"Q3 revenue\" },\n  ]}\n/>",
-      "notes": "The last item has no `href` — it is the page you are on. It renders as text with `aria-current=\"page\"` rather than a link to itself."
+      "notes": "The last item has no `href` \u2014 it is the page you are on. It renders as text with `aria-current=\"page\"` rather than a link to itself."
     },
     {
       "case": "One landmark among several",
@@ -82,11 +81,11 @@
       "summary": "A trail of links ending in the current page.",
       "tokens": {
         "gap between crumbs": "space.gap.xs",
-        "font-size": "type.supporting.size — a trail is orientation, not content, so it sits below body size",
-        "link color": "theme.accent-role.fg — the token documented for an inline link",
-        "current page color": "theme.fg.primary — the end of the trail is where you are, so it reads as text rather than as another link",
+        "font-size": "type.supporting.size \u2014 a trail is orientation, not content, so it sits below body size",
+        "link color": "theme.accent-role.fg \u2014 the token documented for an inline link",
+        "current page color": "theme.fg.primary \u2014 the end of the trail is where you are, so it reads as text rather than as another link",
         "current page font-weight": "type.control.weight",
-        "separator color": "theme.fg.muted — punctuation, quieter than either crumb",
+        "separator color": "theme.fg.muted \u2014 punctuation, quieter than either crumb",
         "outline (focus-visible)": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset",
         "transition": "motion.interactive.duration with motion.interactive.easing"
       }

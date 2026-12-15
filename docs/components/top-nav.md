@@ -13,7 +13,6 @@ import { TopNav } from "@rata/react";
 |---|---|
 | Registry name | `top-nav` |
 | Family | navigation |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

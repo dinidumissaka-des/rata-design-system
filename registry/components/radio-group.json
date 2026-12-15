@@ -38,7 +38,6 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getRadioGroupProps",
     "summary": "The radiogroup pattern: one tab stop, arrow keys that move and select, and a single value owned here rather than by any item. Native inputs carry the semantics; this decides which one is checked and which one is the tab stop.",
@@ -57,7 +56,7 @@
       },
       {
         "decision": "Arrow keys select as they move, and a disabled option only takes focus",
-        "why": "Selecting on arrow is the radio pattern. This system's disabled controls stay focusable and announced, so a disabled radio must still be reachable — it just must not become the answer."
+        "why": "Selecting on arrow is the radio pattern. This system's disabled controls stay focusable and announced, so a disabled radio must still be reachable \u2014 it just must not become the answer."
       },
       {
         "decision": "No deselect",
@@ -67,7 +66,7 @@
   },
   "props": {
     "label": {
-      "summary": "Accessible name for the group — the question these radios answer.",
+      "summary": "Accessible name for the group \u2014 the question these radios answer.",
       "use": [
         "Always, unless `labelledBy` points at a visible heading that already asks it."
       ],
@@ -88,7 +87,7 @@
     "value": {
       "summary": "The chosen value, or null for nothing chosen yet.",
       "dont": [
-        "Passing it without `onValueChange` — the group would render a choice and refuse to change it."
+        "Passing it without `onValueChange` \u2014 the group would render a choice and refuse to change it."
       ],
       "conflicts": [
         "defaultValue"
@@ -148,7 +147,7 @@
       "case": "Reaching for the wrong component",
       "when": "The options are a filter that should be clearable, or a view switch.",
       "example": "<RadioGroup label=\"Status\" value={status} onValueChange={setStatus}>\n  <Radio value=\"open\" label=\"Open\" />\n</RadioGroup>",
-      "notes": "Don't. A radio group cannot go back to nothing once answered — that is the platform's behaviour and users rely on it. A clearable set of options is toggle-button-group with `deselectable`; a view switch is a tab list, which this system does not have yet."
+      "notes": "Don't. A radio group cannot go back to nothing once answered \u2014 that is the platform's behaviour and users rely on it. A clearable set of options is toggle-button-group with `deselectable`; a view switch is a tab list, which this system does not have yet."
     }
   ],
   "tokens": {
@@ -165,7 +164,7 @@
     "horizontal": {
       "summary": "A row, for two or three short options that fit on one line.",
       "tokens": {
-        "gap between options": "space.gap.lg — wider than the vertical step, so two options on one line do not read as one phrase",
+        "gap between options": "space.gap.lg \u2014 wider than the vertical step, so two options on one line do not read as one phrase",
         "gap between group label and options": "space.stack.2xs",
         "group label color": "theme.fg.primary",
         "group label font-size": "type.label.size",

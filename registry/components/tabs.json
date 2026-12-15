@@ -37,30 +37,29 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getTabsProps",
     "summary": "A `tablist` of `tab` buttons over a set of `tabpanel` regions, with roving tabindex and arrow-key movement along the declared axis. Every tab points at its panel and every panel back at its tab, which is the pairing that makes a tablist a tablist.",
     "decisions": [
       {
         "decision": "Which of three, when they all look like one bar of options",
-        "why": "Three components here can look like one enclosed bar of options, so each one's contract says which is which. SegmentedControl is a question with a short fixed set of answers: single, always filled, cannot be cleared. ToggleButtonGroup is the same ARIA pattern with a wider API — multiple selection, deselection, vertical orientation, the toggle-button variants — so reach for it when you need any of those. Tabs is a different pattern entirely: tabs reveal a region, each naming a panel and each panel naming its tab, and if what is being chosen is which content is shown rather than what gets submitted, it is Tabs — which can be drawn to look exactly like the other two and is still announced as a tablist."
+        "why": "Three components here can look like one enclosed bar of options, so each one's contract says which is which. SegmentedControl is a question with a short fixed set of answers: single, always filled, cannot be cleared. ToggleButtonGroup is the same ARIA pattern with a wider API \u2014 multiple selection, deselection, vertical orientation, the toggle-button variants \u2014 so reach for it when you need any of those. Tabs is a different pattern entirely: tabs reveal a region, each naming a panel and each panel naming its tab, and if what is being chosen is which content is shown rather than what gets submitted, it is Tabs \u2014 which can be drawn to look exactly like the other two and is still announced as a tablist."
       },
       {
         "decision": "It is not a segmented control, and no longer looks like one either",
-        "why": "`SegmentedControl` is the component for that, and the two are not the same control however they are painted. A segmented control picks a VALUE: it is a radiogroup, every option is announced as a choice, and the answer is submitted with the rest of the form. Tabs reveal a REGION: moving between them changes what is on screen rather than what will be sent. Using one for the other is not a style error — a radiogroup standing in for tabs tells a screen reader a form is being filled in, and tabs standing in for a form control hide the answer inside a region nobody submits.\n\nTabs carried a segmented appearance for a while, added when that look had nothing of its own. Once it did, two components able to draw the same bar made the pair harder to tell apart in precisely the place the difference matters — so the appearance went with it. Tabs look like tabs."
+        "why": "`SegmentedControl` is the component for that, and the two are not the same control however they are painted. A segmented control picks a VALUE: it is a radiogroup, every option is announced as a choice, and the answer is submitted with the rest of the form. Tabs reveal a REGION: moving between them changes what is on screen rather than what will be sent. Using one for the other is not a style error \u2014 a radiogroup standing in for tabs tells a screen reader a form is being filled in, and tabs standing in for a form control hide the answer inside a region nobody submits.\n\nTabs carried a segmented appearance for a while, added when that look had nothing of its own. Once it did, two components able to draw the same bar made the pair harder to tell apart in precisely the place the difference matters \u2014 so the appearance went with it. Tabs look like tabs."
       },
       {
         "decision": "Activation is the caller's choice, because it has a cost",
-        "why": "Automatic — the arrow keys select as they move — is what APG recommends and what a reader expects, but arrowing past four tabs then renders four panels. Manual moves focus and waits for Enter or Space, which is right when a panel fetches something. The wrong one is not cosmetic: automatic over an expensive panel fires requests nobody asked for."
+        "why": "Automatic \u2014 the arrow keys select as they move \u2014 is what APG recommends and what a reader expects, but arrowing past four tabs then renders four panels. Manual moves focus and waits for Enter or Space, which is right when a panel fetches something. The wrong one is not cosmetic: automatic over an expensive panel fires requests nobody asked for."
       },
       {
         "decision": "An items array rather than children",
-        "why": "The component owns the id wiring that makes a tablist a tablist — every tab pointing at its panel, every panel back at its tab — and that is the error-prone part. Handing it out to be assembled would mean cloning elements to inject ids, and a mis-wired pair looks perfectly fine on screen. The trade is that a tab is a label and some content rather than arbitrary structure; if that stops being enough the API should change rather than the caller working around it."
+        "why": "The component owns the id wiring that makes a tablist a tablist \u2014 every tab pointing at its panel, every panel back at its tab \u2014 and that is the error-prone part. Handing it out to be assembled would mean cloning elements to inject ids, and a mis-wired pair looks perfectly fine on screen. The trade is that a tab is a label and some content rather than arbitrary structure; if that stops being enough the API should change rather than the caller working around it."
       },
       {
         "decision": "Every panel stays mounted, all but one hidden",
-        "why": "Unmounting would throw away whatever state each panel held — a half-filled form, a scroll position, an expanded row — every time the reader glanced at another tab. `hidden` keeps them out of the accessibility tree and out of the tab order without destroying them."
+        "why": "Unmounting would throw away whatever state each panel held \u2014 a half-filled form, a scroll position, an expanded row \u2014 every time the reader glanced at another tab. `hidden` keeps them out of the accessibility tree and out of the tab order without destroying them."
       },
       {
         "decision": "A panel is in the tab order even with nothing focusable inside it",
@@ -68,7 +67,7 @@
       },
       {
         "decision": "A horizontal strip scrolls; it never wraps",
-        "why": "A tab keeps its label on one line, so a strip with more tabs than its column is wide has to give somewhere. It scrolls sideways, the same bargain TopNav's list makes and for the same reason: a strip that grows to a second row moves everything below it, and a wrapped row of tabs reads as a mistake rather than as a choice. Before this it did neither and simply overflowed, which on a narrow viewport took the whole page into horizontal scroll — one strip of six families dragging every column of prose beside it.\n\nTwo details are load-bearing. The rule the markers sit on is drawn on the scrolling element itself, so it stays put while the tabs move under it. And the list carries bottom padding of exactly the rule's width, because the selected tab's marker hangs below its tab to cover that rule and a scroll container clips whatever hangs outside it — without the padding the marker loses its bottom half the moment a strip becomes scrollable. The cost is that the marker now sits flush on the rule rather than over it, which is one device pixel.\n\nThe scrollbar is hidden. This is a row of controls rather than a region to explore, every tab is reachable with the arrow keys regardless of what is on screen, and the marker under the selected tab already says there is more than one."
+        "why": "A tab keeps its label on one line, so a strip with more tabs than its column is wide has to give somewhere. It scrolls sideways, the same bargain TopNav's list makes and for the same reason: a strip that grows to a second row moves everything below it, and a wrapped row of tabs reads as a mistake rather than as a choice. Before this it did neither and simply overflowed, which on a narrow viewport took the whole page into horizontal scroll \u2014 one strip of six families dragging every column of prose beside it.\n\nTwo details are load-bearing. The rule the markers sit on is drawn on the scrolling element itself, so it stays put while the tabs move under it. And the list carries bottom padding of exactly the rule's width, because the selected tab's marker hangs below its tab to cover that rule and a scroll container clips whatever hangs outside it \u2014 without the padding the marker loses its bottom half the moment a strip becomes scrollable. The cost is that the marker now sits flush on the rule rather than over it, which is one device pixel.\n\nThe scrollbar is hidden. This is a row of controls rather than a region to explore, every tab is reachable with the arrow keys regardless of what is on screen, and the marker under the selected tab already says there is more than one."
       }
     ]
   },
@@ -81,7 +80,7 @@
       "dont": [
         "Steps in a sequence. Tabs are peers a reader moves between freely; a process with an order and a completion state is not this.",
         "One tab. A tablist of one is a heading with extra keyboard behaviour.",
-        "Navigation between pages. These are regions of one page — a destination belongs in a nav, where it has an address."
+        "Navigation between pages. These are regions of one page \u2014 a destination belongs in a nav, where it has an address."
       ],
       "a11y": "Each entry becomes a `tab` pointing at its `tabpanel` with `aria-controls`, and the panel points back with `aria-labelledby`. The selected tab carries `aria-selected`; the rest are `hidden`, which keeps them out of both the accessibility tree and the tab order."
     },
@@ -113,7 +112,7 @@
         "Loading a panel's data the first time it is opened."
       ],
       "dont": [
-        "Assuming it fires once per tab. Under automatic activation it fires for every tab the arrow keys pass through — which is the reason `activation` exists."
+        "Assuming it fires once per tab. Under automatic activation it fires for every tab the arrow keys pass through \u2014 which is the reason `activation` exists."
       ]
     },
     "label": {
@@ -124,7 +123,7 @@
       "dont": [
         "The word \"tabs\", which the role already says."
       ],
-      "a11y": "Becomes the tablist's `aria-label`. Required unless `labelledBy` names an element — a tablist with no name is announced as a bare tablist."
+      "a11y": "Becomes the tablist's `aria-label`. Required unless `labelledBy` names an element \u2014 a tablist with no name is announced as a bare tablist."
     },
     "labelledBy": {
       "summary": "Names the tablist from an element the reader can see.",
@@ -149,21 +148,21 @@
     "activation": {
       "summary": "Whether the arrow keys select as they move.",
       "use": [
-        "`automatic` — the default, and what a reader expects — when the panels are already on the client.",
+        "`automatic` \u2014 the default, and what a reader expects \u2014 when the panels are already on the client.",
         "`manual` when opening a panel costs something: a request, a render nobody asked for."
       ],
       "dont": [
         "`automatic` over panels that fetch. Arrowing across four tabs fires four requests, and the reader wanted the fifth."
       ],
-      "a11y": "Both are conforming. `manual` moves focus and waits for Enter or Space; `automatic` selects as focus moves. A disabled tab is reachable either way — this system's disabled controls stay focusable — and selection does not follow focus onto it."
+      "a11y": "Both are conforming. `manual` moves focus and waits for Enter or Space; `automatic` selects as focus moves. A disabled tab is reachable either way \u2014 this system's disabled controls stay focusable \u2014 and selection does not follow focus onto it."
     },
     "className": {
-      "summary": "Extra classes on the wrapper, for placement — not for restyling it.",
+      "summary": "Extra classes on the wrapper, for placement \u2014 not for restyling it.",
       "use": [
         "Constraining the width, or spacing the set from what surrounds it."
       ],
       "dont": [
-        "Making it look like a segmented control. They are different patterns, and the appearance is the only cue a sighted reader gets — which is why this component stopped offering that appearance itself."
+        "Making it look like a segmented control. They are different patterns, and the appearance is the only cue a sighted reader gets \u2014 which is why this component stopped offering that appearance itself."
       ]
     }
   },
@@ -182,14 +181,14 @@
     },
     {
       "case": "Don't: tabs standing in for a segmented control",
-      "when": "Never — this is the shape to recognise and avoid.",
+      "when": "Never \u2014 this is the shape to recognise and avoid.",
       "example": "{/* Don't: this is a choice being made, not a region being revealed. */}\n<Tabs\n  label=\"Billing period\"\n  items={[\n    { value: \"monthly\", label: \"Monthly\", content: null },\n    { value: \"annual\", label: \"Annual\", content: null },\n  ]}\n/>",
-      "notes": "Don't. Empty panels are the tell: nothing is being revealed, so this is a question being answered — `SegmentedControl`, which is what that component is for. Tabs tell a screen reader that regions are being shown and hidden, and the answer here would sit inside a region nobody submits."
+      "notes": "Don't. Empty panels are the tell: nothing is being revealed, so this is a question being answered \u2014 `SegmentedControl`, which is what that component is for. Tabs tell a screen reader that regions are being shown and hidden, and the answer here would sit inside a region nobody submits."
     }
   ],
   "tokens": {
     "base": {
-      "summary": "The set. Tabs read as an edge with a marker on it, and only that — there was a segmented appearance for a while, added when that look had no component of its own. SegmentedControl is that component now, and two things able to draw the same bar made the pair hard to tell apart in exactly the place the difference matters.",
+      "summary": "The set. Tabs read as an edge with a marker on it, and only that \u2014 there was a segmented appearance for a while, added when that look had no component of its own. SegmentedControl is that component now, and two things able to draw the same bar made the pair hard to tell apart in exactly the place the difference matters.",
       "tokens": {
         "rule under the tabs": "border.default solid theme.border.default",
         "gap between tabs": "space.gap.xs",

@@ -9,7 +9,7 @@ A token-first, multi-layer design system for web apps and websites. Benchmark: [
 | Layer | Package | What it is | Distribution |
 |---|---|---|---|
 | Tokens | `@rata/tokens` | Seed-driven token engine → CSS variables, TypeScript, Tailwind preset, [usage docs](packages/tokens/TOKENS.md) | npm |
-| Themes | `@rata/theme-*` | Brand themes: a few seeds + `extends`, built to scoped override CSS | npm (pro tier) |
+| Themes | `@rata/theme-*` | Brand themes: a few seeds + `extends`, built to scoped override CSS | npm |
 | CSS components | `@rata/css` | Framework-free, per-component versioned CSS (works with plain HTML) | npm |
 | Primitives | `@rata/primitives` | Headless, accessible behavior (pure functions — portable beyond React) | npm |
 | React components | `@rata/react` | Styled components: primitives behavior + CSS appearance | npm **and** CLI copy-paste |
@@ -23,7 +23,7 @@ Key decisions:
 - **aria-disabled over disabled**: disabled controls stay focusable and screen-reader discoverable; activation is blocked in the behavior layer.
 - **State layer as its own primitive**: uniform hover/press feedback across all interactive components.
 - **Status matrix from registry metadata**: honest per-artifact lifecycle (latest / in-progress / future / deprecated / na), published on the docs site.
-- **Open core**: tokens + primitives + base components free (MIT); composed blocks/templates and multi-brand theming are the paid tier (`tier: "pro"` in registry manifests).
+- **Open in full**: every layer — tokens, primitives, CSS, React components, themes and blocks — is MIT, with no tiers and nothing held back. A design system proposed as a public standard cannot have parts an adopter must pay to reach.
 - **Documented tokens are enforced tokens**: every token carries a contract in `packages/tokens/src/contracts/` — one file per token family, plus each component's recipe in its own registry manifest — and the build fails if a token is undocumented, documented twice, named but nonexistent, if a documented scale step no longer exists, or if a documented contrast pairing stops holding.
 - **Generated, not enumerated**: colour, typography, radius and motion come from four seeds per theme, expanded by a generator ported from [Astryx](https://github.com/facebook/astryx). Because HCT tone fixes relative luminance independently of hue, the WCAG guarantees hold *for any brand colour a theme seeds* — and every brand re-measures them at build time. See [THEME-ENGINE.md](packages/tokens/THEME-ENGINE.md).
 
@@ -95,7 +95,6 @@ at `packages/cli/bin/`). See Open items below.
 - Docs site with eBay-Playbook-grade guidance pages (Types / Anatomy / Placement / Behavior / A11y / Tokens / API)
 - Figma variables export + component library
 - Visual regression (Playwright) and axe a11y gates in CI
-- Hosted registry + license auth for the pro tier
 - Brand palette — the accent seed (`#2563EB`) is still a placeholder; changing
   it is a one-line edit in `packages/tokens/src/themes/base.mjs` now, and the
   build re-verifies contrast for whatever replaces it

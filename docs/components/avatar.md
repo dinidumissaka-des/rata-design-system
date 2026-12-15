@@ -13,7 +13,6 @@ import { Avatar } from "@rata/react";
 |---|---|
 | Registry name | `avatar` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

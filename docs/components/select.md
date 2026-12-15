@@ -13,7 +13,6 @@ import { Select } from "@rata/react";
 |---|---|
 | Registry name | `select` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `field`, `icon` |
 

@@ -16,66 +16,66 @@ this path is the honest answer to when it last actually moved.
 
 ## Components
 
-| Name | Import | Family | Status (css / react / figma) | Tier |
-|---|---|---|---|---|
-| [avatar](../docs/components/avatar.md) | `@rata/react` | content | latest / latest / future | free |
-| [badge](../docs/components/badge.md) | `@rata/react` | content | latest / latest / future | free |
-| [bottom-nav](../docs/components/bottom-nav.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [breadcrumbs](../docs/components/breadcrumbs.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [button](../docs/components/button.md) | `@rata/react` | buttons | latest / latest / future | free |
-| [button-group](../docs/components/button-group.md) | `@rata/react` | buttons | latest / latest / future | free |
-| [card](../docs/components/card.md) | `@rata/react` | content | latest / latest / future | free |
-| [checkbox](../docs/components/checkbox.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [chip](../docs/components/chip.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [combobox](../docs/components/combobox.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [date-picker](../docs/components/date-picker.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [date-range-picker](../docs/components/date-range-picker.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [dialog](../docs/components/dialog.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [disclosure](../docs/components/disclosure.md) | `@rata/react` | content | latest / latest / future | free |
-| [divider](../docs/components/divider.md) | `@rata/react` | content | latest / latest / future | free |
-| [empty-state](../docs/components/empty-state.md) | `@rata/react` | feedback | latest / latest / future | free |
-| [fab](../docs/components/fab.md) | `@rata/react` | buttons | latest / latest / future | free |
-| [field](../docs/components/field.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [file-upload](../docs/components/file-upload.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [heading](../docs/components/heading.md) | `@rata/react` | content | latest / latest / future | free |
-| [icon](../docs/components/icon.md) | `@rata/react` | content | latest / latest / future | free |
-| [link](../docs/components/link.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [list](../docs/components/list.md) | `@rata/react` | content | latest / latest / future | free |
-| [list-item](../docs/components/list-item.md) | `@rata/react` | content | latest / latest / future | free |
-| [menu](../docs/components/menu.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [menu-item](../docs/components/menu-item.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [mobile-nav](../docs/components/mobile-nav.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [notice](../docs/components/notice.md) | `@rata/react` | feedback | latest / latest / future | free |
-| [number-field](../docs/components/number-field.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [pagination](../docs/components/pagination.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [panel](../docs/components/panel.md) | `@rata/react` | content | latest / latest / future | free |
-| [pin-input](../docs/components/pin-input.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [popover](../docs/components/popover.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [progress](../docs/components/progress.md) | `@rata/react` | loading | latest / latest / future | free |
-| [radio](../docs/components/radio.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [radio-group](../docs/components/radio-group.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [search](../docs/components/search.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [segmented-control](../docs/components/segmented-control.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [select](../docs/components/select.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [sheet](../docs/components/sheet.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [side-nav](../docs/components/side-nav.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [skeleton](../docs/components/skeleton.md) | `@rata/react` | loading | latest / latest / future | free |
-| [slider](../docs/components/slider.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [spinner](../docs/components/spinner.md) | `@rata/react` | loading | latest / latest / future | free |
-| [state-layer](../docs/components/state-layer.md) | `@rata/react` | foundations | latest / na / future | free |
-| [steps](../docs/components/steps.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [switch](../docs/components/switch.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [table](../docs/components/table.md) | `@rata/react` | content | latest / latest / future | free |
-| [tabs](../docs/components/tabs.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [text](../docs/components/text.md) | `@rata/react` | content | latest / latest / future | free |
-| [text-field](../docs/components/text-field.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [textarea](../docs/components/textarea.md) | `@rata/react` | inputs | latest / latest / future | free |
-| [toast](../docs/components/toast.md) | `@rata/react` | feedback | latest / latest / future | free |
-| [toggle-button](../docs/components/toggle-button.md) | `@rata/react` | buttons | latest / latest / future | free |
-| [toggle-button-group](../docs/components/toggle-button-group.md) | `@rata/react` | buttons | latest / latest / future | free |
-| [tooltip](../docs/components/tooltip.md) | `@rata/react` | overlays | latest / latest / future | free |
-| [top-nav](../docs/components/top-nav.md) | `@rata/react` | navigation | latest / latest / future | free |
-| [visually-hidden](../docs/components/visually-hidden.md) | `@rata/react` | foundations | latest / na / na | free |
+| Name | Import | Family | Status (css / react / figma) |
+|---|---|---|---|
+| [avatar](../docs/components/avatar.md) | `@rata/react` | content | latest / latest / future |
+| [badge](../docs/components/badge.md) | `@rata/react` | content | latest / latest / future |
+| [bottom-nav](../docs/components/bottom-nav.md) | `@rata/react` | navigation | latest / latest / future |
+| [breadcrumbs](../docs/components/breadcrumbs.md) | `@rata/react` | navigation | latest / latest / future |
+| [button](../docs/components/button.md) | `@rata/react` | buttons | latest / latest / future |
+| [button-group](../docs/components/button-group.md) | `@rata/react` | buttons | latest / latest / future |
+| [card](../docs/components/card.md) | `@rata/react` | content | latest / latest / future |
+| [checkbox](../docs/components/checkbox.md) | `@rata/react` | inputs | latest / latest / future |
+| [chip](../docs/components/chip.md) | `@rata/react` | inputs | latest / latest / future |
+| [combobox](../docs/components/combobox.md) | `@rata/react` | inputs | latest / latest / future |
+| [date-picker](../docs/components/date-picker.md) | `@rata/react` | inputs | latest / latest / future |
+| [date-range-picker](../docs/components/date-range-picker.md) | `@rata/react` | inputs | latest / latest / future |
+| [dialog](../docs/components/dialog.md) | `@rata/react` | overlays | latest / latest / future |
+| [disclosure](../docs/components/disclosure.md) | `@rata/react` | content | latest / latest / future |
+| [divider](../docs/components/divider.md) | `@rata/react` | content | latest / latest / future |
+| [empty-state](../docs/components/empty-state.md) | `@rata/react` | feedback | latest / latest / future |
+| [fab](../docs/components/fab.md) | `@rata/react` | buttons | latest / latest / future |
+| [field](../docs/components/field.md) | `@rata/react` | inputs | latest / latest / future |
+| [file-upload](../docs/components/file-upload.md) | `@rata/react` | inputs | latest / latest / future |
+| [heading](../docs/components/heading.md) | `@rata/react` | content | latest / latest / future |
+| [icon](../docs/components/icon.md) | `@rata/react` | content | latest / latest / future |
+| [link](../docs/components/link.md) | `@rata/react` | navigation | latest / latest / future |
+| [list](../docs/components/list.md) | `@rata/react` | content | latest / latest / future |
+| [list-item](../docs/components/list-item.md) | `@rata/react` | content | latest / latest / future |
+| [menu](../docs/components/menu.md) | `@rata/react` | overlays | latest / latest / future |
+| [menu-item](../docs/components/menu-item.md) | `@rata/react` | overlays | latest / latest / future |
+| [mobile-nav](../docs/components/mobile-nav.md) | `@rata/react` | navigation | latest / latest / future |
+| [notice](../docs/components/notice.md) | `@rata/react` | feedback | latest / latest / future |
+| [number-field](../docs/components/number-field.md) | `@rata/react` | inputs | latest / latest / future |
+| [pagination](../docs/components/pagination.md) | `@rata/react` | navigation | latest / latest / future |
+| [panel](../docs/components/panel.md) | `@rata/react` | content | latest / latest / future |
+| [pin-input](../docs/components/pin-input.md) | `@rata/react` | inputs | latest / latest / future |
+| [popover](../docs/components/popover.md) | `@rata/react` | overlays | latest / latest / future |
+| [progress](../docs/components/progress.md) | `@rata/react` | loading | latest / latest / future |
+| [radio](../docs/components/radio.md) | `@rata/react` | inputs | latest / latest / future |
+| [radio-group](../docs/components/radio-group.md) | `@rata/react` | inputs | latest / latest / future |
+| [search](../docs/components/search.md) | `@rata/react` | inputs | latest / latest / future |
+| [segmented-control](../docs/components/segmented-control.md) | `@rata/react` | inputs | latest / latest / future |
+| [select](../docs/components/select.md) | `@rata/react` | inputs | latest / latest / future |
+| [sheet](../docs/components/sheet.md) | `@rata/react` | overlays | latest / latest / future |
+| [side-nav](../docs/components/side-nav.md) | `@rata/react` | navigation | latest / latest / future |
+| [skeleton](../docs/components/skeleton.md) | `@rata/react` | loading | latest / latest / future |
+| [slider](../docs/components/slider.md) | `@rata/react` | inputs | latest / latest / future |
+| [spinner](../docs/components/spinner.md) | `@rata/react` | loading | latest / latest / future |
+| [state-layer](../docs/components/state-layer.md) | `@rata/react` | foundations | latest / na / future |
+| [steps](../docs/components/steps.md) | `@rata/react` | navigation | latest / latest / future |
+| [switch](../docs/components/switch.md) | `@rata/react` | inputs | latest / latest / future |
+| [table](../docs/components/table.md) | `@rata/react` | content | latest / latest / future |
+| [tabs](../docs/components/tabs.md) | `@rata/react` | navigation | latest / latest / future |
+| [text](../docs/components/text.md) | `@rata/react` | content | latest / latest / future |
+| [text-field](../docs/components/text-field.md) | `@rata/react` | inputs | latest / latest / future |
+| [textarea](../docs/components/textarea.md) | `@rata/react` | inputs | latest / latest / future |
+| [toast](../docs/components/toast.md) | `@rata/react` | feedback | latest / latest / future |
+| [toggle-button](../docs/components/toggle-button.md) | `@rata/react` | buttons | latest / latest / future |
+| [toggle-button-group](../docs/components/toggle-button-group.md) | `@rata/react` | buttons | latest / latest / future |
+| [tooltip](../docs/components/tooltip.md) | `@rata/react` | overlays | latest / latest / future |
+| [top-nav](../docs/components/top-nav.md) | `@rata/react` | navigation | latest / latest / future |
+| [visually-hidden](../docs/components/visually-hidden.md) | `@rata/react` | foundations | latest / na / na |
 
 ## Props
 

@@ -31,7 +31,6 @@
       "target": "components/spinner.tsx"
     }
   ],
-  "tier": "free",
   "props": {
     "label": {
       "summary": "Accessible name for the loading state.",
@@ -39,7 +38,7 @@
         "A standalone spinner, where nothing else announces that something is loading."
       ],
       "dont": [
-        "A spinner inside a Button — the button already carries `aria-busy` and its own label, so a second announcement is noise."
+        "A spinner inside a Button \u2014 the button already carries `aria-busy` and its own label, so a second announcement is noise."
       ],
       "a11y": "Omitting this is correct only when a parent already conveys the loading state."
     }
@@ -52,7 +51,7 @@
     },
     {
       "case": "Inside a button",
-      "when": "Composed automatically by Button's `loading` prop — you rarely write this yourself.",
+      "when": "Composed automatically by Button's `loading` prop \u2014 you rarely write this yourself.",
       "example": "<Spinner />",
       "notes": "No label: Button's `aria-busy` already reports the state."
     }

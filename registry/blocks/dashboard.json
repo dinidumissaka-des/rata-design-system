@@ -300,7 +300,7 @@
   },
   "native": {
     "applies": true,
-    "reason": "App template: gets a native version by decision B3. Native is pro tier (decision N6) while the web version stays free; the registry field for that is proposed in docs/platforms.md §3.",
+    "reason": "App template: gets a native version by decision B3. Native and web ship under the same MIT licence (decision N6: no tiers).",
     "mapping": "Phone: bottom-nav tab bar replaces the rail; each tab is a navigation stack; the dashboard is the first tab's root screen with stats as a 2-column grid. Tablet: sidebar split view.",
     "ios": "TabView on phone; NavigationSplitView sidebar on iPad.",
     "android": "NavigationBar on compact, NavigationRail on medium, permanent drawer on expanded window classes."

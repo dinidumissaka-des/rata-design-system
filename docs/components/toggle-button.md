@@ -13,7 +13,6 @@ import { ToggleButton } from "@rata/react";
 |---|---|
 | Registry name | `toggle-button` |
 | Family | buttons |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `button`, `state-layer`, `spinner` |
 

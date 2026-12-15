@@ -13,7 +13,6 @@ import { RadioGroup } from "@rata/react";
 |---|---|
 | Registry name | `radio-group` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `radio`, `state-layer` |
 

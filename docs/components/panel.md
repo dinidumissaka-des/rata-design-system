@@ -13,7 +13,6 @@ import { Panel } from "@rata/react";
 |---|---|
 | Registry name | `panel` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

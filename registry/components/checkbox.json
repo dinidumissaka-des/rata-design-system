@@ -38,7 +38,6 @@
       "target": "lib/keep-checkedness.ts"
     }
   ],
-  "tier": "free",
   "behavior": {
     "primitive": "getCheckboxProps",
     "summary": "Checked state, the indeterminate third appearance, and the activation guard. Built on a native input[type=checkbox] so keyboard, form participation and the checked semantics come from the platform rather than being re-implemented.",
@@ -53,11 +52,11 @@
       },
       {
         "decision": "Indeterminate is set as a DOM property, never an attribute",
-        "why": "There is no `indeterminate` content attribute in HTML — only an IDL property — so it cannot be expressed in JSX and has to be assigned to the element. The wrapper owns that, which is the whole reason this component cannot be a bare styled input."
+        "why": "There is no `indeterminate` content attribute in HTML \u2014 only an IDL property \u2014 so it cannot be expressed in JSX and has to be assigned to the element. The wrapper owns that, which is the whole reason this component cannot be a bare styled input."
       },
       {
         "decision": "Activation is guarded, not disabled",
-        "why": "This system's disabled controls stay focusable and announced. `readOnly` is the input analogue used by text-field, but it has no effect on a checkbox, so the guard here is a refused activation plus aria-disabled — the same shape as the button primitive."
+        "why": "This system's disabled controls stay focusable and announced. `readOnly` is the input analogue used by text-field, but it has no effect on a checkbox, so the guard here is a refused activation plus aria-disabled \u2014 the same shape as the button primitive."
       },
       {
         "decision": "The label is required and is a real `<label for>`",
@@ -67,15 +66,15 @@
   },
   "props": {
     "label": {
-      "summary": "The checkbox's label. Always required — `labelHidden` can take it off screen, but nothing removes it.",
+      "summary": "The checkbox's label. Always required \u2014 `labelHidden` can take it off screen, but nothing removes it.",
       "use": [
         "Always. A checkbox with no label is a control nobody can describe."
       ],
       "dont": [
-        "Using the surrounding sentence as the label and leaving this empty — the binding is what makes the text a hit target and an accessible name.",
+        "Using the surrounding sentence as the label and leaving this empty \u2014 the binding is what makes the text a hit target and an accessible name.",
         "Passing an empty string. An empty label is an unnamed control; hide it with `labelHidden` instead."
       ],
-      "a11y": "Rendered as a real `<label for>` bound to the input, so clicking the text toggles the box. Still a real label when hidden — only its pixels go away."
+      "a11y": "Rendered as a real `<label for>` bound to the input, so clicking the text toggles the box. Still a real label when hidden \u2014 only its pixels go away."
     },
     "labelHidden": {
       "summary": "Takes the label off screen while leaving it in the accessibility tree.",
@@ -86,9 +85,9 @@
       "dont": [
         "Hiding it to save space in a form. In a form the label is the last thing to cut; if space is short the layout budget is wrong.",
         "Hiding it on a standalone checkbox. With no adjacent text naming it, the label is the only thing saying what agreeing to this means.",
-        "Hiding it and then relying on a neighbouring cell's position to explain the box — position is not a name, and it is the first thing lost when a layout reflows."
+        "Hiding it and then relying on a neighbouring cell's position to explain the box \u2014 position is not a name, and it is the first thing lost when a layout reflows."
       ],
-      "a11y": "The label element is still rendered and still bound by `for`, so the accessible name is unchanged — it is clipped, not removed. Not `display: none`, which would take the name with it. The required marker goes off screen with it; `aria-required` still carries that."
+      "a11y": "The label element is still rendered and still bound by `for`, so the accessible name is unchanged \u2014 it is clipped, not removed. Not `display: none`, which would take the name with it. The required marker goes off screen with it; `aria-required` still carries that."
     },
     "id": {
       "summary": "Stable id for the input. Defaults to a generated one.",
@@ -96,7 +95,7 @@
         "Linking an external label, or a scroll-to-error that needs the id to survive a re-render."
       ],
       "dont": [
-        "Reusing one id across two checkboxes — the derived description id would collide too."
+        "Reusing one id across two checkboxes \u2014 the derived description id would collide too."
       ]
     },
     "checked": {
@@ -124,7 +123,7 @@
     "onCheckedChange": {
       "summary": "Called with the state the box should move to, not the one it is leaving.",
       "dont": [
-        "Reading `event.target.checked` instead of the argument — they agree, but the argument is the one this component promises."
+        "Reading `event.target.checked` instead of the argument \u2014 they agree, but the argument is the one this component promises."
       ]
     },
     "indeterminate": {
@@ -134,7 +133,7 @@
       ],
       "dont": [
         "Expressing 'unknown' or 'not yet answered'. It means partially checked, and a screen reader announces it as `mixed`.",
-        "Combining it with a `checked` that is also true and expecting both to show — indeterminate wins visually and in what is announced, which is why they are not one prop."
+        "Combining it with a `checked` that is also true and expecting both to show \u2014 indeterminate wins visually and in what is announced, which is why they are not one prop."
       ],
       "a11y": "Announced as `aria-checked=\"mixed\"`. Set as a DOM property by this component, because HTML has no such attribute."
     },
@@ -155,7 +154,7 @@
     "className": {
       "summary": "Class for the checkbox's wrapper.",
       "use": [
-        "Placing the component in its surrounding layout — a span, a width, a margin the parent cannot express."
+        "Placing the component in its surrounding layout \u2014 a span, a width, a margin the parent cannot express."
       ],
       "dont": [
         "Restyling the box. Its size, border and fill are the approved mapping.",
@@ -179,36 +178,36 @@
       "case": "Unavailable but still readable",
       "when": "A choice that cannot be made yet, whose current state still matters.",
       "example": "<Checkbox label=\"Ship to billing address\" checked disabled />",
-      "notes": "aria-disabled and a refused activation, never the native `disabled` attribute — the box stays focusable so a keyboard user can find it and read its state."
+      "notes": "aria-disabled and a refused activation, never the native `disabled` attribute \u2014 the box stays focusable so a keyboard user can find it and read its state."
     },
     {
       "case": "A column of boxes under a heading that names them",
       "when": "A table or a settings grid where the column header already says what is being toggled.",
-      "example": "<Checkbox label=\"Notify by email\" labelHidden checked={row.email} onCheckedChange={…} />",
-      "notes": "`labelHidden` hides the pixels, not the name: the `<label for>` is still rendered and still bound, so each box is announced as \"Notify by email\" exactly as it would be with the label visible. The hit target shrinks to the box itself, which is the cost of this choice — it is why the visible label is the default."
+      "example": "<Checkbox label=\"Notify by email\" labelHidden checked={row.email} onCheckedChange={\u2026} />",
+      "notes": "`labelHidden` hides the pixels, not the name: the `<label for>` is still rendered and still bound, so each box is announced as \"Notify by email\" exactly as it would be with the label visible. The hit target shrinks to the box itself, which is the cost of this choice \u2014 it is why the visible label is the default."
     }
   ],
   "tokens": {
     "base": {
       "summary": "A single on/off choice, with a third appearance for a parent summarising its children.",
       "tokens": {
-        "box size": "size.icon.md — the box is sized to the glyph it holds, so it takes the icon scale rather than the control one; the control heights are row heights and would dwarf the box itself",
+        "box size": "size.icon.md \u2014 the box is sized to the glyph it holds, so it takes the icon scale rather than the control one; the control heights are row heights and would dwarf the box itself",
         "row height": "no reserved row height. An earlier version set it to size.control.md for a bigger hit target, but with the box aligned to the first line that reserved 12px of dead space under every row and inflated the list's pitch to 40px. At the resulting 28px pitch the target conforms through WCAG 2.5.8's spacing exception: 24px circles centred on adjacent targets do not intersect. The label is bound, so the target is the full width of the text as well",
-        "control height": "one line tall, from calc(type.control.size.md x type.control.line-height.md) = 20px. The line-height token is a unitless ratio, so it is not a length on its own — used alone the browser drops the declaration",
-        "border": "border.default solid theme.border.strong — the same boundary tone text-field uses, tone-walked to the 3:1 WCAG 1.4.11 asks of a control's edge",
-        "gap between box and label": "space.gap.sm — the inline role, because this pairing is horizontal",
-        "gap between label and description": "none — the label and the description each carry line-height leading, which already reads as 7px of separation. A gap on top of that made 11px and read as two unrelated lines",
+        "control height": "one line tall, from calc(type.control.size.md x type.control.line-height.md) = 20px. The line-height token is a unitless ratio, so it is not a length on its own \u2014 used alone the browser drops the declaration",
+        "border": "border.default solid theme.border.strong \u2014 the same boundary tone text-field uses, tone-walked to the 3:1 WCAG 1.4.11 asks of a control's edge",
+        "gap between box and label": "space.gap.sm \u2014 the inline role, because this pairing is horizontal",
+        "gap between label and description": "none \u2014 the label and the description each carry line-height leading, which already reads as 7px of separation. A gap on top of that made 11px and read as two unrelated lines",
         "label color": "theme.fg.primary",
         "label font-size": "type.control.size.md",
         "description color": "theme.fg.secondary",
         "description font-size": "type.supporting.size",
         "checked background": "theme.accent-role.bg",
-        "hover/press": "compose the .rata-state-layer class — never a hand-written hover rule",
-        "outline (focus-visible)": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset — the offset is kept here, unlike text-field: a 20px box has no room for a flush ring to read as separate from its own border",
+        "hover/press": "compose the .rata-state-layer class \u2014 never a hand-written hover rule",
+        "outline (focus-visible)": "focus.ring-width solid theme.focus-ring, offset focus.ring-offset \u2014 the offset is kept here, unlike text-field: a 20px box has no room for a flush ring to read as separate from its own border",
         "opacity (aria-disabled)": "state.disabled-opacity",
         "transition": "motion.interactive.duration with motion.interactive.easing",
-        "border-radius": "radius.inner — a nested square, which is what radius.inner names",
-        "checked mark": "theme.fg.on-accent — the only foreground permitted on that fill, and it inverts with the accent in the dark scheme",
+        "border-radius": "radius.inner \u2014 a nested square, which is what radius.inner names",
+        "checked mark": "theme.fg.on-accent \u2014 the only foreground permitted on that fill, and it inverts with the accent in the dark scheme",
         "indeterminate mark": "theme.fg.on-accent on theme.accent-role.bg, drawn as a bar rather than a tick. The fill matches checked because the state is 'partly checked', not a third colour"
       }
     }

@@ -13,7 +13,6 @@ import { Progress } from "@rata/react";
 |---|---|
 | Registry name | `progress` |
 | Family | loading |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 
@@ -29,7 +28,7 @@ A `role="progressbar"` element with `aria-valuenow`, `aria-valuemin`, `aria-valu
 - **The track is `theme.bg.muted`, not Slider's `theme.border.strong`** — Approved at gate 1 (decision C8, docs/decisions/2026-11-gate-1-review.md). Slider and Progress look alike and are split by role. A slider's empty track is part of a control — it shows how far the value can still go — so it takes the boundary tone tuned to the 3:1 WCAG 1.4.11 asks of a control. A progress bar takes no input, and its empty track carries no information on its own: what the reader needs is the fill against it, which the pairing decision below covers. So the track is the recessed well `theme.bg.muted` is documented for, and a progress bar beside a slider does not read as something to drag.
 - **Track thickness: size.track** — The bar is size.track, 4px, the same token Slider's track uses — one thickness for every linear value bar, so a progress bar and a slider side by side read as the same family. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
 - **The fill on its track is a verified pairing** — theme.accent-role.bg on theme.bg.muted is now a documented AA-nontext pairing in system.json, measured at 4.89:1 (light) and 7.75:1 (dark) against the 3:1 WCAG 1.4.11 asks of a graphical object, and re-verified against every brand theme by themes:check. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
-- **Web and native** — Web: a `div` with `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole="progressbar"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar. The native implementation ships in the pro tier (decision N6).
+- **Web and native** — Web: a `div` with `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, `aria-valuemax`, `aria-valuetext` when `valueText` is passed, and `aria-labelledby` pointing at the visible label. In forced-colors mode the fill takes the system `Highlight` colour so it stays visible. React Native: a `View` with `accessibilityRole="progressbar"` and `accessibilityValue={{ min: 0, max, now: value, text: valueText }}`, labelled by `accessibilityLabel`. All props work on both; the fill transition is skipped on native when the OS reduce-motion setting is on. Rata-drawn, not the OS progress control (decision N5): React Native core no longer ships one on either platform, and a drawn `View` takes the same tokens as the web bar.
 
 ## Props
 

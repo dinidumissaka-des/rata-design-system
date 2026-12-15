@@ -13,7 +13,6 @@ import { Field } from "@rata/react";
 |---|---|
 | Registry name | `field` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `visually-hidden` |
 

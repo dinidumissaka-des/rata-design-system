@@ -58,7 +58,6 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "The input's box, matching the text field step for step, with a well at the end for the calendar button. Field owns the label, helper text, message and disabled dimming.",
@@ -71,11 +70,11 @@
         "placeholder colour": "theme.fg.muted",
         "border": "border.default solid theme.border.strong",
         "border-radius": "radius.element",
-        "block-size": "size.control.md — and size.control.sm / size.control.lg at the other sizes",
-        "padding-inline-start": "space.control.padding-inline.md — and the sm / lg steps",
+        "block-size": "size.control.md \u2014 and size.control.sm / size.control.lg at the other sizes",
+        "padding-inline-start": "space.control.padding-inline.md \u2014 and the sm / lg steps",
         "padding-inline-end": "space.control.padding-inline.md plus size.control.sm, for the calendar button",
         "focus border-color": "theme.fg.primary",
-        "focus outline": "focus.ring-width solid theme.fg.primary at space.0 offset — the text field's departure",
+        "focus outline": "focus.ring-width solid theme.fg.primary at space.0 offset \u2014 the text field's departure",
         "hover inner band": "theme.bg.muted at border.2 as an inset shadow, idle only",
         "validating ring": "theme.accent-role.ring",
         "valid ring": "theme.success-role.ring",
@@ -83,7 +82,7 @@
       }
     },
     "trigger": {
-      "summary": "The calendar button inside the field's end. Unlike the combobox toggle it IS a tab stop — it opens a dialog, which the keyboard has no other way to reach — so it carries the system ring.",
+      "summary": "The calendar button inside the field's end. Unlike the combobox toggle it IS a tab stop \u2014 it opens a dialog, which the keyboard has no other way to reach \u2014 so it carries the system ring.",
       "tokens": {
         "inline-size / block-size": "size.control.sm, inset space.0-5 from the end edge",
         "glyph size": "size.icon.text",
@@ -94,7 +93,7 @@
       }
     },
     "calendar": {
-      "summary": "The dialog surface on wide screens. Overlay elevation rather than modal, because it is anchored to a field and reads as part of the form — the scrim still applies, since it is modal in behaviour.",
+      "summary": "The dialog surface on wide screens. Overlay elevation rather than modal, because it is anchored to a field and reads as part of the form \u2014 the scrim still applies, since it is modal in behaviour.",
       "tokens": {
         "background": "theme.bg.surface",
         "border": "border.default solid theme.border.default",
@@ -130,27 +129,27 @@
         "font-size": "type.control.size.sm",
         "font-variant": "tabular-nums",
         "colour": "theme.fg.primary",
-        "outside the month": "theme.fg.muted — shown so the rows are whole weeks, and still choosable",
-        "today": "theme.accent-role.fg at type.control.weight — marked by tone and weight rather than a ring, since a ring is the selection and validation stroke",
+        "outside the month": "theme.fg.muted \u2014 shown so the rows are whole weeks, and still choosable",
+        "today": "theme.accent-role.fg at type.control.weight \u2014 marked by tone and weight rather than a ring, since a ring is the selection and validation stroke",
         "selected background": "theme.accent-role.bg",
-        "selected colour": "theme.fg.on-accent — the only foreground permitted on that fill",
+        "selected colour": "theme.fg.on-accent \u2014 the only foreground permitted on that fill",
         "hover / press": "compose the .rata-state-layer class",
-        "focus ring": "theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible — kept even on the selected day, where offset 0 on a filled accent would vanish",
+        "focus ring": "theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible \u2014 kept even on the selected day, where offset 0 on a filled accent would vanish",
         "unavailable": "state.disabled-opacity and a line-through, so the state is not carried by dimming alone"
       }
     }
   },
   "behavior": {
     "primitive": "getDatePickerProps",
-    "summary": "A text input that parses a locale-formatted date, beside a button opening the APG Date Picker Dialog — a modal with a keyboard-navigable grid of days. Composed with Field. The value is an ISO calendar date, which is the only representation of a date with no time zone in it.",
+    "summary": "A text input that parses a locale-formatted date, beside a button opening the APG Date Picker Dialog \u2014 a modal with a keyboard-navigable grid of days. Composed with Field. The value is an ISO calendar date, which is the only representation of a date with no time zone in it.",
     "decisions": [
       {
         "decision": "The value is an ISO calendar date string, never a `Date`",
-        "why": "A `Date` is an instant: midnight on 1 November in Colombo is still 31 October in New York, so a birthday stored as a `Date` moves by a day when a server, a browser and a time zone disagree — the commonest date-picker bug there is. \"2026-11-01\" has no time and no zone, sorts as text, round-trips through JSON and forms unchanged, and is what `<input type=\"date\">` itself uses as its value."
+        "why": "A `Date` is an instant: midnight on 1 November in Colombo is still 31 October in New York, so a birthday stored as a `Date` moves by a day when a server, a browser and a time zone disagree \u2014 the commonest date-picker bug there is. \"2026-11-01\" has no time and no zone, sorts as text, round-trips through JSON and forms unchanged, and is what `<input type=\"date\">` itself uses as its value."
       },
       {
         "decision": "Typing is the primary path; the calendar is help",
-        "why": "Someone entering a date of birth, or a date they are reading off a document, types it faster than they can page back forty years. So the field is a text input that parses the page locale's numeric format — the same format the placeholder shows — and the calendar button sits beside it. Parsing happens on blur and Enter, not per keystroke, for the reason Number Field gives."
+        "why": "Someone entering a date of birth, or a date they are reading off a document, types it faster than they can page back forty years. So the field is a text input that parses the page locale's numeric format \u2014 the same format the placeholder shows \u2014 and the calendar button sits beside it. Parsing happens on blur and Enter, not per keystroke, for the reason Number Field gives."
       },
       {
         "decision": "Not `<input type=\"date\">` on the web",
@@ -158,7 +157,7 @@
       },
       {
         "decision": "The calendar is the APG Date Picker Dialog with a grid",
-        "why": "The button opens a modal dialog (the native `<dialog>` with `showModal()`, as Dialog does) containing month navigation and a `role=\"grid\"` of days. One day is the tab stop — roving tabindex, starting on the chosen date or today — and arrows move a day, Up and Down a week, Home and End to the row's ends, PageUp and PageDown a month, Shift with them a year. Enter or Space chooses and closes; Escape closes without changing anything. Focus returns to the calendar button either way, because that is where the reader was."
+        "why": "The button opens a modal dialog (the native `<dialog>` with `showModal()`, as Dialog does) containing month navigation and a `role=\"grid\"` of days. One day is the tab stop \u2014 roving tabindex, starting on the chosen date or today \u2014 and arrows move a day, Up and Down a week, Home and End to the row's ends, PageUp and PageDown a month, Shift with them a year. Enter or Space chooses and closes; Escape closes without changing anything. Focus returns to the calendar button either way, because that is where the reader was."
       },
       {
         "decision": "Anchored on wide screens, a bottom sheet on narrow ones",
@@ -166,11 +165,11 @@
       },
       {
         "decision": "Unavailable days are focusable and announced",
-        "why": "The system's `aria-disabled` rule applied to a day: arrow keys land on it, it is read as unavailable, and choosing it is refused. Skipping unavailable days would make the grid's geometry lie — Down would no longer mean \"same weekday, next week\"."
+        "why": "The system's `aria-disabled` rule applied to a day: arrow keys land on it, it is read as unavailable, and choosing it is refused. Skipping unavailable days would make the grid's geometry lie \u2014 Down would no longer mean \"same weekday, next week\"."
       },
       {
         "decision": "No ranges and no times in this component",
-        "why": "A range needs two values, a preview between them, and an announcement for each end — that is DateRangePicker, which has its own contract (decision C10, docs/decisions/2026-11-gate-1-review.md). A time is a different value type (`\"14:30\"`) with its own input. Both are built on the same calendar-grid primitive, which is why that is proposed separately below."
+        "why": "A range needs two values, a preview between them, and an announcement for each end \u2014 that is DateRangePicker, which has its own contract (decision C10, docs/decisions/2026-11-gate-1-review.md). A time is a different value type (`\"14:30\"`) with its own input. Both are built on the same calendar-grid primitive, which is why that is proposed separately below."
       },
       {
         "decision": "Disabled is `aria-disabled` plus `readOnly`, inherited from Field",
@@ -182,13 +181,13 @@
       },
       {
         "decision": "Web and native",
-        "why": "Web: a text input inside a Field, a calendar `<button>` with a click guard, a hidden input carrying `name`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are buttons with `aria-selected`, `aria-current=\"date\"` on today, and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: no typed entry and no drawn calendar — the field is a `Pressable` with `accessibilityRole=\"button\"`, the label as its name and the formatted date as `accessibilityValue={{ text }}`, opening the OS picker (UIDatePicker on iOS, the Material date dialog on Android). That is the right picker on a phone and it is accessible by construction, but it costs three things: it is not in core, so it is a community-package dependency; it cannot be styled; and Android's picker supports `min` and `max` but not individual unavailable days, so on native `isDateUnavailable` is enforced after the choice, as an `invalid` status with a message, rather than in the picker. `firstDayOfWeek` is honoured on Android only. `isDateUnavailable` as an in-grid affordance, `placeholder`, `name` and `size` are web-only. The OS control on native, not a Rata-drawn calendar (decision N5): the system picker is the one a phone's readers already know, and it is accessible by construction; the web keeps the Rata-drawn calendar for the reasons above. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a text input inside a Field, a calendar `<button>` with a click guard, a hidden input carrying `name`, and a modal `<dialog>` holding a `<table role=\"grid\">` whose day cells are buttons with `aria-selected`, `aria-current=\"date\"` on today, and `aria-disabled` on unavailable days. Touch, pointer and keyboard share it; only placement changes with width. React Native: no typed entry and no drawn calendar \u2014 the field is a `Pressable` with `accessibilityRole=\"button\"`, the label as its name and the formatted date as `accessibilityValue={{ text }}`, opening the OS picker (UIDatePicker on iOS, the Material date dialog on Android). That is the right picker on a phone and it is accessible by construction, but it costs three things: it is not in core, so it is a community-package dependency; it cannot be styled; and Android's picker supports `min` and `max` but not individual unavailable days, so on native `isDateUnavailable` is enforced after the choice, as an `invalid` status with a message, rather than in the picker. `firstDayOfWeek` is honoured on Android only. `isDateUnavailable` as an in-grid affordance, `placeholder`, `name` and `size` are web-only. The OS control on native, not a Rata-drawn calendar (decision N5): the system picker is the one a phone's readers already know, and it is accessible by construction; the web keeps the Rata-drawn calendar for the reasons above."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "What the date is. Always required — `labelHidden` hides it, nothing removes it.",
+      "summary": "What the date is. Always required \u2014 `labelHidden` hides it, nothing removes it.",
       "use": [
         "The event the date belongs to: \"Departure\", \"Date of birth\"."
       ],
@@ -203,7 +202,7 @@
         "A form library, or a return date bound to a departure date."
       ],
       "dont": [
-        "Passing a `Date` or a timestamp. A calendar date is not an instant — see the decisions.",
+        "Passing a `Date` or a timestamp. A calendar date is not an instant \u2014 see the decisions.",
         "Passing it alongside `defaultValue`. One of them owns the state."
       ],
       "conflicts": [
@@ -233,7 +232,7 @@
       "use": [
         "A booking that cannot start in the past: today's date."
       ],
-      "a11y": "Days before it stay in the grid, focusable, `aria-disabled` and announced as unavailable — the system's disabled rule, applied to a day."
+      "a11y": "Days before it stay in the grid, focusable, `aria-disabled` and announced as unavailable \u2014 the system's disabled rule, applied to a day."
     },
     "max": {
       "summary": "The latest choosable date, as ISO.",
@@ -242,7 +241,7 @@
       ]
     },
     "isDateUnavailable": {
-      "summary": "Marks individual dates unchoosable — weekends, holidays, fully booked days.",
+      "summary": "Marks individual dates unchoosable \u2014 weekends, holidays, fully booked days.",
       "use": [
         "Availability that `min` and `max` cannot express."
       ],
@@ -269,7 +268,7 @@
       "dont": [
         "An empty string. The button is icon-only."
       ],
-      "a11y": "Once a date is chosen, the primitive appends it: \"Choose date, 1 November 2026\" — the APG Date Picker Dialog's convention, so the button says what it will change."
+      "a11y": "Once a date is chosen, the primitive appends it: \"Choose date, 1 November 2026\" \u2014 the APG Date Picker Dialog's convention, so the button says what it will change."
     },
     "placeholder": {
       "summary": "Shown while empty. Defaults to the expected format for the page locale.",
@@ -309,7 +308,7 @@
         "A form library that addresses fields by id, or an error summary linking to the field it names."
       ],
       "dont": [
-        "Reusing one across two fields. Every id under it — description, message, popup — is derived from this."
+        "Reusing one across two fields. Every id under it \u2014 description, message, popup \u2014 is derived from this."
       ]
     },
     "status": {
@@ -338,7 +337,7 @@
         "What to do about an `invalid` status, in the imperative."
       ],
       "dont": [
-        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle — that is `description`."
+        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle \u2014 that is `description`."
       ],
       "a11y": "Announced politely rather than as an alert, because it is already in `aria-describedby`."
     },
@@ -358,12 +357,12 @@
         "A date fixed by an earlier choice that should still be readable."
       ],
       "dont": [
-        "Assuming the value is withheld. `readOnly` still submits, and so does the hidden ISO input — the text field's consequence, unchanged."
+        "Assuming the value is withheld. `readOnly` still submits, and so does the hidden ISO input \u2014 the text field's consequence, unchanged."
       ],
       "a11y": "`aria-disabled` plus `readOnly` on the input from Field, and `aria-disabled` on the calendar button, whose click guard refuses to open."
     },
     "className": {
-      "summary": "Class for the wrapper — the width the form wants, not a restyle.",
+      "summary": "Class for the wrapper \u2014 the width the form wants, not a restyle.",
       "use": [
         "A measure that fits the formatted date. A full-width date field looks like it wants a sentence."
       ]
@@ -372,7 +371,7 @@
   "usage": [
     {
       "case": "A date in the near future",
-      "when": "Booking, scheduling — the calendar is the likely path.",
+      "when": "Booking, scheduling \u2014 the calendar is the likely path.",
       "example": "<DatePicker\n  label=\"Check-in\"\n  min={today}\n  isDateUnavailable={(d) => booked.has(d)}\n  name=\"checkin\"\n  required\n/>",
       "notes": "`today` and every entry in `booked` are ISO strings, like the value. Unavailable days stay focusable in the grid and are announced as such."
     },
@@ -386,13 +385,13 @@
       "case": "A typed date that is not allowed",
       "when": "Typed entry reached a day the calendar would have refused.",
       "example": "<DatePicker\n  label=\"Delivery\"\n  value={date}\n  onValueChange={setDate}\n  status=\"invalid\"\n  message=\"We do not deliver on Sundays. Choose another day.\"\n/>",
-      "notes": "Typing can always reach any date, so availability has to be reported in the message as well as enforced in the grid — and on native it is reported only here."
+      "notes": "Typing can always reach any date, so availability has to be reported in the message as well as enforced in the grid \u2014 and on native it is reported only here."
     },
     {
       "case": "Reaching for the wrong component",
       "when": "A stay with a check-in and a check-out.",
       "example": "<DatePicker label=\"Check-in\" />\n<DatePicker label=\"Check-out\" />",
-      "notes": "Workable, but it is not a range: the second calendar cannot show the stay, and each end validates alone. A range is DateRangePicker, which is a spec with no code behind it yet (decision C10) — say so rather than wiring two of these together and calling it one."
+      "notes": "Workable, but it is not a range: the second calendar cannot show the stay, and each end validates alone. A range is DateRangePicker, which is a spec with no code behind it yet (decision C10) \u2014 say so rather than wiring two of these together and calling it one."
     }
   ]
 }

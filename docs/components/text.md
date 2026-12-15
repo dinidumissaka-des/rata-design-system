@@ -13,7 +13,6 @@ import { Text } from "@rata/react";
 |---|---|
 | Registry name | `text` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

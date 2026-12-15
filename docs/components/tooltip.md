@@ -13,7 +13,6 @@ import { Tooltip } from "@rata/react";
 |---|---|
 | Registry name | `tooltip` |
 | Family | overlays |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 
@@ -33,7 +32,7 @@ Headless contract: `getTooltipProps` in `packages/primitives/src/tooltip.ts` —
 - **Surface: theme.bg.inverse with theme.fg.on-inverse** — The tooltip inverts the scheme (decision C3): a small dark chip on a light page, a light one on a dark page, which reads as transient and needs no border. The pair is generated in the expander, documented as tooltip-only, and verified at 12.88:1 (light) and 13.3:1 (dark). Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
 - **Open delay: motion.delay.hint** — A pointer resting on the trigger opens the tooltip after motion.delay.hint, which points at motion.duration.medium-max (280ms today) so it follows the motion seed. The user chose the shorter step over slow-min. Keyboard focus opens it immediately — focus is never a passing pointer. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
 - **Line length: size.measure.tight** — A tooltip's text is bounded at size.measure.tight, 32ch. It is in ch, so it scales with the text rather than with a control size; a hint that needs more than that is a Popover. Settled by the token interview (docs/decisions/2026-11-gate-1-review.md).
-- **Web and native** — Web: the trigger is the caller's element, cloned to receive `aria-labelledby` or `aria-describedby`; the tooltip is a `role="tooltip"` element carrying the `popover` attribute (`hint` where supported, `manual` otherwise) so it renders in the top layer without a portal. React Native has no hover and no tooltip core component, so nothing is drawn: with `relationship="label"` the text becomes the trigger's `accessibilityLabel`, and with `relationship="description"` it becomes its `accessibilityHint` — which is what both platform screen readers read after the name. `placement` is web-only. The native behaviour is the touch behaviour above, followed through: the information still reaches assistive tech, and nothing is drawn that a finger cannot dismiss. Neither OS control nor Rata-drawn (decision N5): nothing is drawn on native, and the platform screen reader is what delivers the text. The native implementation ships in the pro tier (decision N6).
+- **Web and native** — Web: the trigger is the caller's element, cloned to receive `aria-labelledby` or `aria-describedby`; the tooltip is a `role="tooltip"` element carrying the `popover` attribute (`hint` where supported, `manual` otherwise) so it renders in the top layer without a portal. React Native has no hover and no tooltip core component, so nothing is drawn: with `relationship="label"` the text becomes the trigger's `accessibilityLabel`, and with `relationship="description"` it becomes its `accessibilityHint` — which is what both platform screen readers read after the name. `placement` is web-only. The native behaviour is the touch behaviour above, followed through: the information still reaches assistive tech, and nothing is drawn that a finger cannot dismiss. Neither OS control nor Rata-drawn (decision N5): nothing is drawn on native, and the platform screen reader is what delivers the text.
 
 ## Props
 

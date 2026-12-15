@@ -48,12 +48,11 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "dropzone": {
       "summary": "The target around the button. A dashed edge says \"put something here\" without looking like a field that needs typing into.",
       "tokens": {
-        "border": "border.2 dashed theme.border.strong — strong, so the edge meets the 3:1 WCAG 1.4.11 asks of a control boundary",
+        "border": "border.2 dashed theme.border.strong \u2014 strong, so the edge meets the 3:1 WCAG 1.4.11 asks of a control boundary",
         "border-radius": "radius.container",
         "background": "theme.bg.subtle",
         "padding": "space.padding.lg",
@@ -62,7 +61,7 @@
         "hint font-size": "type.supporting.size",
         "drag-over background": "theme.accent-role.subtle",
         "drag-over border-color": "theme.accent-role.bg",
-        "invalid border-color": "theme.danger-role.fg — the text field's error edge, so a field that refused a file looks like any other invalid field"
+        "invalid border-color": "theme.danger-role.fg \u2014 the text field's error edge, so a field that refused a file looks like any other invalid field"
       }
     },
     "list": {
@@ -81,13 +80,13 @@
         "file size font-size": "type.supporting.size",
         "file icon size": "size.icon.text",
         "file icon colour": "theme.fg.secondary",
-        "row progress track background": "theme.bg.muted — Progress's status track (decision C8), because this bar reports and cannot be adjusted",
-        "row progress fill background": "theme.accent-role.bg — Progress's fill, with its pairing gap",
-        "row progress block-size": "space.1 — Progress's placeholder, until the shared track-thickness token (decision C8)",
+        "row progress track background": "theme.bg.muted \u2014 Progress's status track (decision C8), because this bar reports and cannot be adjusted",
+        "row progress fill background": "theme.accent-role.bg \u2014 Progress's fill, with its pairing gap",
+        "row progress block-size": "space.1 \u2014 Progress's placeholder, until the shared track-thickness token (decision C8)",
         "row progress border-radius": "radius.pill",
-        "row error colour": "theme.danger-role.fg — the role's text colour on the row's theme.bg.surface, never its saturated bg",
+        "row error colour": "theme.danger-role.fg \u2014 the role's text colour on the row's theme.bg.surface, never its saturated bg",
         "row error font-size": "type.supporting.size",
-        "row error border-color": "theme.danger-role.fg — the field's error edge, on the failed row only"
+        "row error border-color": "theme.danger-role.fg \u2014 the field's error edge, on the failed row only"
       }
     },
     "remove": {
@@ -105,7 +104,7 @@
   },
   "behavior": {
     "primitive": "getFileUploadProps",
-    "summary": "A visually hidden native file input opened by a Button, an optional drop zone around it, and a list of the chosen files with a remove control each — composed with Field. It validates and holds a selection; it does not upload.",
+    "summary": "A visually hidden native file input opened by a Button, an optional drop zone around it, and a list of the chosen files with a remove control each \u2014 composed with Field. It validates and holds a selection; it does not upload.",
     "decisions": [
       {
         "decision": "A native `<input type=\"file\">` is the control; a Button opens it",
@@ -113,7 +112,7 @@
       },
       {
         "decision": "The drop zone is an enhancement, never the way in",
-        "why": "Drag and drop is a pointer-only gesture, and phones have no files to drag. So the zone has no role and no tab stop, its \"or drag files here\" text is shown only under `(pointer: fine)`, and the button inside it is always present — the alternative to dragging that WCAG 2.5.7 asks for."
+        "why": "Drag and drop is a pointer-only gesture, and phones have no files to drag. So the zone has no role and no tab stop, its \"or drag files here\" text is shown only under `(pointer: fine)`, and the button inside it is always present \u2014 the alternative to dragging that WCAG 2.5.7 asks for."
       },
       {
         "decision": "The component re-validates everything it is given",
@@ -121,19 +120,19 @@
       },
       {
         "decision": "The list and the submission cannot disagree",
-        "why": "A file input's selection replaces itself on every pick, and it cannot be edited — removing one file from it is not possible through its API. So the component keeps the list, and writes it back into the input through a `DataTransfer` after every change. A native form post therefore submits exactly the files the reader can see, including after a removal."
+        "why": "A file input's selection replaces itself on every pick, and it cannot be edited \u2014 removing one file from it is not possible through its API. So the component keeps the list, and writes it back into the input through a `DataTransfer` after every change. A native form post therefore submits exactly the files the reader can see, including after a removal."
       },
       {
         "decision": "Removing a file moves focus somewhere that exists",
-        "why": "The remove button the reader pressed is gone, and focus on a removed node falls to the body — back to the top of the page for a keyboard user. Focus moves to the next file's remove button, or the previous one at the end, or the choose button when the list empties. A polite status region says \"report.pdf removed\" and \"2 files added\"."
+        "why": "The remove button the reader pressed is gone, and focus on a removed node falls to the body \u2014 back to the top of the page for a keyboard user. Focus moves to the next file's remove button, or the previous one at the end, or the choose button when the list empties. A polite status region says \"report.pdf removed\" and \"2 files added\"."
       },
       {
         "decision": "It chooses files; it does not upload them",
-        "why": "Uploading is a network policy — chunking, retries, auth, progress, cancellation — that belongs to the caller, and baking one in would make this component wrong for every backend but one. The app does the uploading; this component chooses, validates and lists. What the list does take from the caller is each file's state: see the next decision (decision C11, docs/decisions/2026-11-gate-1-review.md)."
+        "why": "Uploading is a network policy \u2014 chunking, retries, auth, progress, cancellation \u2014 that belongs to the caller, and baking one in would make this component wrong for every backend but one. The app does the uploading; this component chooses, validates and lists. What the list does take from the caller is each file's state: see the next decision (decision C11, docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "Rows show per-file `progress` and `error` that the caller supplies on the file items",
-        "why": "A `PickedFile` may carry `progress` (0–100) and `error` (a string), and a row renders what it is given: a bar while `progress` is set, the error line under the name when `error` is. The caller's uploader writes them back into `value`, so showing progress means using the component controlled. The component never sets either itself and never infers success from 100 — completion is whatever the caller says it is. The bar in a row is a `role=\"progressbar\"` named by the file name, and it is not announced on every change; the component's polite region announces when a file's `error` appears, and the error text joins the remove button's `aria-describedby` so it is heard with the file it belongs to. This keeps the network out of the component while the rows can still say what happened to each file (decision C11, docs/decisions/2026-11-gate-1-review.md)."
+        "why": "A `PickedFile` may carry `progress` (0\u2013100) and `error` (a string), and a row renders what it is given: a bar while `progress` is set, the error line under the name when `error` is. The caller's uploader writes them back into `value`, so showing progress means using the component controlled. The component never sets either itself and never infers success from 100 \u2014 completion is whatever the caller says it is. The bar in a row is a `role=\"progressbar\"` named by the file name, and it is not announced on every change; the component's polite region announces when a file's `error` appears, and the error text joins the remove button's `aria-describedby` so it is heard with the file it belongs to. This keeps the network out of the component while the rows can still say what happened to each file (decision C11, docs/decisions/2026-11-gate-1-review.md)."
       },
       {
         "decision": "No image previews in this version",
@@ -145,17 +144,17 @@
       },
       {
         "decision": "Proposed primitive: `getFileUploadProps`",
-        "why": "No primitive exists yet. The proposal validates candidate files against the constraints, returns the accepted list and the rejections, computes where focus goes after a removal, and produces the announcement strings — all pure. The `DataTransfer` write-back and the drag events are the React wrapper's, since both are DOM acts."
+        "why": "No primitive exists yet. The proposal validates candidate files against the constraints, returns the accepted list and the rejections, computes where focus goes after a removal, and produces the announcement strings \u2014 all pure. The `DataTransfer` write-back and the drag events are the React wrapper's, since both are DOM acts."
       },
       {
         "decision": "Web and native",
-        "why": "Web: a visually hidden `<input type=\"file\">` carrying `name`, `accept` and `multiple`; the system Button; a drop zone `<div>` with no role; and the file list as a `<ul>` with one remove button per row, all inside a `role=\"group\"` labelled by `label`. React Native has no file input. The native component is a `Pressable` with `accessibilityRole=\"button\"` opening the OS document picker — which is not in core, so it is a community-package dependency every native consumer installs, and photos from the library are a second picker with its own permission prompt. That costs three things: `dropzone` is web-only; `accept` extensions such as `.pdf` are web-only, because native pickers filter by type (MIME on Android, translated to UTIs on iOS), which is why `accept` should lead with MIME types; and `name` is web-only, since there is no form post. `PickedFile` is the same shape on both — `{ name, size, type }` — with `file: File` on web and `uri` on native, so validation code is shared. The OS control, not a Rata-drawn one (decision N5): choosing goes through the OS document picker on native and the OS file dialog on web, because no drawn control can reach the file system; the button and the file list around it are Rata-drawn from the same recipe. On native a row's bar is a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max: 100, now: progress }}`. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a visually hidden `<input type=\"file\">` carrying `name`, `accept` and `multiple`; the system Button; a drop zone `<div>` with no role; and the file list as a `<ul>` with one remove button per row, all inside a `role=\"group\"` labelled by `label`. React Native has no file input. The native component is a `Pressable` with `accessibilityRole=\"button\"` opening the OS document picker \u2014 which is not in core, so it is a community-package dependency every native consumer installs, and photos from the library are a second picker with its own permission prompt. That costs three things: `dropzone` is web-only; `accept` extensions such as `.pdf` are web-only, because native pickers filter by type (MIME on Android, translated to UTIs on iOS), which is why `accept` should lead with MIME types; and `name` is web-only, since there is no form post. `PickedFile` is the same shape on both \u2014 `{ name, size, type }` \u2014 with `file: File` on web and `uri` on native, so validation code is shared. The OS control, not a Rata-drawn one (decision N5): choosing goes through the OS document picker on native and the OS file dialog on web, because no drawn control can reach the file system; the button and the file list around it are Rata-drawn from the same recipe. On native a row's bar is a `View` with `accessibilityRole=\"progressbar\"` and `accessibilityValue={{ min: 0, max: 100, now: progress }}`."
       }
     ]
   },
   "props": {
     "label": {
-      "summary": "What the files are for. Always required — `labelHidden` hides it, nothing removes it.",
+      "summary": "What the files are for. Always required \u2014 `labelHidden` hides it, nothing removes it.",
       "use": [
         "The document being asked for: \"Proof of address\", \"Attachments\"."
       ],
@@ -167,12 +166,12 @@
     "accept": {
       "summary": "Which files are allowed, as MIME types and extensions: \"image/*,.pdf\".",
       "use": [
-        "MIME types first — they are the part that works on every platform, including native."
+        "MIME types first \u2014 they are the part that works on every platform, including native."
       ],
       "dont": [
         "Treating it as enforcement. The OS dialog's filter is a hint the reader can override, and drag and drop ignores it entirely; the component re-checks every file and reports the misses through `onReject`."
       ],
-      "a11y": "Restated in the description chain in words — \"PDF or image\" — because a reader who cannot see a file dialog's filter never learns it."
+      "a11y": "Restated in the description chain in words \u2014 \"PDF or image\" \u2014 because a reader who cannot see a file dialog's filter never learns it."
     },
     "multiple": {
       "summary": "Accepts more than one file.",
@@ -198,14 +197,14 @@
         "The server's real limit, so a reader learns it before a long upload fails."
       ],
       "dont": [
-        "Stating it only here. Put it in `description` in human units — \"Up to 10 MB\"."
+        "Stating it only here. Put it in `description` in human units \u2014 \"Up to 10 MB\"."
       ]
     },
     "value": {
-      "summary": "Controls the chosen files from outside. Each is `{ name, size, type }` plus the platform's handle — `file` on web, `uri` on native — and, optionally, `progress` (0–100) and `error`, which the caller's uploader sets and the row displays.",
+      "summary": "Controls the chosen files from outside. Each is `{ name, size, type }` plus the platform's handle \u2014 `file` on web, `uri` on native \u2014 and, optionally, `progress` (0\u2013100) and `error`, which the caller's uploader sets and the row displays.",
       "use": [
         "A form library, or restoring a selection after a validation round-trip.",
-        "Passing each file back with `progress` while it uploads, and `error` if it fails — the rows show both."
+        "Passing each file back with `progress` while it uploads, and `error` if it fails \u2014 the rows show both."
       ],
       "dont": [
         "Expecting it to hold uploaded files. It holds chosen ones; uploading is the caller's.",
@@ -218,7 +217,7 @@
         "Starting an upload per file, or enabling a submit button."
       ],
       "dont": [
-        "Assuming it fires for rejected files. They never enter the list — that is `onReject`."
+        "Assuming it fires for rejected files. They never enter the list \u2014 that is `onReject`."
       ]
     },
     "onReject": {
@@ -234,12 +233,12 @@
     "dropzone": {
       "summary": "Draws a drop target around the button, for dragging files in from the desktop.",
       "use": [
-        "Turning it off in a compact row — a reply box's attachment control — where a large target would dominate."
+        "Turning it off in a compact row \u2014 a reply box's attachment control \u2014 where a large target would dominate."
       ],
       "dont": [
         "Removing the button in its favour. The drop zone is an addition; the button is the control."
       ],
-      "a11y": "The zone has no role and no tab stop. Dragging is not available to keyboard, switch or most screen-reader users, so it is never the only way in — WCAG 2.5.7."
+      "a11y": "The zone has no role and no tab stop. Dragging is not available to keyboard, switch or most screen-reader users, so it is never the only way in \u2014 WCAG 2.5.7."
     },
     "buttonLabel": {
       "summary": "The choose button's text.",
@@ -255,7 +254,7 @@
       "use": [
         "A plain `multipart/form-data` form."
       ],
-      "a11y": "Carried by the native file input, which is visually hidden and out of the tab order — the button stands in for it."
+      "a11y": "Carried by the native file input, which is visually hidden and out of the tab order \u2014 the button stands in for it."
     },
     "labelHidden": {
       "summary": "Takes the label off screen while leaving it in the accessibility tree.",
@@ -273,7 +272,7 @@
         "A form library that addresses fields by id, or an error summary linking to the field it names."
       ],
       "dont": [
-        "Reusing one across two fields. Every id under it — description, message, popup — is derived from this."
+        "Reusing one across two fields. Every id under it \u2014 description, message, popup \u2014 is derived from this."
       ]
     },
     "status": {
@@ -302,7 +301,7 @@
         "What to do about an `invalid` status, in the imperative."
       ],
       "dont": [
-        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle — that is `description`."
+        "Putting the permanent constraint here. It leaves the description chain whenever the status returns to idle \u2014 that is `description`."
       ],
       "a11y": "Announced politely rather than as an alert, because it is already in `aria-describedby`."
     },
@@ -322,12 +321,12 @@
         "While uploads are in flight, if the form cannot accept changes to the set."
       ],
       "dont": [
-        "Assuming the chosen files are withheld. They are still in the input and still submit — the text field's consequence, applied to files."
+        "Assuming the chosen files are withheld. They are still in the input and still submit \u2014 the text field's consequence, applied to files."
       ],
       "a11y": "`aria-disabled` on the choose button and every remove button, each with a click guard; drops are ignored."
     },
     "className": {
-      "summary": "Class for the wrapper — the width the form wants, not a restyle.",
+      "summary": "Class for the wrapper \u2014 the width the form wants, not a restyle.",
       "use": [
         "The measure the form decides."
       ]
@@ -350,7 +349,7 @@
       "case": "Uploads in flight",
       "when": "The app uploads each file as it is chosen and wants the rows to show how far each one got.",
       "example": "<FileUpload\n  label=\"Attachments\"\n  multiple\n  value={files}\n  onValueChange={startUploads}\n/>",
-      "notes": "`startUploads` uploads the new files and updates `files`, setting `progress` (0–100) on each while it runs and `error` on any that fail. The component draws both and uploads nothing (decision C11)."
+      "notes": "`startUploads` uploads the new files and updates `files`, setting `progress` (0\u2013100) on each while it runs and `error` on any that fail. The component draws both and uploads nothing (decision C11)."
     },
     {
       "case": "A compact attachment control",

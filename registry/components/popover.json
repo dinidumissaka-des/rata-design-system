@@ -40,10 +40,9 @@
       "target": "lib/cx.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
-      "summary": "The popover surface — the same surface as Menu (P1, P3–P5).",
+      "summary": "The popover surface \u2014 the same surface as Menu (P1, P3\u2013P5).",
       "tokens": {
         "background": "theme.bg.surface (P1)",
         "color": "theme.fg.primary (P1)",
@@ -55,9 +54,9 @@
         "line-height": "type.body.line-height (P1)",
         "max-inline-size": "text bounded by size.measure.compact; never wider than the viewport less space.padding.lg (P3)",
         "gap from the trigger": "space.gap.xs, anchor-positioned with flip-block / flip-inline fallbacks (P3)",
-        "stacking": "the browser's top layer via the Popover API — no z-index (P3)",
+        "stacking": "the browser's top layer via the Popover API \u2014 no z-index (P3)",
         "enter": "motion.overlay.duration with motion.easing.enter: fade in and rise by space.1, only under prefers-reduced-motion: no-preference (P4)",
-        "exit": "none — closes instantly, as Menu does (P5)"
+        "exit": "none \u2014 closes instantly, as Menu does (P5)"
       }
     },
     "title": {
@@ -72,7 +71,7 @@
     "focus": {
       "summary": "Where the focus ring is drawn (P6).",
       "tokens": {
-        "popover": "no ring of its own — focus moves to the first focusable control inside, or initialFocus (P6)",
+        "popover": "no ring of its own \u2014 focus moves to the first focusable control inside, or initialFocus (P6)",
         "controls inside": "each draws its own theme.focus-ring at focus.ring-width, offset focus.ring-offset, on :focus-visible (P6)",
         "trigger": "keeps its own ring and carries aria-expanded (P6)"
       }
@@ -80,35 +79,35 @@
   },
   "behavior": {
     "primitive": "getPopoverProps",
-    "summary": "A non-modal `role=\"dialog\"` carrying `popover=\"auto\"`, positioned against its trigger with CSS anchor positioning — the same top-layer and anchoring machinery as Menu, including the per-instance anchor name. It moves focus in when opened, does not trap it, and returns it to the trigger on Escape. Proposed primitive: `getPopoverProps` in `packages/primitives/src/popover.ts`, sharing Menu's open/close reporting; it is a proposal, not yet a commitment.",
+    "summary": "A non-modal `role=\"dialog\"` carrying `popover=\"auto\"`, positioned against its trigger with CSS anchor positioning \u2014 the same top-layer and anchoring machinery as Menu, including the per-instance anchor name. It moves focus in when opened, does not trap it, and returns it to the trigger on Escape. Proposed primitive: `getPopoverProps` in `packages/primitives/src/popover.ts`, sharing Menu's open/close reporting; it is a proposal, not yet a commitment.",
     "decisions": [
       {
         "decision": "Popover, Menu, Dialog and Tooltip are four components because they are four contracts",
-        "why": "A Menu is a list of actions with arrow-key navigation and `role=\"menu\"` — putting a text field in one breaks both. A Dialog is modal: the page goes inert and focus is trapped, which is right for a decision that blocks the task and wrong for a filter you glance at. A Tooltip is never focusable and holds nothing interactive. A Popover is the remaining case: a small, non-modal surface the reader opens on purpose, which may contain anything a short form can — a date range, a colour picker, a share link with a copy button, a help text with a \"Learn more\" link. Each of these differs in focus behaviour, keyboard contract and ARIA role; one component with modes would be four components wearing one name."
+        "why": "A Menu is a list of actions with arrow-key navigation and `role=\"menu\"` \u2014 putting a text field in one breaks both. A Dialog is modal: the page goes inert and focus is trapped, which is right for a decision that blocks the task and wrong for a filter you glance at. A Tooltip is never focusable and holds nothing interactive. A Popover is the remaining case: a small, non-modal surface the reader opens on purpose, which may contain anything a short form can \u2014 a date range, a colour picker, a share link with a copy button, a help text with a \"Learn more\" link. Each of these differs in focus behaviour, keyboard contract and ARIA role; one component with modes would be four components wearing one name."
       },
       {
         "decision": "Focus moves in on open, is not trapped, and returns to the trigger on Escape",
-        "why": "The reader opened it to use it, so focus goes to the first focusable element, or to `initialFocus` when the first one is the wrong place to start. It is not trapped because the popover is not modal — the page behind it is still live, and Tab past the last control leaves the popover and closes it, the same way Tab leaves a Menu. Escape returns focus to the trigger, because that is where the reader was. Light-dismiss by clicking elsewhere is the exception, as in Menu: the reader chose a new place, and taking focus back would undo it."
+        "why": "The reader opened it to use it, so focus goes to the first focusable element, or to `initialFocus` when the first one is the wrong place to start. It is not trapped because the popover is not modal \u2014 the page behind it is still live, and Tab past the last control leaves the popover and closes it, the same way Tab leaves a Menu. Escape returns focus to the trigger, because that is where the reader was. Light-dismiss by clicking elsewhere is the exception, as in Menu: the reader chose a new place, and taking focus back would undo it."
       },
       {
         "decision": "`title` is required, and is a styled label rather than a heading",
-        "why": "A `role=\"dialog\"` must be named, and a visible title naming it through `aria-labelledby` is the name sighted readers get too. It is not a heading element because a popover is not modal: the page's outline is still live behind it, and the popover cannot know what level it sits under — the reason Notice gives. Dialog can use `<h2>` only because everything behind a modal is inert."
+        "why": "A `role=\"dialog\"` must be named, and a visible title naming it through `aria-labelledby` is the name sighted readers get too. It is not a heading element because a popover is not modal: the page's outline is still live behind it, and the popover cannot know what level it sits under \u2014 the reason Notice gives. Dialog can use `<h2>` only because everything behind a modal is inert."
       },
       {
         "decision": "It is the touch answer for anything a Tooltip cannot do",
-        "why": "A tooltip does not appear on touch, by design. A popover opens on a tap, a click, Enter or Space — the same activation on every input — so supplementary help that must be reachable on a phone, sometimes called a toggletip, is a Popover with a help-icon trigger."
+        "why": "A tooltip does not appear on touch, by design. A popover opens on a tap, a click, Enter or Space \u2014 the same activation on every input \u2014 so supplementary help that must be reachable on a phone, sometimes called a toggletip, is a Popover with a help-icon trigger."
       },
       {
         "decision": "No close button by default, and no scrim",
-        "why": "Escape, clicking elsewhere and tabbing out all close it, and the trigger toggles it — four ways out, all expected for a non-modal overlay. A close button is content the caller can add when the popover holds a form with an explicit Done. A scrim would claim the page is inert, which `theme.scrim`'s contract reserves for modals."
+        "why": "Escape, clicking elsewhere and tabbing out all close it, and the trigger toggles it \u2014 four ways out, all expected for a non-modal overlay. A close button is content the caller can add when the popover holds a form with an explicit Done. A scrim would claim the page is inert, which `theme.scrim`'s contract reserves for modals."
       },
       {
         "decision": "Web and native",
-        "why": "Web: a `role=\"dialog\"` element, not `aria-modal`, with the `popover=\"auto\"` attribute and `aria-labelledby` pointing at its title; the trigger receives `aria-expanded` and `aria-controls` (deliberately not `aria-haspopup=\"dialog\"`, which screen readers announce inconsistently). React Native has no anchored overlay and no top layer, and a small anchored surface is the wrong shape for a phone anyway. On native it renders through the core `Modal` as a sheet from the block-end edge, with `accessibilityViewIsModal` on iOS and the title as `accessibilityRole=\"header\"` — modal on native because the platform offers no non-modal floating surface that screen readers handle. `placement` is web-only. Rata-drawn content inside the OS's own modal presentation (decision N5): the core `Modal` supplies the presentation and its screen-reader behaviour, and Rata draws the sheet; no platform popover or action sheet is used. The native implementation ships in the pro tier (decision N6)."
+        "why": "Web: a `role=\"dialog\"` element, not `aria-modal`, with the `popover=\"auto\"` attribute and `aria-labelledby` pointing at its title; the trigger receives `aria-expanded` and `aria-controls` (deliberately not `aria-haspopup=\"dialog\"`, which screen readers announce inconsistently). React Native has no anchored overlay and no top layer, and a small anchored surface is the wrong shape for a phone anyway. On native it renders through the core `Modal` as a sheet from the block-end edge, with `accessibilityViewIsModal` on iOS and the title as `accessibilityRole=\"header\"` \u2014 modal on native because the platform offers no non-modal floating surface that screen readers handle. `placement` is web-only. Rata-drawn content inside the OS's own modal presentation (decision N5): the core `Modal` supplies the presentation and its screen-reader behaviour, and Rata draws the sheet; no platform popover or action sheet is used."
       },
       {
         "decision": "Gate 2: every state's token mapping is approved",
-        "why": "Approved state by state — P1 surface (Menu's), P2 title, P3 size and position in the top layer, P4 enter motion, P5 instant close, P6 focus. The exit transition the gate-1 recipe described is dropped: an exit transition on a top-layer element has to hold display with allow-discrete while non-animatable properties revert at once, which is the bug Dialog already shipped and fixed, and Menu closes instantly for the same reason (gate 2, docs/decisions/2026-11-gate-1-review.md)."
+        "why": "Approved state by state \u2014 P1 surface (Menu's), P2 title, P3 size and position in the top layer, P4 enter motion, P5 instant close, P6 focus. The exit transition the gate-1 recipe described is dropped: an exit transition on a top-layer element has to hold display with allow-discrete while non-animatable properties revert at once, which is the bug Dialog already shipped and fixed, and Menu closes instantly for the same reason (gate 2, docs/decisions/2026-11-gate-1-review.md)."
       }
     ]
   },
@@ -116,7 +115,7 @@
     "trigger": {
       "summary": "The control that opens and closes the popover.",
       "use": [
-        "A `Button` — including an icon-only help button, which is how a toggletip is built."
+        "A `Button` \u2014 including an icon-only help button, which is how a toggletip is built."
       ],
       "dont": [
         "A non-interactive element. The trigger must be a real button, or the popover is unreachable by keyboard.",
@@ -132,7 +131,7 @@
       "dont": [
         "Repeating the trigger's label word for word when that label is a verb (\"Share\"). Name the thing, not the action."
       ],
-      "a11y": "Names the `role=\"dialog\"` through `aria-labelledby`. Rendered as a styled paragraph, never a heading — the page's outline is still live behind a non-modal popover."
+      "a11y": "Names the `role=\"dialog\"` through `aria-labelledby`. Rendered as a styled paragraph, never a heading \u2014 the page's outline is still live behind a non-modal popover."
     },
     "children": {
       "summary": "The content: short text, a link, a few fields.",
@@ -141,7 +140,7 @@
       ],
       "dont": [
         "A list of actions. That is a Menu, with arrow-key navigation this component does not have.",
-        "A long form or a decision that blocks the task. That is a Dialog — modal, with a footer."
+        "A long form or a decision that blocks the task. That is a Dialog \u2014 modal, with a footer."
       ],
       "a11y": "Reached by Tab in document order from wherever focus lands on open. Not trapped."
     },
@@ -171,7 +170,7 @@
       ]
     },
     "onOpenChange": {
-      "summary": "Called whenever the popover asks to open or close — trigger, Escape, light-dismiss or Tab out.",
+      "summary": "Called whenever the popover asks to open or close \u2014 trigger, Escape, light-dismiss or Tab out.",
       "use": [
         "Keeping `open` in step, or saving a filter's draft when it closes."
       ],
@@ -203,7 +202,7 @@
   "usage": [
     {
       "case": "A toggletip: help that has to work on touch",
-      "when": "A short explanation beside a field, with a link to more — which a Tooltip cannot hold and would not show on a phone.",
+      "when": "A short explanation beside a field, with a link to more \u2014 which a Tooltip cannot hold and would not show on a phone.",
       "example": "<Popover\n  title=\"Billing email\"\n  trigger={\n    <Button variant=\"tertiary\" iconOnly aria-label=\"About billing email\">\n      <Icon icon={CircleHelp} />\n    </Button>\n  }\n>\n  <Text>Invoices and receipts go here, not to your login email.</Text>\n  <Link href=\"/docs/billing\">Learn more</Link>\n</Popover>",
       "notes": "Opened by a tap, a click, Enter or Space alike. The link is reachable because focus moves into the popover on open. The trigger's `aria-label` names the button; `title` names the popover."
     },
@@ -217,7 +216,7 @@
       "case": "Reaching for the wrong component",
       "when": "Rename, Duplicate and Delete for a row.",
       "example": "<Popover title=\"Actions\" trigger={<Button variant=\"tertiary\">More</Button>}>\n  <Button variant=\"tertiary\">Rename</Button>\n  <Button variant=\"tertiary\">Duplicate</Button>\n</Popover>",
-      "notes": "Don't. A list of actions is a Menu — arrow keys, typeahead, focus returned after a choice, `role=\"menu\"`. A popover of buttons is a menu with none of that."
+      "notes": "Don't. A list of actions is a Menu \u2014 arrow keys, typeahead, focus returned after a choice, `role=\"menu\"`. A popover of buttons is a menu with none of that."
     }
   ]
 }

@@ -12,7 +12,7 @@
  *   WRITTEN  what a prop is *for*, when not to reach for it, what it conflicts
  *            with, the obligation it puts on the caller, worked use cases —
  *            judgment a parser cannot recover from source. Lives in the
- *            component's registry manifest, beside its status, files, tier and
+ *            component's registry manifest, beside its status, files and
  *            token recipe, so one file answers everything about it.
  *
  * The build cross-checks the two, exactly as the token build cross-checks
@@ -213,7 +213,6 @@ export async function getComponentContract(name, registry) {
     title: entry.title,
     description: entry.description,
     family: entry.family,
-    tier: entry.tier ?? "free",
     status: entry.status ?? {},
     dependencies: entry.dependencies ?? [],
     importPath: derivedResult.importPath ?? "@rata/react",

@@ -1,7 +1,7 @@
 {
   "name": "sheet",
   "title": "Sheet",
-  "description": "A modal surface anchored to an edge of the viewport — a bottom sheet or a side drawer.",
+  "description": "A modal surface anchored to an edge of the viewport \u2014 a bottom sheet or a side drawer.",
   "family": "overlays",
   "alsoKnownAs": [
     "bottom-sheet",
@@ -48,7 +48,6 @@
       "target": "lib/scroll-lock.ts"
     }
   ],
-  "tier": "free",
   "tokens": {
     "base": {
       "summary": "A modal surface held against one edge. Unlike Dialog it is flush with that edge, so only the corners that face the page are rounded.",
@@ -56,7 +55,7 @@
         "background": "theme.bg.surface",
         "color": "theme.fg.primary",
         "border-radius on the two corners facing the page": "radius.page",
-        "border-radius on the two corners against the edge": "radius.none — a radius there would show the page through the gap",
+        "border-radius on the two corners against the edge": "radius.none \u2014 a radius there would show the page through the gap",
         "padding": "space.padding.lg",
         "box-shadow": "theme.elevation.modal",
         "gap between title, body, and footer": "space.stack.md",
@@ -79,9 +78,9 @@
       "tokens": {
         "enter transition": "motion.modal.duration with motion.easing.enter, translating from off-screen to rest",
         "exit transition": "motion.modal.duration with motion.easing.exit",
-        "translate axis": "the axis the sheet's edge lies on — block for block-start and block-end, inline for inline-start and inline-end",
+        "translate axis": "the axis the sheet's edge lies on \u2014 block for block-start and block-end, inline for inline-start and inline-end",
         "reduced motion": "the translate is dropped and only the backdrop's opacity transitions, at motion.modal.duration",
-        "exit pointer-events": "none while closing — the top layer is held for the exit, so a click during it would land on a sheet that is leaving"
+        "exit pointer-events": "none while closing \u2014 the top layer is held for the exit, so a click during it would land on a sheet that is leaving"
       }
     },
     "size": {
@@ -90,9 +89,9 @@
         "sm": "size.control.lg multiplied by 8",
         "md": "size.control.lg multiplied by 12",
         "lg": "size.control.lg multiplied by 18",
-        "cap across its own axis": "100% of the dialog's containing block less space.padding.lg — stated as a percentage rather than in viewport units on purpose: vh and vw are the LARGE viewport, so a bottom sheet measured in vh is taller than the screen whenever the mobile address bar is showing. Dialog's insets are percentages for the same reason.",
-        "measure across the other axis": "the full containing block for an inline-edge sheet — a drawer spans the height it is anchored along. A BLOCK-edge sheet is capped at size.control.lg multiplied by 20 and centred with an auto inline margin: spanning a 2560px monitor puts the close control one corner away from the content it closes, and sets a line length nothing else in this system allows. That multiplier is the one Dialog's widest size uses, so a bottom sheet at its widest reads like the widest single surface here rather than like the page.",
-        "why the cap is block-edge only": "The cross axis of an inline-edge sheet is its height, and capping that would lift a drawer off the top and bottom into a floating panel — a different shape, and not this component. A block-edge sheet stays flush to its own edge either way, so the two corners there stay square and the two facing the page keep radius.page."
+        "cap across its own axis": "100% of the dialog's containing block less space.padding.lg \u2014 stated as a percentage rather than in viewport units on purpose: vh and vw are the LARGE viewport, so a bottom sheet measured in vh is taller than the screen whenever the mobile address bar is showing. Dialog's insets are percentages for the same reason.",
+        "measure across the other axis": "the full containing block for an inline-edge sheet \u2014 a drawer spans the height it is anchored along. A BLOCK-edge sheet is capped at size.control.lg multiplied by 20 and centred with an auto inline margin: spanning a 2560px monitor puts the close control one corner away from the content it closes, and sets a line length nothing else in this system allows. That multiplier is the one Dialog's widest size uses, so a bottom sheet at its widest reads like the widest single surface here rather than like the page.",
+        "why the cap is block-edge only": "The cross axis of an inline-edge sheet is its height, and capping that would lift a drawer off the top and bottom into a floating panel \u2014 a different shape, and not this component. A block-edge sheet stays flush to its own edge either way, so the two corners there stay square and the two facing the page keep radius.page."
       }
     },
     "footer": {
@@ -105,7 +104,7 @@
     "dismiss": {
       "summary": "The close control. Same construction as Dialog's, so a close button is the same control everywhere.",
       "tokens": {
-        "color": "currentColor — inherited from the sheet's own foreground",
+        "color": "currentColor \u2014 inherited from the sheet's own foreground",
         "glyph size": "size.icon.text",
         "target inline-size / block-size": "size.control.sm",
         "border-radius": "radius.inner",
@@ -116,7 +115,7 @@
     }
   },
   "behavior": {
-    "summary": "A native `<dialog>` opened with `showModal()`, held against one edge of the viewport. The browser supplies the focus trap, `inert` on the page behind, the top layer, `::backdrop`, Escape, and focus returned to whatever opened it — the same reasoning Dialog and MobileNav follow, and the same reason not to hand-roll any of it.",
+    "summary": "A native `<dialog>` opened with `showModal()`, held against one edge of the viewport. The browser supplies the focus trap, `inert` on the page behind, the top layer, `::backdrop`, Escape, and focus returned to whatever opened it \u2014 the same reasoning Dialog and MobileNav follow, and the same reason not to hand-roll any of it.",
     "decisions": [
       {
         "decision": "It is modal, and there is no option for it not to be",
@@ -124,19 +123,19 @@
       },
       {
         "decision": "`edge` rather than separate BottomSheet and Drawer components",
-        "why": "Everything that makes this hard — the top layer, the focus trap, the scroll lock with the scrollbar held open, the exit that must keep the layer alive — is identical on all four edges. What differs is which axis it slides along and which two corners are rounded, and that is geometry, not behaviour. Splitting by edge would be three copies of the difficult part to keep in step, which is the mistake Tabs and SegmentedControl were separated to avoid making in the other direction: they were split because their SEMANTICS differ, not their looks."
+        "why": "Everything that makes this hard \u2014 the top layer, the focus trap, the scroll lock with the scrollbar held open, the exit that must keep the layer alive \u2014 is identical on all four edges. What differs is which axis it slides along and which two corners are rounded, and that is geometry, not behaviour. Splitting by edge would be three copies of the difficult part to keep in step, which is the mistake Tabs and SegmentedControl were separated to avoid making in the other direction: they were split because their SEMANTICS differ, not their looks."
       },
       {
         "decision": "`size` is one measure on whichever axis the sheet slides along",
-        "why": "A bottom sheet's size is its height; a drawer's is its width. They are the same question — how far does it come in — asked about different axes, so one prop answers it and the component knows which axis from `edge`. Two props would let a caller state the one that does not apply, which the type system cannot catch and which would silently do nothing."
+        "why": "A bottom sheet's size is its height; a drawer's is its width. They are the same question \u2014 how far does it come in \u2014 asked about different axes, so one prop answers it and the component knows which axis from `edge`. Two props would let a caller state the one that does not apply, which the type system cannot catch and which would silently do nothing."
       },
       {
         "decision": "It reuses Dialog's scroll lock rather than its own",
-        "why": "That lock counts holders instead of saving and restoring, because save-and-restore breaks the moment two things overlap — the second captures `hidden` as the value to put back, and closing it leaves the page locked with nothing open. A sheet over a dialog is an ordinary combination, so a second independent lock would reintroduce exactly that bug. It also holds the scrollbar's width open, measured at lock time because it is whatever the browser and the reader's settings make it."
+        "why": "That lock counts holders instead of saving and restoring, because save-and-restore breaks the moment two things overlap \u2014 the second captures `hidden` as the value to put back, and closing it leaves the page locked with nothing open. A sheet over a dialog is an ordinary combination, so a second independent lock would reintroduce exactly that bug. It also holds the scrollbar's width open, measured at lock time because it is whatever the browser and the reader's settings make it."
       },
       {
         "decision": "No drag to dismiss in this version",
-        "why": "Close button, Escape and backdrop click are all supplied by the platform and all operable by keyboard and switch access. A drag gesture is a pointer state machine with a velocity threshold, a scroll-versus-drag conflict inside the sheet's own body, and no keyboard equivalent — so it needs its own pass through these gates rather than riding along with the geometry. No grab handle is drawn either: an affordance that does nothing is worse than none."
+        "why": "Close button, Escape and backdrop click are all supplied by the platform and all operable by keyboard and switch access. A drag gesture is a pointer state machine with a velocity threshold, a scroll-versus-drag conflict inside the sheet's own body, and no keyboard equivalent \u2014 so it needs its own pass through these gates rather than riding along with the geometry. No grab handle is drawn either: an affordance that does nothing is worse than none."
       },
       {
         "decision": "Escape is prevented, then reported",
@@ -144,11 +143,11 @@
       },
       {
         "decision": "A native close is reported rather than ignored",
-        "why": "`<form method=\"dialog\">` is the documented HTML way to close a dialog and the platform can close one for its own reasons too. Neither goes through `onClose`, and the driving effect is keyed on `open`, so it never re-runs to notice — which in Dialog left the scroll lock on the body with nothing open and the page unable to scroll at all. The native `close` event reports `external`, and only while React still believes the sheet is open."
+        "why": "`<form method=\"dialog\">` is the documented HTML way to close a dialog and the platform can close one for its own reasons too. Neither goes through `onClose`, and the driving effect is keyed on `open`, so it never re-runs to notice \u2014 which in Dialog left the scroll lock on the body with nothing open and the page unable to scroll at all. The native `close` event reports `external`, and only while React still believes the sheet is open."
       },
       {
         "decision": "Initial focus is a ref, because React's `autoFocus` cannot work here",
-        "why": "React implements `autoFocus` by calling `.focus()` during commit rather than emitting the HTML attribute, so `showModal()` — which runs afterwards, in an effect — never sees an `[autofocus]` element and applies its own default, undoing it. `initialFocus` is applied after `showModal()` and therefore wins."
+        "why": "React implements `autoFocus` by calling `.focus()` during commit rather than emitting the HTML attribute, so `showModal()` \u2014 which runs afterwards, in an effect \u2014 never sees an `[autofocus]` element and applies its own default, undoing it. `initialFocus` is applied after `showModal()` and therefore wins."
       },
       {
         "decision": "The title is a real `<h2>`, as Dialog's is",
@@ -156,7 +155,7 @@
       },
       {
         "decision": "A bottom sheet stops short of a wide viewport's sides",
-        "why": "Left open at gate 2 — the recipe said a sheet spans its edge with no cap, and that a sheet stopping short of both sides was a different shape needing its own entry. It does, and it now has one. Spanning the full width of a large monitor is the failure it prevents: the title sits at one corner and its close control at the other, with a line length in between that nothing else in this system permits. Capped and centred on the block edges only, because the equivalent on an inline edge would lift a drawer off the top and bottom and make it a floating panel instead."
+        "why": "Left open at gate 2 \u2014 the recipe said a sheet spans its edge with no cap, and that a sheet stopping short of both sides was a different shape needing its own entry. It does, and it now has one. Spanning the full width of a large monitor is the failure it prevents: the title sits at one corner and its close control at the other, with a line length in between that nothing else in this system permits. Capped and centred on the block edges only, because the equivalent on an inline edge would lift a drawer off the top and bottom and make it a floating panel instead."
       }
     ]
   },
@@ -189,7 +188,7 @@
       "dont": [
         "Leaving it stale after `onClose`. The sheet reports; the caller decides."
       ],
-      "a11y": "Drives `showModal()` and `close()`. Nothing else makes the sheet modal — rendering the `open` attribute instead shows it non-modally, with no focus trap and a live page behind it."
+      "a11y": "Drives `showModal()` and `close()`. Nothing else makes the sheet modal \u2014 rendering the `open` attribute instead shows it non-modally, with no focus trap and a live page behind it."
     },
     "onClose": {
       "summary": "Called when the sheet asks to close, with why.",
@@ -197,15 +196,15 @@
         "Setting `open` to false."
       ],
       "dont": [
-        "Ignoring the reason when a backdrop click should be treated differently from the close button — an unsaved form is the usual case."
+        "Ignoring the reason when a backdrop click should be treated differently from the close button \u2014 an unsaved form is the usual case."
       ],
       "a11y": "Focus returns to whatever opened the sheet automatically, because the platform does it."
     },
     "edge": {
       "summary": "Which edge the sheet is anchored to and slides in from.",
       "use": [
-        "`block-end` for a bottom sheet — options and detail on a narrow viewport, where the bottom is where a thumb is.",
-        "`inline-end` for a detail drawer on a wide viewport, where it is the same side a Panel would sit on — so the same content can move between the two as the viewport changes."
+        "`block-end` for a bottom sheet \u2014 options and detail on a narrow viewport, where the bottom is where a thumb is.",
+        "`inline-end` for a detail drawer on a wide viewport, where it is the same side a Panel would sit on \u2014 so the same content can move between the two as the viewport changes."
       ],
       "dont": [
         "`block-start` for anything a reader dismisses often. The top edge is where the browser's own chrome is, and the reach is worst there."
@@ -220,7 +219,7 @@
       "dont": [
         "Expecting it to control the other axis. `size` is the axis the sheet slides along; the other one spans its edge, capped and centred for a block-edge sheet on a wide viewport."
       ],
-      "a11y": "Every size gives way to a small viewport rather than overflowing it, and never covers the edge it slid from. A bottom sheet is also capped across its width on a wide viewport, which is a line-length decision rather than a size one — it is not affected by this prop."
+      "a11y": "Every size gives way to a small viewport rather than overflowing it, and never covers the edge it slid from. A bottom sheet is also capped across its width on a wide viewport, which is a line-length decision rather than a size one \u2014 it is not affected by this prop."
     },
     "description": {
       "summary": "A line under the title, wired as the sheet's description.",
@@ -245,7 +244,7 @@
     "dismissible": {
       "summary": "Whether the reader can close it themselves.",
       "use": [
-        "`false` only while something must finish — a migration step, a required choice with no default."
+        "`false` only while something must finish \u2014 a migration step, a required choice with no default."
       ],
       "dont": [
         "`false` to keep attention. A sheet the reader cannot leave is a trap, and they will reload the page instead."
@@ -270,10 +269,10 @@
       "dont": [
         "Pointing it at something that is not rendered yet. It is applied once, after `showModal()`."
       ],
-      "a11y": "Applied after `showModal()`, which is the only order that works — React's `autoFocus` runs during commit and the platform's own default overrides it."
+      "a11y": "Applied after `showModal()`, which is the only order that works \u2014 React's `autoFocus` runs during commit and the platform's own default overrides it."
     },
     "className": {
-      "summary": "Extra classes on the sheet, for placement — not for restyling it.",
+      "summary": "Extra classes on the sheet, for placement \u2014 not for restyling it.",
       "use": [
         "Nothing yet. It exists for the same reason Dialog's does, and the same caution applies."
       ],
@@ -291,15 +290,15 @@
     },
     {
       "case": "A detail drawer from the inline edge",
-      "when": "The same content a Panel would hold, but over the page rather than beside it — because at this width there is no room to put it beside.",
+      "when": "The same content a Panel would hold, but over the page rather than beside it \u2014 because at this width there is no room to put it beside.",
       "example": "<Sheet\n  open={selected !== null}\n  onClose={() => setSelected(null)}\n  edge=\"inline-end\"\n  size=\"lg\"\n  title={selected?.name ?? \"\"}\n>\n  <RecordDetail record={selected} />\n</Sheet>",
-      "notes": "`inline-end` is logical, so this arrives from the right in a left-to-right document and from the left in a right-to-left one. If the page DOES have room beside the content, this is the wrong component — reach for Panel, which leaves the page usable."
+      "notes": "`inline-end` is logical, so this arrives from the right in a left-to-right document and from the left in a right-to-left one. If the page DOES have room beside the content, this is the wrong component \u2014 reach for Panel, which leaves the page usable."
     },
     {
       "case": "A required choice with no way to dismiss it",
       "when": "Rare, and worth resisting. A required choice with no sensible default is the only case that justifies it.",
       "example": "const keepRef = useRef<HTMLButtonElement>(null);\n\n<Sheet\n  open={migrating}\n  onClose={() => {}}\n  title=\"Choose a workspace\"\n  description=\"Your account belongs to two, and this decides which one opens.\"\n  size=\"sm\"\n  dismissible={false}\n  initialFocus={keepRef}\n  footer={<Button ref={keepRef} onClick={choose}>Continue</Button>}\n>\n  <RadioGroup label=\"Workspace\" value={workspace} onValueChange={setWorkspace}>\n    {workspaces.map((w) => (\n      <Radio key={w.value} value={w.value} label={w.label} />\n    ))}\n  </RadioGroup>\n</Sheet>",
-      "notes": "`dismissible={false}` removes the close button and blocks Escape and the backdrop, so the footer MUST contain a way out — here Continue is it. Without one the sheet is a dead end and the reader will reload the page instead."
+      "notes": "`dismissible={false}` removes the close button and blocks Escape and the backdrop, so the footer MUST contain a way out \u2014 here Continue is it. Without one the sheet is a dead end and the reader will reload the page instead."
     }
   ]
 }

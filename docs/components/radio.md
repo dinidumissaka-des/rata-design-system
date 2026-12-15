@@ -13,7 +13,6 @@ import { Radio } from "@rata/react";
 |---|---|
 | Registry name | `radio` |
 | Family | inputs |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer` |
 

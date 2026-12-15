@@ -13,7 +13,6 @@ import { Heading } from "@rata/react";
 |---|---|
 | Registry name | `heading` |
 | Family | content |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | — |
 

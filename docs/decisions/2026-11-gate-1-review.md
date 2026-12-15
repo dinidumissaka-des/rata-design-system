@@ -15,7 +15,7 @@ state-by-state token mappings — those are gate 2, still to come.
 | N3 | Navigation library | **No coupling.** Components take a value and `onChange`; router adapters are doc recipes. |
 | N4 | Minimum versions | **New Architecture only, iOS 15+, Android API 24+.** |
 | N5 | OS controls vs Rata-drawn | **Decided per component**, recorded in each contract's "Web and native" decision. |
-| N6 | Tier | **Native is `pro`.** Web components stay `free`. |
+| N6 | Tier | **No tiers.** Every component, web and native, is MIT. Reversed when the system was prepared as a candidate public standard: a tier an adopter must pay to reach disqualifies it. |
 
 ## Components
 

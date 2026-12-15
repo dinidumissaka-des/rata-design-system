@@ -13,7 +13,6 @@ import { Dialog } from "@rata/react";
 |---|---|
 | Registry name | `dialog` |
 | Family | overlays |
-| Tier | free |
 | Status (css / react / figma) | latest / latest / future |
 | Depends on | `state-layer`, `icon` |
 

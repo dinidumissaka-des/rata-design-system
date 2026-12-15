@@ -83,7 +83,6 @@ function renderPage(contract) {
     "|---|---|",
     `| Registry name | \`${contract.name}\` |`,
     `| Family | ${contract.family} |`,
-    `| Tier | ${contract.tier} |`,
     `| Status (css / react / figma) | ${state("css")} / ${state("react")} / ${state("figma")} |`,
     `| Depends on | ${contract.dependencies.length ? contract.dependencies.map((d) => `\`${d}\``).join(", ") : "—"} |`,
     ""
@@ -186,7 +185,7 @@ function renderIndex(contracts) {
   const rows = contracts.map((c) => {
     const react = c.status?.react?.state ?? "tbd";
     const css = c.status?.css?.state ?? "tbd";
-    return `| [${c.title}](${c.name}.md) | \`${c.name}\` | ${c.family} | ${css} / ${react} | ${c.mode} | ${c.tier} |`;
+    return `| [${c.title}](${c.name}.md) | \`${c.name}\` | ${c.family} | ${css} / ${react} | ${c.mode} |`;
   });
   return [
     HEADER,
@@ -201,8 +200,8 @@ function renderIndex(contracts) {
     "cross-checked, `spec` when the contract is an approved intent with no code",
     "behind it yet, and `css-only` when there is no props API by design.",
     "",
-    "| Component | Name | Family | Status (css / react) | Mode | Tier |",
-    "|---|---|---|---|---|---|",
+    "| Component | Name | Family | Status (css / react) | Mode |",
+    "|---|---|---|---|---|",
     ...rows,
     "",
   ].join("\n");
