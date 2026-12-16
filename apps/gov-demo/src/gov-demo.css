@@ -1,0 +1,379 @@
+/*
+ * Layout only. Not one colour, size, radius or duration is written here —
+ * every visual value comes from a --rata-* token, which is the whole point of
+ * the exercise: a department building on this system should be writing page
+ * structure, not re-deciding the design.
+ *
+ * The two @font-face rules are the exception a government deployment has to
+ * make, and they are the reason this prototype makes zero third-party
+ * requests. See public/fonts/OFL-NOTICE.txt.
+ */
+
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  src: url("/fonts/noto-sans-sinhala.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  /* Only the Sinhala block, so a Latin-only page never fetches this file. */
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("/fonts/noto-sans-tamil.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+
+/*
+ * `inline-size: 100%` plus `padding-inline` adds up to more than the viewport
+ * without this, which put 32px of horizontal scroll on every page at 390px —
+ * exactly twice --rata-space-4. The component layer sets its own box model;
+ * these page-level gd-* elements are this app's, so they need their own.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--rata-theme-bg-canvas);
+  color: var(--rata-theme-fg-primary);
+  font-family: var(--rata-font-family-sans);
+}
+
+/* ── skip link ───────────────────────────────────────────────────────── */
+
+.gd-skip {
+  position: absolute;
+  inset-inline-start: var(--rata-space-3);
+  inset-block-start: var(--rata-space-3);
+  z-index: 100;
+  padding: var(--rata-space-2) var(--rata-space-4);
+  background: var(--rata-theme-bg-surface);
+  color: var(--rata-theme-fg-primary);
+  border: var(--rata-border-1) solid var(--rata-theme-border-strong);
+  border-radius: var(--rata-radius-element);
+  text-decoration: none;
+  /* Off-screen until focused — never display:none, which removes it from the
+     tab order entirely and defeats the purpose. */
+  transform: translateY(-200%);
+}
+
+.gd-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* ── page frame ──────────────────────────────────────────────────────── */
+
+.gd-shell {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gd-width {
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--rata-space-4);
+}
+
+@media (min-width: 48rem) {
+  .gd-width {
+    padding-inline: var(--rata-space-6);
+  }
+}
+
+.gd-main {
+  flex: 1;
+  padding-block: var(--rata-space-8) var(--rata-space-10);
+}
+
+/* ── masthead ────────────────────────────────────────────────────────── */
+
+.gd-masthead {
+  background: var(--rata-theme-accent-role-bg);
+  color: var(--rata-theme-fg-on-accent);
+  padding-block: var(--rata-space-4);
+}
+
+.gd-masthead__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rata-space-4);
+}
+
+.gd-masthead__name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rata-space-1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.gd-masthead__title {
+  font-size: var(--rata-type-heading-3-size);
+  font-weight: var(--rata-font-weight-bold);
+  line-height: var(--rata-type-heading-3-line-height);
+}
+
+.gd-masthead__tagline {
+  font-size: var(--rata-type-supporting-size);
+  /* on-accent at reduced emphasis; still above the AA floor against the bar. */
+  opacity: 0.85;
+}
+
+/* ── language switcher ───────────────────────────────────────────────── */
+
+.gd-lang {
+  display: flex;
+  align-items: center;
+  gap: var(--rata-space-2);
+}
+
+.gd-lang__list {
+  display: flex;
+  gap: var(--rata-space-1);
+  margin: 0;
+  padding: var(--rata-space-1);
+  list-style: none;
+  background: color-mix(in srgb, var(--rata-color-black) 18%, transparent);
+  border-radius: var(--rata-radius-container);
+}
+
+.gd-lang__button {
+  appearance: none;
+  border: var(--rata-border-1) solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--rata-type-supporting-size);
+  padding: var(--rata-space-1) var(--rata-space-3);
+  border-radius: var(--rata-radius-element);
+  cursor: pointer;
+  /* 44px is the comfortable touch target; the bar is dense, so this is the
+     documented minimum rather than the comfortable one. */
+  min-block-size: var(--rata-size-control-sm);
+}
+
+.gd-lang__button:focus-visible {
+  outline: var(--rata-focus-ring-width) solid var(--rata-theme-focus-ring);
+  outline-offset: var(--rata-focus-ring-offset);
+}
+
+.gd-lang__button[aria-current="true"] {
+  background: var(--rata-theme-bg-surface);
+  color: var(--rata-theme-fg-primary);
+  font-weight: var(--rata-font-weight-semibold);
+}
+
+/* ── nav bar ─────────────────────────────────────────────────────────── */
+
+.gd-nav {
+  background: var(--rata-theme-bg-surface);
+  border-block-end: var(--rata-border-1) solid var(--rata-theme-border-default);
+}
+
+.gd-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rata-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rata-size-control-md);
+  padding-inline: var(--rata-space-3);
+  color: var(--rata-theme-fg-secondary);
+  text-decoration: none;
+  border-block-end: var(--rata-border-2) solid transparent;
+}
+
+.gd-nav__link:hover {
+  color: var(--rata-theme-fg-primary);
+}
+
+.gd-nav__link:focus-visible {
+  outline: var(--rata-focus-ring-width) solid var(--rata-theme-focus-ring);
+  outline-offset: calc(var(--rata-focus-ring-offset) * -1);
+}
+
+.gd-nav__link[aria-current="page"] {
+  color: var(--rata-theme-accent-role-fg);
+  border-block-end-color: var(--rata-theme-accent-role-bg);
+  font-weight: var(--rata-font-weight-semibold);
+}
+
+/* ── generic stacks and grids ────────────────────────────────────────── */
+
+.gd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rata-space-4);
+}
+
+.gd-stack--loose {
+  gap: var(--rata-space-8);
+}
+
+.gd-grid {
+  display: grid;
+  gap: var(--rata-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .gd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .gd-grid--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gd-split {
+  display: grid;
+  gap: var(--rata-space-8);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+  .gd-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* ── hero ────────────────────────────────────────────────────────────── */
+
+.gd-hero {
+  /* The measure token is in `ch`, which is sized from the Latin "0" glyph and
+     therefore wrong for Sinhala and Tamil. Deliberately not used here: a fixed
+     max-inline-size in rem is script-independent, and the repo already
+     documents the `ch` problem. */
+  max-inline-size: 38rem;
+}
+
+.gd-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rata-space-3);
+}
+
+/* ── service card internals ──────────────────────────────────────────── */
+
+.gd-service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rata-space-2);
+  block-size: 100%;
+  padding: var(--rata-space-5);
+}
+
+.gd-service__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rata-space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--rata-space-3);
+}
+
+/* ── notices list ────────────────────────────────────────────────────── */
+
+.gd-notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rata-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd-notice__date {
+  display: block;
+  margin-block-end: var(--rata-space-1);
+}
+
+/* ── steps ───────────────────────────────────────────────────────────── */
+
+.gd-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rata-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: gd-step;
+}
+
+.gd-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--rata-space-4);
+  align-items: start;
+}
+
+.gd-step__number {
+  counter-increment: gd-step;
+  display: grid;
+  place-items: center;
+  inline-size: var(--rata-size-control-md);
+  block-size: var(--rata-size-control-md);
+  border-radius: var(--rata-radius-pill);
+  background: var(--rata-theme-accent-role-subtle);
+  color: var(--rata-theme-accent-role-fg);
+  font-weight: var(--rata-font-weight-bold);
+  /* The number is decoration: the step's own heading carries the meaning, and
+     a screen reader already announces list position. */
+}
+
+.gd-step__number::before {
+  content: counter(gd-step);
+}
+
+/* ── aside card ──────────────────────────────────────────────────────── */
+
+.gd-aside {
+  padding: var(--rata-space-5);
+  background: var(--rata-theme-bg-subtle);
+  border-radius: var(--rata-radius-container);
+}
+
+/* ── footer ──────────────────────────────────────────────────────────── */
+
+.gd-footer {
+  background: var(--rata-theme-bg-subtle);
+  border-block-start: var(--rata-border-1) solid var(--rata-theme-border-default);
+  padding-block: var(--rata-space-8);
+}
+
+.gd-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rata-space-5);
+  margin: 0 0 var(--rata-space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* ── prototype banner ────────────────────────────────────────────────── */
+
+.gd-prototype {
+  background: var(--rata-theme-warning-role-subtle);
+  color: var(--rata-theme-fg-primary);
+  border-block-end: var(--rata-border-1) solid var(--rata-theme-warning-role-bg);
+  padding-block: var(--rata-space-3);
+  font-size: var(--rata-type-supporting-size);
+}

@@ -165,10 +165,27 @@ function extractTagUsages(source, tagName) {
   return usages;
 }
 
+/**
+ * The app the documented examples are read from.
+ *
+ * Scoped to the playground rather than all of `apps/`, because the two kinds
+ * of app here want opposite things from an example. The playground exists to
+ * show a component on its own, so its call sites are literal and
+ * self-explanatory — which is what belongs in documentation. A showcase site
+ * like `apps/gov-demo` renders real pages, so its calls read from content
+ * objects (`items={[{ label: c.guide.breadcrumbHome, href: PATHS.home }]}`),
+ * which says nothing about the component to someone reading its docs.
+ *
+ * This was found by adding the second app: its shorter Breadcrumbs call won
+ * the ranking below and silently replaced the curated one in
+ * docs/components/breadcrumbs.md. Any future app would have done the same.
+ */
+const EXAMPLE_APP = "playground";
+
 // Ranks by "cleanest" — fewest interpolations, then shortest — so a loop
 // variable like `{variant}` loses to a literal, real usage.
 export async function getExamples(tagName, limit = 1) {
-  const files = await walkFiles(path.join(repoRoot, "apps"), [".tsx", ".jsx"]);
+  const files = await walkFiles(path.join(repoRoot, "apps", EXAMPLE_APP), [".tsx", ".jsx"]);
   const usages = [];
   for (const file of files) {
     const source = await readFile(file, "utf8");

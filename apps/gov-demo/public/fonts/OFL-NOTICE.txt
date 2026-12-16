@@ -1,0 +1,14 @@
+Noto Sans Sinhala and Noto Sans Tamil
+Copyright The Noto Project Authors (https://github.com/notofonts)
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence: https://openfontlicense.org/
+
+These two files are the Sinhala-range and Tamil-range subsets Google Fonts
+serves for those families, saved here and served from this origin.
+
+WHY THEY ARE BUNDLED RATHER THAN LINKED. Loading them from a third-party CDN
+discloses every visitor's IP address to that CDN. For a government site that
+is a data disclosure a privacy notice would have to account for, on a page a
+citizen may have no choice about visiting. Self-hosting removes the
+disclosure, and removes the dependency on a service being reachable.

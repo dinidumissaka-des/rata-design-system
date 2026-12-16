@@ -42,6 +42,9 @@ jobs:
       - run: npm test
       # Port fidelity for the theme engine, which `npm test` does not cover.
       - run: npm run test:theme
+      # The demo department site is the system's own showcase; if it stops
+      # compiling against the components, that is a break worth failing on.
+      - run: npm run build -w gov-demo
       - run: npm run vibe:test
       - run: npm run vibe
 
