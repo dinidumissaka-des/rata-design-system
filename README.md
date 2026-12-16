@@ -41,6 +41,9 @@ Whether that documentation actually changes what an agent writes is measured, no
 
 ## Develop
 
+**Node 22 or newer is required.** Installing on an older Node is refused with a
+message saying so, rather than succeeding and failing later in the build.
+
 ```sh
 npm install
 npm run build       # tokens → css → primitives → react → ui:sync
@@ -49,7 +52,13 @@ npm run themes:check # re-verify every brand theme's contrast promises
 npm run vibe        # score the token-guidance A/B fixtures
 npm test            # primitives unit tests
 npm run dev         # playground at http://localhost:5173
+npm run dev:gov-demo # the demo department site, same port
 ```
+
+Both `dev` scripts build the packages first: the apps import `@rata/react`
+and `@rata/css` from their `dist/`, so running `vite` alone in an app on a
+fresh clone resolves nothing. If port 5173 is taken, Vite moves to 5174 and
+prints the port it actually used.
 
 Try the CLI (distribution):
 

@@ -20,7 +20,7 @@
     "alias:check": "node scripts/check-aliases.mjs --self-test && node scripts/check-aliases.mjs",
     "examples:check": "node scripts/check-example-props.mjs --self-test && node scripts/check-example-props.mjs",
     "pairings:check": "node scripts/check-used-pairings.mjs --self-test && node scripts/check-used-pairings.mjs",
-    "build": "npm run build -w @rata/tokens && npm run build:themes && npm run build -w @rata/css && npm run build -w @rata/primitives && npm run build -w @rata/icons && npm run build -w @rata/react && npm run registry:check && npm run aria:check && npm run state-layer:check && npm run docs:components && npm run playground:check && npm run ui:sync",
+    "build": "node scripts/check-node.mjs && npm run build -w @rata/tokens && npm run build:themes && npm run build -w @rata/css && npm run build -w @rata/primitives && npm run build -w @rata/icons && npm run build -w @rata/react && npm run registry:check && npm run aria:check && npm run state-layer:check && npm run docs:components && npm run playground:check && npm run ui:sync",
     "docs:check": "npm run docs:check -w @rata/tokens && node scripts/generate-component-docs.mjs --check",
     "docs:components": "node scripts/generate-component-docs.mjs",
     "vibe": "node internal/vibe-tests/run.mjs fixtures",
@@ -37,7 +37,9 @@
     "test:theme": "node --test packages/tokens/src/theme/theme.test.mjs",
     "licenses:check": "node scripts/check-licenses.mjs --self-test && node scripts/check-licenses.mjs",
     "licenses:sync": "node scripts/sync-licenses.mjs",
-    "build:gov-demo": "npm run build && npm run build -w gov-demo"
+    "build:gov-demo": "npm run build && npm run build -w gov-demo",
+    "check:node": "node scripts/check-node.mjs --self-test && node scripts/check-node.mjs",
+    "dev:gov-demo": "npm run build && npm run dev -w gov-demo"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
