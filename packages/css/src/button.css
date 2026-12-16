@@ -23,7 +23,30 @@
   cursor: pointer;
   user-select: none;
   text-decoration: none;
-  white-space: nowrap;
+  /* A label may wrap.
+   *
+   * This was `white-space: nowrap`, which is right for English and fails WCAG
+   * 1.4.10 Reflow in Sinhala and Tamil: at 320px the primary action on the
+   * demo department site measured 333px and the page scrolled sideways.
+   * Reflow is a Level AA criterion, so on a trilingual government page that is
+   * a conformance failure, not a cosmetic one.
+   *
+   * Nothing wraps that did not have to: a label only breaks when its line box
+   * is narrower than the text, so every button with room is unchanged. What
+   * changes is the failure mode — a cramped button instead of a page the
+   * reader has to scroll horizontally to finish reading.
+   *
+   * `balance` evens the lines out rather than leaving one word stranded, and
+   * degrades to normal wrapping where it is not supported. */
+  text-align: center;
+  text-wrap: balance;
+  /* A definite `block-size` used to opt this control out of a flex parent's
+     cross-axis stretch. `min-block-size` does not, so a small button beside a
+     large one in a `display: flex` row silently grew to match it — caught by
+     measuring sm/md/lg side by side before and after this change. Stating
+     align-self restores the old invariant: a control's height comes from its
+     size token and its content, never from its neighbours. */
+  align-self: center;
   transition:
     background-color var(--rata-motion-duration-fast) var(--rata-motion-easing-standard),
     border-color var(--rata-motion-duration-fast) var(--rata-motion-easing-standard);
@@ -36,17 +59,17 @@
 
 /* Sizes */
 .rata-button--sm {
-  block-size: var(--rata-size-control-sm);
+  min-block-size: var(--rata-size-control-sm);
   padding-inline: var(--rata-space-3);
 }
 
 .rata-button--md {
-  block-size: var(--rata-size-control-md);
+  min-block-size: var(--rata-size-control-md);
   padding-inline: var(--rata-space-4);
 }
 
 .rata-button--lg {
-  block-size: var(--rata-size-control-lg);
+  min-block-size: var(--rata-size-control-lg);
   padding-inline: var(--rata-space-5);
 }
 
@@ -92,9 +115,25 @@
   cursor: progress;
 }
 
-/* Icon button — square control that holds a single icon */
+/* Icon button — square control that holds a single icon.
+ *
+ * Keeps a fixed `block-size` where the text sizes switched to
+ * `min-block-size`: there is one glyph and no label, so there is nothing to
+ * wrap, and squareness is the whole contract of the shape. */
 .rata-icon-button {
   padding-inline: 0;
+}
+
+.rata-icon-button.rata-button--sm {
+  block-size: var(--rata-size-control-sm);
+}
+
+.rata-icon-button.rata-button--md {
+  block-size: var(--rata-size-control-md);
+}
+
+.rata-icon-button.rata-button--lg {
+  block-size: var(--rata-size-control-lg);
 }
 
 .rata-icon-button.rata-button--sm {
