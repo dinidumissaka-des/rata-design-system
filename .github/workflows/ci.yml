@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run check:node
       - run: npm run build
 
       # Whether the two halves of a contract still agree, and whether the

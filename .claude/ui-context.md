@@ -2152,4 +2152,5 @@ Contract: [docs/components/visually-hidden.md](../docs/components/visually-hidde
 
 ## Pages
 
+- `apps/gov-demo/src/app.tsx` — shell: header → nav → main → aside → footer → section×6
 - `apps/playground/src/app.tsx` — shell: main → section×12
